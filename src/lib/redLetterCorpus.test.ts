@@ -2588,3 +2588,28 @@ describe('KJV John 3–7 complete spoken-word spans', () => {
     }
   });
 });
+
+describe('John red-letter closing punctuation', () => {
+  it('keeps spoken sentence punctuation and closing quotation marks in the red span', () => {
+    const cases = [
+      { corpus: john, chapter: 18, verse: 9, expected: 'Of them which thou gavest me have I lost none.' },
+      { corpus: webJohn, chapter: 18, verse: 9, expected: 'Of those whom you have given me, I have lost none.”' },
+      { corpus: asvJohn, chapter: 18, verse: 9, expected: 'Of those whom thou hast given me I lost not one.' },
+      { corpus: bsbJohn, chapter: 4, verse: 17, expected: '“You are correct to say that you have no husband.' },
+      { corpus: bsbJohn, chapter: 8, verse: 58, expected: 'before Abraham was born, I am! ”' },
+      { corpus: bsbJohn, chapter: 18, verse: 9, expected: 'I have not lost one of those You have given Me.”' },
+      { corpus: bsbJohn, chapter: 21, verse: 17, expected: '“Feed My sheep.' },
+      { corpus: yltJohn, chapter: 18, verse: 9, expected: "Those whom Thou hast given to me, I did not lose of them even one.'" },
+      { corpus: yltJohn, chapter: 21, verse: 17, expected: "'Feed my sheep;" },
+    ] as const;
+
+    for (const item of cases) {
+      const corpus = item.corpus as unknown as ChapterCorpus;
+      const verse = corpus[String(item.chapter)][String(item.verse)];
+      const parts = redLetterVerse(corpus, item.chapter, item.verse, verse.text);
+      const redParts = parts.filter((part) => part.red);
+      expect(redParts[redParts.length - 1].text, `${item.chapter}:${item.verse}`).toBe(item.expected);
+      expect(parts.map((part) => part.text).join('')).toBe(verse.text);
+    }
+  });
+});
