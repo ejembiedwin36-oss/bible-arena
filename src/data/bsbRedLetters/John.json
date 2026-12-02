@@ -2161,11 +2161,11 @@
       "text": "“Leave her alone,” Jesus replied. “She has kept this perfume in preparation for the day of My burial.",
       "spans": [
         {
-          "start": 1,
+          "start": 0,
           "end": 18
         },
         {
-          "start": 35,
+          "start": 34,
           "end": 101
         }
       ]
@@ -2183,7 +2183,7 @@
       "text": "But Jesus replied, “The hour has come for the Son of Man to be glorified.",
       "spans": [
         {
-          "start": 20,
+          "start": 19,
           "end": 73
         }
       ]
@@ -2237,7 +2237,7 @@
       "text": "In response, Jesus said, “This voice was not for My benefit, but yours.",
       "spans": [
         {
-          "start": 26,
+          "start": 25,
           "end": 71
         }
       ]
@@ -2282,7 +2282,7 @@
       "text": "Then Jesus cried out, “Whoever believes in Me does not believe in Me alone, but in the One who sent Me.",
       "spans": [
         {
-          "start": 23,
+          "start": 22,
           "end": 103
         }
       ]
