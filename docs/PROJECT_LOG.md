@@ -1105,3 +1105,20 @@ The YLT source-preparation workflow run `45942618006` completed successfully.
 - Commits: KJV `ab5c053`, WEB `eb385b8`, ASV `43c9bed`, BSB `8bd6070`, YLT `171db32`, regression tests `83a0eee`, and BSB verse 38 correction `febfe5c`.
 - Vitest has not been executed through the connected GitHub tools; the tests are committed but not claimed as passing. Full test, typecheck, and build verification remain outstanding.
 - Next: continue the same source-text and speaker-boundary review with John 14.
+
+## John chapters 13–14 follow-up — 2026-12-02
+
+### John 13
+- Added Jesus-speech annotations for 22 selected verses in each of KJV, WEB, ASV, BSB, and YLT (110 entries): verses 7–8, 10, 12–21, 26–27, and 31–38.
+- Added regression tests for all 110 entries and mixed-speaker boundaries. Peter's words and narrator text remain outside Jesus' spans; BSB section headings after verses 17 and 35 are excluded.
+- Corrected BSB John 13:38 after reviewing the mixed attribution: Jesus' question “Will you lay down your life for Me?” occurs before “Jesus replied,” so both spoken segments are now red while the attribution remains black.
+- Commits: KJV `ab5c053`, WEB `eb385b8`, ASV `43c9bed`, BSB `8bd6070`, YLT `171db32`, tests `83a0eee`, correction `febfe5c`.
+
+### John 14
+- Added Jesus-speech annotations for 28 selected verses in each of the five editions (140 entries): verses 1–4, 6–7, 9–21, and 23–31.
+- Kept speaker introductions in verses 6, 9, and 23 outside the red spans. Excluded BSB section headings appended to verses 4, 14, and 26.
+- Added regression tests for all 140 entries, exact source-text reconstruction, the BSB heading exclusions, and speaker introductions.
+- Compared the John 13 and John 14 annotation source texts against the corresponding read-only Supabase production rows: 250 entries checked in total, with no text mismatches, missing spans, invalid boundaries, or overlaps.
+- John 14 commits: KJV `d7c56aa`, WEB `56134f8`, ASV `2199641`, BSB `6f4fe9b`, YLT `c968f29`, and tests `b30943a`.
+- Vitest, API typecheck, and production build have not been executed through the connected GitHub tools; committed tests are not claimed as passing.
+- Next: continue the same translation-specific source and speaker-boundary review with John 15.
