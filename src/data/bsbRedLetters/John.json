@@ -2536,7 +2536,11 @@
       "text": "“Will you lay down your life for Me?” Jesus replied. “Truly, truly, I tell you, before the rooster crows, you will deny Me three times.’’",
       "spans": [
         {
-          "start": 54,
+          "start": 0,
+          "end": 37
+        },
+        {
+          "start": 53,
           "end": 137
         }
       ]
