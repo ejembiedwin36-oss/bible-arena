@@ -1132,3 +1132,14 @@ The YLT source-preparation workflow run `45942618006` completed successfully.
 - Commits: KJV `ce73dc5`, WEB `5813015`, ASV `5bd6f14`, BSB `d2fb21b`, YLT `deeec6e`, and John 15 tests `94ddc5a`.
 - Vitest, API typecheck, and production build remain unexecuted through the connected GitHub tools; tests are committed but not reported as passing.
 - Next: continue the speaker-boundary review with John 16.
+
+## John chapter 16 checkpoint — 2026-12-02
+
+- Added Jesus-speech annotations for 29 selected verses in John 16 to KJV, WEB, ASV, BSB, and YLT (145 entries): verses 1–16, 19–28, and 31–33.
+- Left the disciples' dialogue in verses 17–18 and 29–30 unannotated. In BSB, section headings appended after verses 4, 16, and 22 are excluded from the red spans.
+- BSB verse 31 places Jesus' question before the attribution “Jesus replied.” The red span includes the question only; the attribution remains black.
+- Added regression tests for all 145 entries, source-text reconstruction, BSB heading and attribution boundaries, and unannotated disciples' dialogue.
+- Compared all 145 annotation source texts with the corresponding read-only Supabase production rows. The audit found no source-text mismatches, missing spans, invalid boundaries, or overlaps.
+- Commits: KJV `522da01`, WEB `115b4d8`, ASV `bfe07c9`, BSB `6df2a3b`, YLT `73b5eb8`, and John 16 tests `e803a79`.
+- Vitest, API typecheck, and production build remain unexecuted through the connected GitHub tools; no claim is made that the committed tests have passed.
+- Next: continue with Jesus' prayer in John 17.
