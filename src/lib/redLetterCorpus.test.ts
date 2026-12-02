@@ -2481,3 +2481,59 @@ describe('John chapter 20 red-letter annotations across all five translations', 
     ]);
   });
 });
+
+const john21ReviewedVerses = [5, 6, 10, 12, 15, 16, 17, 18, 19, 22] as const;
+
+describe('John chapter 21 red-letter annotations across all five translations', () => {
+  const versions = [
+    { version: 'KJV', corpus: john },
+    { version: 'WEB', corpus: webJohn },
+    { version: 'ASV', corpus: asvJohn },
+    { version: 'BSB', corpus: bsbJohn },
+    { version: 'YLT', corpus: yltJohn },
+  ] as const;
+
+  it.each(versions)('$version preserves source text and marks Jesus’ John 21 words red', ({ version, corpus }) => {
+    const typedCorpus = corpus as unknown as ChapterCorpus;
+    for (const verseNumber of john21ReviewedVerses) {
+      const verse = typedCorpus['21'][String(verseNumber)];
+      expect(verse, `${version} John 21:${verseNumber} annotation should exist`).toBeDefined();
+      const parts = redLetterVerse(typedCorpus, 21, verseNumber, verse.text);
+      expect(parts.map((part) => part.text).join('')).toBe(verse.text);
+      expect(parts.some((part) => part.red), `${version} John 21:${verseNumber} should contain Jesus’ words`).toBe(true);
+    }
+  });
+
+  it('keeps Peter’s replies black and isolates Jesus’ three questions and commands', () => {
+    const verse15 = redLetterVerse(bsbJohn, 21, 15, bsbJohn['21']['15'].text);
+    expect(verse15.filter((part) => part.red).map((part) => part.text)).toEqual([
+      'Simon son of John, do you love Me more than these?”',
+      '“Feed My lambs.”',
+    ]);
+    expect(verse15.some((part) => !part.red && part.text.includes('Yes, Lord'))).toBe(true);
+
+    const verse16 = redLetterVerse(bsbJohn, 21, 16, bsbJohn['21']['16'].text);
+    expect(verse16.filter((part) => part.red).map((part) => part.text)).toEqual([
+      'Simon son of John, do you love Me?”',
+      '“Shepherd My sheep.”',
+    ]);
+    expect(verse16.some((part) => !part.red && part.text.includes('Yes, Lord'))).toBe(true);
+
+    const verse17 = redLetterVerse(bsbJohn, 21, 17, bsbJohn['21']['17'].text);
+    expect(verse17.filter((part) => part.red).map((part) => part.text)).toEqual([
+      'Simon son of John, do you love Me?”',
+      'Do you love Me?”',
+      '“Feed My sheep',
+    ]);
+    expect(verse17.some((part) => !part.red && part.text.includes('Lord, You know all things'))).toBe(true);
+  });
+
+  it('keeps the narrator’s explanation after Jesus’ “Follow Me” black', () => {
+    const verse19 = bsbJohn['21']['19'];
+    const parts = redLetterVerse(bsbJohn, 21, 19, verse19.text);
+    expect(parts.filter((part) => part.red).map((part) => part.text)).toEqual(['“Follow Me.”']);
+    expect(parts.some((part) => !part.red && part.text.includes('Jesus and the Beloved Disciple'))).toBe(true);
+    expect(john['21']['20']).toBeUndefined();
+    expect(john['21']['21']).toBeUndefined();
+  });
+});
