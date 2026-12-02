@@ -175,7 +175,7 @@ The active `/devotion` route now renders the Daily Devotion feature rather than 
 
 The feature deliberately does **not** invent a devotion or placeholder Scripture when verified content is unavailable. Database/provider details are not exposed as raw user-facing errors.
 
-Important limitation: the live Supabase schema for `daily_devotions` and `devotion_completions` has not yet been verified because the database connector timed out during the schema audit. No speculative schema change was made. Until the required tables and verified content are confirmed, the page may correctly show its safe unavailable/not-published fallback.
+Schema clarification (read-only production check, 2026-12-02): the live database contains `devotions`, `devotion_scriptures`, and `devotion_completions`; it does not contain a table named `daily_devotions`. The feature's exact query/provider mapping and availability of published, verified devotion records still need to be checked against these live table names. No speculative schema change was made. Until that mapping and content are confirmed, the page may correctly show its safe unavailable/not-published fallback.
 
 ## Bible Arena Challenge
 
