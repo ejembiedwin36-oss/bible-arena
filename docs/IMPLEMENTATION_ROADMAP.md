@@ -1,6 +1,6 @@
 # Bible Arena — Implementation Roadmap (IRM)
 
-**Version:** 1.0  
+**Version:** 1.1  
 **Status:** Living implementation plan
 
 Bible Arena is built in phases so the foundation remains understandable and maintainable as features are added.
@@ -83,15 +83,26 @@ Add stronger automated tests, monitoring, error handling, accessibility checks, 
 
 Potential future work includes offline experiences, community/sharing, multiplayer Bible Arena, richer audio, additional language technology, and sustainable product/business features compatible with content licences.
 
-## Current priority
+## Current priority — 2026-12-02
 
-**Owner-directed priority (2026-11-22): English Bible edition expansion comes before further Idoma language work.**
+The English-edition import milestone has advanced: KJV, WEB, ASV, BSB, and YLT are present in the live production catalogue, active, and marked rights-verified. The immediate owner-directed priority is now to stabilize and complete the red-letter Reader work before moving to unrelated feature expansion.
 
-1. Preserve the working KJV and WEB Reader experience.
-2. Obtain and validate the official public-domain ASV 1901 and Berean Standard Bible source packages.
-3. Normalize both editions into the reusable import format and verify the complete reference sets against the canonical 66-book / 1,189-chapter catalogue, accounting for edition-specific verse differences.
-4. Prepare a production import plan that writes each edition under its own `bible_versions.id` in `bible_verses`, matching the active Reader path.
-5. Pursue written app-distribution permissions for TPT, Amplified, and Good News Translation. Do not import their full texts until those rights are secured.
-6. Add further English editions only after source, edition, canon, and redistribution rights are verified.
+1. **Fresh verification:** run `npm test`, `npm run typecheck:api`, `npx tsc --noEmit`, and `npm run build` against the latest code. The last fully green recorded checkpoint was 471 tests on commit `419fe8d`; later annotation corrections have not yet been fully reverified.
+2. **Reader visual verification:** confirm the red-letter styling is visible in the actual active Reader for KJV, WEB, ASV, BSB, and YLT in light and dark themes. The missing stylesheet import was corrected on 2026-12-02, but the latest visual result must be checked in the running application.
+3. **Red-letter semantic expansion:** continue reviewing Jesus' direct speech beyond the current 423 selected verses per edition in John. Work chapter/book by chapter/book, compare every annotation to its own edition's source text, and add exact regression tests. Do not describe the current set as a complete annotation of John or the whole Bible.
+4. **Documentation synchronization:** keep README, this roadmap, the PRD, project log, and beginner guide aligned with verified implementation and deployment evidence.
+5. **Additional English editions:** preserve the five existing editions. Obtain written app-distribution permissions for Amplified, TPT, and Good News before importing full text; source availability alone is not permission.
+6. **Production hardening:** continue read-only schema, RLS, function, index, and access-policy review. Obtain explicit owner approval before any production database/security change.
+7. **Idoma:** continue legitimate access/licensing work for the complete Idoma Bible text. Keep the ASR integration ready, but do not deploy paid GPU hosting without explicit approval. Real accuracy requires genuine, representative Idoma recordings.
+8. **Broader roadmap:** continue book guides, reading plans/progress, expanded challenge content, AI Bible assistance, and authorized Scripture audio after the immediate Reader verification/annotation milestone.
 
-Idoma Bible text/interface expansion is deliberately paused during this English-version phase, as requested by the owner. Existing Idoma voice code remains in the repository; no paid GPU endpoint should be deployed without explicit approval.
+### Current release blockers
+
+- Fresh automated verification is required after the latest annotation corrections.
+- The Vercel account currently reports a build-rate-limit failure. A successful new deployment is not confirmed.
+- Red-letter coverage remains a selected set, not a complete Bible-wide annotation.
+- Amplified, TPT, Good News, and Idoma text remain dependent on confirmed rights and source validation.
+
+### Completion rule
+
+Do not mark a roadmap item complete based only on code being committed. Record the exact evidence: tests, type checks, build, content/source audit, and deployment status as applicable.
