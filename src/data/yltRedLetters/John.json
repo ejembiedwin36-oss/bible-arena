@@ -3495,7 +3495,7 @@
       "spans": [
         {
           "start": 63,
-          "end": 74
+          "end": 73
         }
       ]
     },
@@ -3504,7 +3504,7 @@
       "spans": [
         {
           "start": 36,
-          "end": 47
+          "end": 46
         }
       ]
     },
@@ -3513,7 +3513,7 @@
       "spans": [
         {
           "start": 39,
-          "end": 56
+          "end": 55
         }
       ]
     },
@@ -3523,6 +3523,15 @@
         {
           "start": 17,
           "end": 94
+        }
+      ]
+    },
+    "9": {
+      "text": "that the word might be fulfilled that he said — 'Those whom Thou hast given to me, I did not lose of them even one.'",
+      "spans": [
+        {
+          "start": 49,
+          "end": 115
         }
       ]
     },
