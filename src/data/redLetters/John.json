@@ -3051,17 +3051,7 @@
       "spans": [
         {
           "start": 0,
-          "end": 67
-        },
-        {
-          "start": 75,
           "end": 145
-        }
-      ],
-      "addedWords": [
-        {
-          "start": 68,
-          "end": 74
         }
       ]
     },
@@ -3088,17 +3078,7 @@
       "spans": [
         {
           "start": 0,
-          "end": 17
-        },
-        {
-          "start": 22,
           "end": 142
-        }
-      ],
-      "addedWords": [
-        {
-          "start": 18,
-          "end": 21
         }
       ]
     },
@@ -3107,17 +3087,7 @@
       "spans": [
         {
           "start": 0,
-          "end": 102
-        },
-        {
-          "start": 108,
           "end": 143
-        }
-      ],
-      "addedWords": [
-        {
-          "start": 103,
-          "end": 107
         }
       ]
     },
@@ -3162,17 +3132,7 @@
       "spans": [
         {
           "start": 0,
-          "end": 73
-        },
-        {
-          "start": 79,
           "end": 102
-        }
-      ],
-      "addedWords": [
-        {
-          "start": 74,
-          "end": 78
         }
       ]
     },
@@ -3217,17 +3177,7 @@
       "spans": [
         {
           "start": 0,
-          "end": 108
-        },
-        {
-          "start": 114,
           "end": 214
-        }
-      ],
-      "addedWords": [
-        {
-          "start": 109,
-          "end": 113
         }
       ]
     },
@@ -3245,17 +3195,7 @@
       "spans": [
         {
           "start": 0,
-          "end": 54
-        },
-        {
-          "start": 64,
           "end": 68
-        }
-      ],
-      "addedWords": [
-        {
-          "start": 55,
-          "end": 63
         }
       ]
     },
@@ -3318,17 +3258,7 @@
       "spans": [
         {
           "start": 0,
-          "end": 3
-        },
-        {
-          "start": 25,
           "end": 118
-        }
-      ],
-      "addedWords": [
-        {
-          "start": 4,
-          "end": 23
         }
       ]
     },
@@ -3337,17 +3267,7 @@
       "spans": [
         {
           "start": 0,
-          "end": 74
-        },
-        {
-          "start": 80,
           "end": 158
-        }
-      ],
-      "addedWords": [
-        {
-          "start": 75,
-          "end": 79
         }
       ]
     },
