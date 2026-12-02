@@ -1418,7 +1418,7 @@
       "text": "“I have much to say about you and much to judge. But the One who sent Me is truthful, and what I have heard from Him, I tell the world.”",
       "spans": [
         {
-          "start": 1,
+          "start": 0,
           "end": 136
         }
       ]
@@ -1593,7 +1593,7 @@
       "text": "“I do not have a demon,” Jesus replied, “but I honor My Father, and you dishonor Me.",
       "spans": [
         {
-          "start": 1,
+          "start": 0,
           "end": 24
         },
         {
@@ -1651,7 +1651,7 @@
       "text": "“Truly, truly, I tell you,” Jesus declared, “before Abraham was born, I am! ”",
       "spans": [
         {
-          "start": 1,
+          "start": 0,
           "end": 27
         },
         {
@@ -1711,7 +1711,7 @@
       "text": "“You have already seen Him,” Jesus answered. “He is the One speaking with you.”",
       "spans": [
         {
-          "start": 1,
+          "start": 0,
           "end": 28
         },
         {
@@ -1733,7 +1733,7 @@
       "text": "“If you were blind,” Jesus replied, “you would not be guilty of sin. But since you claim you can see, your guilt remains.”",
       "spans": [
         {
-          "start": 1,
+          "start": 0,
           "end": 20
         },
         {
@@ -1748,7 +1748,7 @@
       "text": "“Truly, truly, I tell you, whoever does not enter the sheepfold by the gate, but climbs in some other way, is a thief and a robber.",
       "spans": [
         {
-          "start": 1,
+          "start": 0,
           "end": 131
         }
       ]
@@ -1901,7 +1901,7 @@
       "text": "“I already told you,” Jesus replied, “but you did not believe. The works I do in My Father’s name testify on My behalf.",
       "spans": [
         {
-          "start": 1,
+          "start": 0,
           "end": 21
         },
         {
@@ -2069,7 +2069,7 @@
       "text": "“Your brother will rise again,” Jesus told her.",
       "spans": [
         {
-          "start": 1,
+          "start": 0,
           "end": 31
         }
       ]
@@ -2096,7 +2096,7 @@
       "text": "“Where have you put him?” He asked. “Come and see, Lord,” they answered.",
       "spans": [
         {
-          "start": 1,
+          "start": 0,
           "end": 25
         }
       ]
@@ -2105,7 +2105,7 @@
       "text": "“Take away the stone,” Jesus said. “Lord, by now he stinks,” said Martha, the sister of the dead man. “It has already been four days.”",
       "spans": [
         {
-          "start": 1,
+          "start": 0,
           "end": 22
         }
       ]
