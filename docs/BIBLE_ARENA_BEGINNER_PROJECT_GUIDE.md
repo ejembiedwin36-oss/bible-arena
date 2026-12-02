@@ -608,3 +608,42 @@ Validated totals:
 The guarded import script is scripts/import-public-domain-english.mjs. It is dry-run by default and only writes when run with --apply and server-side Supabase credentials. It leaves new versions inactive until the exact verse count is confirmed, then activates them and records an import batch.
 
 The approval marker at scripts/import-stage/approved-import.json is deliberately false. The import workflow ran successfully as a no-op, so production still contains only KJV and WEB. The prepared artifact is temporary and expires 2026-12-04.
+
+
+---
+
+## 19. Current status correction — 2026-12-02
+
+Some earlier sections of this living guide describe the project as having only KJV and WEB loaded, or describe parts of the Supabase schema audit as unavailable. Those statements are historical notes and are superseded by the current checkpoint below.
+
+### Five English editions are now in production
+
+The live Supabase catalogue currently contains five active, rights-verified English editions:
+
+- KJV — 31,102 verse rows.
+- WEB — 31,098 verse rows.
+- ASV — 31,086 verse rows.
+- BSB — 31,086 verse rows.
+- YLT — 31,102 verse rows.
+
+That is 154,474 verse rows in total. The editions can have different verse counts and reference keys. Do not assume every translation has exactly the same number of verses.
+
+### Red-letter work in the active Reader
+
+The active Reader has separate red-letter annotation data for KJV, WEB, ASV, BSB, and YLT. The current selected set contains 423 verses per edition (2,115 edition/verse entries) in the Gospel of John.
+
+A red-letter annotation uses character positions (called *spans*) to identify the part of a verse spoken by Jesus. For example, if a verse contains narration followed by Jesus' answer, only the answer should be red. Speaker labels such as “Jesus answered,” narration, and another person's reply should remain black unless the translation's wording makes them part of Jesus' actual spoken words.
+
+Each translation needs its own offsets because wording and punctuation differ. Tests should verify both the exact spoken words and the text that must remain unhighlighted. A structurally valid span is not automatically semantically correct; a human review of who is speaking is still important.
+
+The Reader stylesheet import needed to display the red spans was corrected on 2026-12-02. The actual browser appearance still needs a fresh visual check after the latest code changes.
+
+### What the latest verification means
+
+The latest fully green recorded checkpoint is commit `419fe8d`: 471 automated tests across 29 test files, API type-check, full TypeScript check, and production build passed. Later annotation corrections were committed after that checkpoint and have not yet received a fresh full run. Do not say the newest code has passed until those commands are run against the latest commit.
+
+Vercel currently reports an account build-rate-limit failure. This does not mean the GitHub tests failed, and it does not prove that the latest code was deployed. Keep CI status and deployment status as two separate checks.
+
+### Current next step
+
+Run the full test suite, API type-check, full TypeScript check, and production build against the latest code. Then open the active Bible Reader and verify red-letter display for all five editions in light and dark themes. Only after that should the next annotation-expansion batch begin.
