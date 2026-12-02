@@ -2451,17 +2451,7 @@
       "spans": [
         {
           "start": 0,
-          "end": 117
-        },
-        {
-          "start": 121,
           "end": 135
-        }
-      ],
-      "addedWords": [
-        {
-          "start": 118,
-          "end": 120
         }
       ]
     },
@@ -2480,20 +2470,6 @@
         {
           "start": 0,
           "end": 25
-        }
-      ],
-      "addedWords": [
-        {
-          "start": 63,
-          "end": 69
-        },
-        {
-          "start": 93,
-          "end": 95
-        },
-        {
-          "start": 114,
-          "end": 116
         }
       ]
     },
@@ -2520,17 +2496,7 @@
       "spans": [
         {
           "start": 0,
-          "end": 54
-        },
-        {
-          "start": 59,
           "end": 67
-        }
-      ],
-      "addedWords": [
-        {
-          "start": 55,
-          "end": 58
         }
       ]
     },
