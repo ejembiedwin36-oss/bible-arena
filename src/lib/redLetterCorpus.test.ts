@@ -1096,7 +1096,7 @@ describe('John chapter 18 translation-specific red-letter spans', () => {
       { corpus: webJohn, speech: '“I am he,”', narration: 'they went backward' },
       { corpus: asvJohn, speech: 'I am he,', narration: 'they went backward' },
       { corpus: bsbJohn, speech: '“I am He,”', narration: 'they drew back' },
-      { corpus: yltJohn, speech: 'I am [he],\'' },
+      { corpus: yltJohn, speech: "'I am [he],'"
     ];
     for (const item of cases) {
       const verse = item.corpus['18']['6'];
@@ -2521,8 +2521,8 @@ describe('John chapter 21 red-letter annotations across all five translations', 
 
     const verse17 = redLetterVerse(bsbJohn, 21, 17, bsbJohn['21']['17'].text);
     expect(verse17.filter((part) => part.red).map((part) => part.text)).toEqual([
-      'Simon son of John, do you love Me?”',
-      'Do you love Me?”',
+      '“Simon son of John, do you love Me?”',
+      '“Do you love Me?”',
       '“Feed My sheep.',
     ]);
     expect(verse17.some((part) => !part.red && part.text.includes('Lord, You know all things'))).toBe(true);
