@@ -2299,3 +2299,33 @@ describe('John chapter 16 red-letter annotations across all five translations', 
     }
   });
 });
+
+const john17ReviewedVerses = Array.from({ length: 26 }, (_, index) => index + 1);
+
+describe('John chapter 17 red-letter annotations across all five translations', () => {
+  const versions = [
+    { version: 'KJV', corpus: john },
+    { version: 'WEB', corpus: webJohn },
+    { version: 'ASV', corpus: asvJohn },
+    { version: 'BSB', corpus: bsbJohn },
+    { version: 'YLT', corpus: yltJohn },
+  ] as const;
+
+  it.each(versions)('$version preserves source text and marks Jesus’ prayer in John 17 red', ({ version, corpus }) => {
+    const typedCorpus = corpus as unknown as ChapterCorpus;
+    for (const verseNumber of john17ReviewedVerses) {
+      const verse = typedCorpus['17'][String(verseNumber)];
+      expect(verse, `${version} John 17:${verseNumber} annotation should exist`).toBeDefined();
+      const parts = redLetterVerse(typedCorpus, 17, verseNumber, verse.text);
+      expect(parts.map((part) => part.text).join('')).toBe(verse.text);
+      expect(parts.some((part) => part.red), `${version} John 17:${verseNumber} should contain Jesus’ prayer`).toBe(true);
+    }
+  });
+
+  it('excludes the BSB section headings appended after John 17:5 and 17:19', () => {
+    const verse5 = redLetterVerse(bsbJohn, 17, 5, bsbJohn['17']['5'].text);
+    expect(verse5.some((part) => !part.red && part.text.includes('Prayer for the Disciples'))).toBe(true);
+    const verse19 = redLetterVerse(bsbJohn, 17, 19, bsbJohn['17']['19'].text);
+    expect(verse19.some((part) => !part.red && part.text.includes('Prayer for All Believers'))).toBe(true);
+  });
+});
