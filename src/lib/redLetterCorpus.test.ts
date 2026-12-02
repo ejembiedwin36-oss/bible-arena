@@ -2126,3 +2126,66 @@ describe('John chapter 12 red-letter annotations across all five translations', 
     expect(john['12']['37']).toBeUndefined();
   });
 });
+
+const john13ReviewedVerses = [7, 8, 10, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 26, 27, 31, 32, 33, 34, 35, 36, 38] as const;
+
+describe('John chapter 13 red-letter annotations across all five translations', () => {
+  const versions = [
+    { version: 'KJV', corpus: john },
+    { version: 'WEB', corpus: webJohn },
+    { version: 'ASV', corpus: asvJohn },
+    { version: 'BSB', corpus: bsbJohn },
+    { version: 'YLT', corpus: yltJohn },
+  ] as const;
+
+  it.each(versions)('$version preserves source text and has reviewed John 13 speech spans', ({ version, corpus }) => {
+    const typedCorpus = corpus as unknown as ChapterCorpus;
+    for (const verseNumber of john13ReviewedVerses) {
+      const verse = typedCorpus['13'][String(verseNumber)];
+      expect(verse, `${version} John 13:${verseNumber} annotation should exist`).toBeDefined();
+      const parts = redLetterVerse(typedCorpus, 13, verseNumber, verse.text);
+      expect(parts.map((part) => part.text).join('')).toBe(verse.text);
+      expect(parts.some((part) => part.red), `${version} John 13:${verseNumber} should contain Jesus’ words`).toBe(true);
+    }
+  });
+
+  it('keeps Peter’s words and narrator text outside Jesus’ speech in BSB mixed verses', () => {
+    const verse8 = bsbJohn['13']['8'];
+    const parts8 = redLetterVerse(bsbJohn, 13, 8, verse8.text);
+    expect(parts8.filter((part) => part.red).map((part) => part.text)).toEqual([
+      'Unless I wash you, you have no part with Me.”',
+    ]);
+    expect(parts8.some((part) => !part.red && part.text.includes('Peter told Him'))).toBe(true);
+
+    const verse26 = bsbJohn['13']['26'];
+    const parts26 = redLetterVerse(bsbJohn, 13, 26, verse26.text);
+    expect(parts26.filter((part) => part.red).map((part) => part.text)).toEqual([
+      'It is the one to whom I give this morsel after I have dipped it.”',
+    ]);
+    expect(parts26.some((part) => !part.red && part.text.includes('Then He dipped the morsel'))).toBe(true);
+
+    const verse36 = bsbJohn['13']['36'];
+    const parts36 = redLetterVerse(bsbJohn, 13, 36, verse36.text);
+    expect(parts36.filter((part) => part.red).map((part) => part.text)).toEqual([
+      'Where I am going, you cannot follow Me now, but you will follow later.”',
+    ]);
+    expect(parts36.some((part) => !part.red && part.text.includes('Lord, where are You going?'))).toBe(true);
+
+    const verse38 = bsbJohn['13']['38'];
+    const parts38 = redLetterVerse(bsbJohn, 13, 38, verse38.text);
+    expect(parts38.filter((part) => part.red).map((part) => part.text)).toEqual([
+      'Will you lay down your life for Me?”',
+      '“Truly, truly, I tell you, before the rooster crows, you will deny Me three times.’’',
+    ]);
+  });
+
+  it('excludes BSB section headings and verses spoken by Peter', () => {
+    const verse17 = redLetterVerse(bsbJohn, 13, 17, bsbJohn['13']['17'].text);
+    expect(verse17.some((part) => !part.red && part.text.includes('Jesus Predicts His Betrayal'))).toBe(true);
+    const verse35 = redLetterVerse(bsbJohn, 13, 35, bsbJohn['13']['35'].text);
+    expect(verse35.some((part) => !part.red && part.text.includes('Jesus Predicts Peter’s Denial'))).toBe(true);
+    expect(john['13']['6']).toBeUndefined();
+    expect(john['13']['9']).toBeUndefined();
+    expect(john['13']['37']).toBeUndefined();
+  });
+});
