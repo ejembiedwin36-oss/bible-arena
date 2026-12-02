@@ -1271,3 +1271,11 @@ The YLT source-preparation workflow run `45942618006` completed successfully.
 - Latest code/test commit `419fe8d`: CI run `46854482030` passed 471 tests (29 files), API type-check, and production build. Reader verification run `46854481964` passed the same 471 tests, `typecheck:api`, full TypeScript `npx tsc --noEmit`, and production build.
 - No new Bible text or annotation entries were added in this sweep; the source-aligned scope remains 423 annotated verses per edition (2,115 entries total).
 - Vercel still reports the build-rate-limit account status. GitHub Actions is green; a new Vercel deployment is not confirmed by that status.
+
+## Bible Reader visual wiring fix — 2026-12-02
+
+- Inspected the actual /bible reader path and confirmed that BibleReaderPanel uses the per-version local corpus and renders jesus-red-letter spans. The component had not imported its own BibleReaderPanel.css, so the correct red-letter color rule could be absent from the live reader even when annotation data was correct.
+- Added the missing CSS import to src/components/BibleReaderPanel.tsx. The imported stylesheet contains the matching selector for .bible-reader-panel .bible-chapter .verse-study-link .jesus-red-letter and a separate dark-mode red color.
+- Verified after the visual wiring fix on commit bb3ef84: Reader verification run 46855193349 passed all 471 tests, API type-check, full TypeScript check, and production build. CI run 46855193403 also passed Python syntax validation, API type-check, all tests, and production build.
+- The reader selects independent KJV, WEB, ASV, BSB, and YLT John corpora by the selected version abbreviation; it does not use the database's coarse whole-verse flag for these translations.
+- Vercel continues to show the account build-rate-limit failure. GitHub Actions confirms the build, but Vercel deployment remains unconfirmed.
