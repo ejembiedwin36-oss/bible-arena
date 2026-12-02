@@ -548,3 +548,14 @@ The Reader now offers the red-letter control for KJV, WEB, ASV, BSB, and YLT. AS
 - Compared all 145 annotation source texts directly with the corresponding read-only Supabase production verse rows. A structural audit found no source-text mismatches, missing spans, invalid boundaries, or overlapping spans. This does not prove the tests have executed; Vitest remains unverified through the connected GitHub tools.
 - Commits: KJV `0528297`, WEB `58d7809`, ASV `e481973`, BSB `b7b2770`, YLT `66290d4`, and John 10 tests `5875a85`.
 - Next: continue the verse-by-verse speaker review into John 11, while keeping all text retrieval read-only and avoiding any production database changes for red-letter work.
+
+## John chapter 11 checkpoint — 2026-12-02
+
+- Added Jesus-speech annotations for 16 selected verses in John 11 to KJV, WEB, ASV, BSB, and YLT (80 annotations): verses 4, 9–11, 14–15, 23, 25–26, 34, and 39–44.
+- Mixed-speaker verses were split so Martha's and the crowd's replies remain black: John 11:34, 11:39, and 11:44. The BSB section heading appended after 11:44 is excluded from the red span.
+- During source verification, YLT John 11:11 was found to be missing its closing apostrophe in the copied annotation text. Corrected the exact source text and extended the red span to include the punctuation. The correction is committed as `24761d6`.
+- Added regression tests for all 80 translation/verse annotations, the three BSB mixed-speaker boundaries, unannotated Martha/narrative verses, and the existing text-mismatch fallback.
+- Compared all 80 annotation source texts with the corresponding read-only Supabase production rows. The final audit found no text mismatches, missing spans, invalid span boundaries, or overlapping spans.
+- Commits: KJV `be10ed4`, WEB `cd72d88`, ASV `64aeadb`, BSB `ddeeecf`, YLT `f8a2852`, YLT punctuation correction `24761d6`, and John 11 tests `4707afd`.
+- Vitest execution remains unverified through the connected GitHub tools. Structural/source checks are complete, but they are not a substitute for running the full test suite and type/build checks.
+- Next: continue the same translation-specific speaker review with John 12.
