@@ -1890,3 +1890,93 @@ describe('John 8 red-letter annotations across all five translations', () => {
     expect(parts58.some((part) => part.text.includes('before Abraham was born') && part.red)).toBe(true);
   });
 });
+
+describe('John chapter 9 Jesus-speech spans across all five translations', () => {
+  const corpora = [
+    ['KJV', john],
+    ['WEB', webJohn],
+    ['ASV', asvJohn],
+    ['BSB', bsbJohn],
+    ['YLT', yltJohn],
+  ] as const;
+
+  const expectedSpeech = {
+    KJV: {
+      3: ['Neither hath this man sinned, nor his parents: but that the works of God should be made manifest in him.'],
+      4: ['I must work the works of him that sent me, while it is day: the night cometh, when no man can work.'],
+      5: ['As long as I am in the world, I am the light of the world.'],
+      7: ['Go, wash in the pool of Siloam,'],
+      35: ['Dost thou believe on the Son of God?'],
+      37: ['Thou hast both seen him, and it is he that talketh with thee.'],
+      39: ['For judgment I am come into this world, that they which see not might see; and that they which see might be made blind.'],
+      41: ['If ye were blind, ye should have no sin: but now ye say, We see; therefore your sin remaineth.'],
+    },
+    WEB: {
+      3: ['This man didn’t sin, nor did his parents; but, that the works of God might be revealed in him.'],
+      4: ['I must work the works of him who sent me while it is day. The night is coming, when no one can work.'],
+      5: ['While I am in the world, I am the light of the world.”'],
+      7: ['Go, wash in the pool of Siloam”'],
+      35: ['Do you believe in the Son of God?”'],
+      37: ['You have both seen him, and it is he who speaks with you.”'],
+      39: ['I came into this world for judgment, that those who don’t see may see; and that those who see may become blind.”'],
+      41: ['If you were blind, you would have no sin; but now you say, ‘We see.’ Therefore your sin remains.'],
+    },
+    ASV: {
+      3: ['Neither did this man sin, nor his parents: but that the works of God should be made manifest in him.'],
+      4: ['We must work the works of him that sent me, while it is day: the night cometh, when no man can work.'],
+      5: ['When I am in the world, I am the light of the world.'],
+      7: ['Go, wash in the pool of Siloam'],
+      35: ['Dost thou believe on the Son of God?'],
+      37: ['Thou hast both seen him, and he it is that speaketh with thee.'],
+      39: ['For judgment came I into this world, that they that see not may see; and that they that see may become blind.'],
+      41: ['If ye were blind, ye would have no sin: but now ye say, We see: your sin remaineth.'],
+    },
+    BSB: {
+      3: ['Neither this man nor his parents sinned, but this happened so that the works of God would be displayed in him.'],
+      4: ['While it is daytime, we must do the works of Him who sent Me. Night is coming, when no one can work.'],
+      5: ['While I am in the world, I am the light of the world.”'],
+      7: ['Go, wash in the Pool of Siloam”'],
+      35: ['Do you believe in the Son of Man?”'],
+      37: ['You have already seen Him,”', 'He is the One speaking with you.”'],
+      39: ['For judgment I have come into this world, so that the blind may see and those who see may become blind.”'],
+      41: ['If you were blind,”', 'you would not be guilty of sin. But since you claim you can see, your guilt remains.”'],
+    },
+    YLT: {
+      3: ['Neither did this one sin nor his parents, but that the works of God may be manifested in him;'],
+      4: ['it behoveth me to be working the works of Him who sent me while it is day; night doth come, when no one is able to work: —'],
+      5: ["when I am in the world, I am a light of the world.'"],
+      7: ["Go away, wash at the pool of Siloam,'"],
+      35: ["Dost thou believe in the Son of God?'"],
+      37: ["Thou hast both seen him, and he who is speaking with thee is he;'"],
+      39: ["For judgment I to this world did come, that those not seeing may see, and those seeing may become blind.'"],
+      41: ['If ye were blind, ye were not having had sin, but now ye say — We see, therefore doth your sin remain.'],
+    },
+  } as const;
+
+  it.each(corpora)('%s has exact red-letter speech and excludes narration in John 9', (version, corpus) => {
+    const typedCorpus = corpus as unknown as ChapterCorpus;
+    const expectedForVersion = expectedSpeech[version];
+    for (const [verseKey, expectedSegments] of Object.entries(expectedForVersion)) {
+      const verseNumber = Number(verseKey);
+      const verse = typedCorpus['9'][verseKey];
+      expect(verse, `${version} John 9:${verseNumber} annotation should exist`).toBeDefined();
+      const parts = redLetterVerse(typedCorpus, 9, verseNumber, verse.text);
+      expect(parts.map((part) => part.text).join('')).toBe(verse.text);
+      expect(parts.filter((part) => part.red).map((part) => part.text)).toEqual(expectedSegments);
+    }
+  });
+
+  it('keeps John 9 narration and other speakers outside Jesus’ red-letter spans', () => {
+    const bsb7 = redLetterVerse(bsbJohn, 9, 7, bsbJohn['9']['7'].text);
+    expect(bsb7.some((part) => !part.red && part.text.includes('which means “Sent”'))).toBe(true);
+    expect(bsb7.some((part) => !part.red && part.text.includes('So the man went'))).toBe(true);
+
+    const bsb37 = redLetterVerse(bsbJohn, 9, 37, bsbJohn['9']['37'].text);
+    expect(bsb37.some((part) => !part.red && part.text.includes('Jesus answered'))).toBe(true);
+
+    const bsb41 = redLetterVerse(bsbJohn, 9, 41, bsbJohn['9']['41'].text);
+    expect(bsb41.some((part) => !part.red && part.text.includes('Jesus replied'))).toBe(true);
+
+    expect(redLetterVerse(webJohn, 9, 35, 'Changed wording')).toEqual([{ text: 'Changed wording', red: false }]);
+  });
+});
