@@ -1824,10 +1824,11 @@ describe('John 8 translated red-letter annotations', () => {
 
   it('preserves exact text and valid red-letter spans for every reviewed John 8 verse', () => {
     for (const [version, corpus] of translatedCorpora) {
+      const typedCorpus = corpus as unknown as ChapterCorpus;
       for (const verseNumber of reviewedVerses) {
-        const verse = corpus['8'][String(verseNumber)];
+        const verse = typedCorpus['8'][String(verseNumber)];
         expect(verse, `${version} John 8:${verseNumber} should be reviewed`).toBeDefined();
-        const parts = redLetterVerse(corpus, 8, verseNumber, verse.text);
+        const parts = redLetterVerse(typedCorpus, 8, verseNumber, verse.text);
         expect(parts.map((part) => part.text).join('')).toBe(verse.text);
         expect(parts.some((part) => part.red), `${version} John 8:${verseNumber} should contain red speech`).toBe(true);
       }
@@ -1836,8 +1837,9 @@ describe('John 8 translated red-letter annotations', () => {
 
   it('keeps speaker attributions outside the red text in translated John 8:14 and 8:34', () => {
     for (const [version, corpus] of translatedCorpora) {
+      const typedCorpus = corpus as unknown as ChapterCorpus;
       for (const verseNumber of [14, 34]) {
-        const verse = corpus['8'][String(verseNumber)];
+        const verse = typedCorpus['8'][String(verseNumber)];
         const parts = redLetterVerse(corpus, 8, verseNumber, verse.text);
         expect(parts[0].red, `${version} John 8:${verseNumber} attribution should remain black`).toBe(false);
       }
