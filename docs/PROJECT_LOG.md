@@ -1195,3 +1195,12 @@ The YLT source-preparation workflow run `45942618006` completed successfully.
 - Commits: initial KJV `492feb1`, WEB `13ab429`, ASV `e292eab`, BSB `e0f2535`, YLT `3eab635`; boundary corrections KJV `0fcc138`, WEB `9e37502`, ASV `31a6063`, BSB `2198901`, YLT `0bde2bd`; tests `8e95aac`.
 - Vitest, API typecheck, and production build remain unexecuted through the connected GitHub tools; tests are committed but not reported as passing.
 - Next: perform a cross-chapter audit of the John 8–21 work and check deployment statuses before declaring this review batch complete.
+
+## Cross-chapter audit — 2026-12-02
+
+- Ran a combined read-only source comparison for the reviewed John 8–21 verse set across KJV, WEB, ASV, BSB, and YLT: 283 selected verses per edition, 1,415 translation/verse entries total.
+- Every reviewed annotation's stored source text exactly matched its production Bible verse. Every entry had at least one span, and all span boundaries were integer, in-range, non-empty, and non-overlapping. No source mismatches or structural errors were found.
+- This validates source alignment and span structure for the selected set; it does not prove that every speaker boundary is semantically perfect, nor does it replace running the automated tests.
+- Deployment status check: Vercel reports failure for the latest John 21 test commit and both latest documentation commits. The status target points to Vercel's build-rate-limit upgrade page. This is a hosting build-rate limitation, not evidence that the new tests passed or failed. The latest code deployment is therefore not confirmed by this status check.
+- The connected GitHub tools expose workflow-run inspection and rerun operations, but not a way to dispatch a fresh arbitrary test workflow. Vitest, typecheck:api, and build remain outstanding until they can be run in an execution environment.
+- Current reviewed scope: John chapters 8–21, selected Jesus-speech passages, five English editions. Do not describe the entire Gospel of John as fully audited; continue expanding coverage and semantic review.
