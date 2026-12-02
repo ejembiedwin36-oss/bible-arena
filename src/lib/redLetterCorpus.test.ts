@@ -2545,3 +2545,14 @@ describe('ASV John 1:38 source-text regression', () => {
     expect(redLetterVerse(asvJohn, 1, 38, verse.text).filter((part) => part.red).map((part) => part.text)).toEqual(['What seek ye?']);
   });
 });
+
+describe('ASV John 1:38 source-text integrity', () => {
+  it('preserves the opening “And” while highlighting only Jesus’ question', () => {
+    const verse = asvJohn['1']['38'];
+    expect(verse.text).toBe('And Jesus turned, and beheld them following, and saith unto them, What seek ye? And they said unto him, Rabbi (which is to say, being interpreted, Teacher), where abidest thou?');
+    const parts = redLetterVerse(asvJohn, 1, 38, verse.text);
+    expect(parts.map((part) => part.text).join('')).toBe(verse.text);
+    expect(parts.filter((part) => part.red).map((part) => part.text)).toEqual(['What seek ye?']);
+    expect(parts[0]).toEqual({ text: 'And Jesus turned, and beheld them following, and saith unto them, ', red: false });
+  });
+});
