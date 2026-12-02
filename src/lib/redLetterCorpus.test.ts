@@ -2562,6 +2562,8 @@ describe('KJV John 3–7 complete spoken-word spans', () => {
     const expected: Record<string, string> = {
       '3:5': 'Verily, verily, I say unto thee, Except a man be born of water and of the Spirit, he cannot enter into the kingdom of God.',
       '4:35': 'Say not ye, There are yet four months, and then cometh harvest? behold, I say unto you, Lift up your eyes, and look on the fields; for they are white already to harvest.',
+      '4:26': 'I that speak unto thee am he.',
+      '6:62': 'What and if ye shall see the Son of man ascend up where he was before?',
       '5:21': 'For as the Father raiseth up the dead, and quickeneth them; even so the Son quickeneth whom he will.',
       '6:63': 'It is the spirit that quickeneth; the flesh profiteth nothing: the words that I speak unto you, they are spirit, and they are life.',
       '7:17': 'If any man will do his will, he shall know of the doctrine, whether it be of God, or whether I speak of myself.',
