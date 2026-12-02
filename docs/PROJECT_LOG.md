@@ -1174,3 +1174,13 @@ The YLT source-preparation workflow run `45942618006` completed successfully.
 - Commits: KJV `f4bbd7d`, WEB `bec303e`, ASV `73f8611`, BSB `71e8179`, YLT `196e41e`, tests `5b8e716`, and quote-boundary test correction `7fc6e48`.
 - Vitest, API typecheck, and production build remain unexecuted through the connected GitHub tools; the tests are committed but not reported as passing.
 - Next: continue with the resurrection appearances and Jesus' words in John 20.
+
+## John chapter 20 checkpoint — 2026-12-02
+
+- Added Jesus-speech annotations for 10 selected verses in John 20 across KJV, WEB, ASV, BSB, and YLT (50 entries): verses 15–17, 19, 21–23, and 26–27, 29.
+- Covered Jesus' words to Mary Magdalene, the disciples, and Thomas. In BSB, verse 15 is split around “Jesus asked,” verse 19 keeps the attribution “He said to them” black, and the section headings appended after verses 23 and 29 are excluded.
+- Added regression tests for all 50 entries, full source-text reconstruction, BSB split-speech and heading boundaries, and Mary/Thomas replies.
+- Compared all 50 annotation texts with the corresponding read-only Supabase production rows. The audit found no source-text mismatches, missing spans, invalid boundaries, or overlaps.
+- Commits: KJV `643d562`, WEB `ed9c3cf`, ASV `32cc85b`, BSB `47d041f`, YLT `2e572c9`, and John 20 tests `aab2d1b`.
+- Vitest, API typecheck, and production build remain unexecuted through the connected GitHub tools; tests are committed but not reported as passing.
+- Next: complete the Gospel of John red-letter review with Jesus' closing words in John 21.
