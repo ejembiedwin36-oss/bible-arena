@@ -1305,7 +1305,7 @@
       "text": "'Ye according to the flesh do judge; I do not judge any one,",
       "spans": [
         {
-          "start": 1,
+          "start": 0,
           "end": 60
         }
       ]
@@ -1458,7 +1458,7 @@
       "text": "'I have known that ye are seed of Abraham, but ye seek to kill me, because my word hath no place in you;",
       "spans": [
         {
-          "start": 1,
+          "start": 0,
           "end": 104
         }
       ]
@@ -1521,7 +1521,7 @@
       "text": "'Ye are of a father — the devil, and the desires of your father ye will to do; he was a man-slayer from the beginning, and in the truth he hath not stood, because there is no truth in him; when one may speak the falsehood, of his own he speaketh, because he is a liar — also his father.",
       "spans": [
         {
-          "start": 1,
+          "start": 0,
           "end": 286
         }
       ]
@@ -1530,7 +1530,7 @@
       "text": "'And because I say the truth, ye do not believe me.",
       "spans": [
         {
-          "start": 1,
+          "start": 0,
           "end": 51
         }
       ]
@@ -1649,7 +1649,7 @@
       "text": "'Go away, wash at the pool of Siloam,' which is, interpreted, Sent. He went away, therefore, and did wash, and came seeing;",
       "spans": [
         {
-          "start": 1,
+          "start": 0,
           "end": 38
         }
       ]
@@ -1696,7 +1696,7 @@
       "text": "'Verily, verily, I say to you, He who is not entering through the door to the fold of the sheep, but is going up from another side, that one is a thief and a robber;",
       "spans": [
         {
-          "start": 1,
+          "start": 0,
           "end": 165
         }
       ]
@@ -1768,7 +1768,7 @@
       "text": "'The thief doth not come, except that he may steal, and kill, and destroy; I came that they may have life, and may have [it] abundantly.",
       "spans": [
         {
-          "start": 1,
+          "start": 0,
           "end": 136
         }
       ]
@@ -1777,7 +1777,7 @@
       "text": "'I am the good shepherd; the good shepherd his life layeth down for the sheep;",
       "spans": [
         {
-          "start": 1,
+          "start": 0,
           "end": 78
         }
       ]
@@ -1804,7 +1804,7 @@
       "text": "'I am the good shepherd, and I know my [sheep], and am known by mine,",
       "spans": [
         {
-          "start": 1,
+          "start": 0,
           "end": 69
         }
       ]
@@ -1831,7 +1831,7 @@
       "text": "'Because of this doth the Father love me, because I lay down my life, that again I may take it;",
       "spans": [
         {
-          "start": 1,
+          "start": 0,
           "end": 95
         }
       ]
@@ -2040,7 +2040,7 @@
       "text": "'Where have ye laid him?' they say to him, 'Sir, come and see;'",
       "spans": [
         {
-          "start": 1,
+          "start": 0,
           "end": 25
         }
       ]
