@@ -1283,9 +1283,9 @@ describe('John chapter 21 translation-specific red-letter spans', () => {
 
   it('splits BSB John 21:15-17 around Peter’s replies and Jesus’ attributions', () => {
     const expected = {
-      15: 'Simon son of John, do you love Me more than these?”“Feed My lambs.”',
-      16: 'Simon son of John, do you love Me?”Shepherd My sheep.”',
-      17: 'Simon son of John, do you love Me?”Do you love Me?”Feed My sheep.',
+      15: '“Simon son of John, do you love Me more than these?”“Feed My lambs.”',
+      16: '“Simon son of John, do you love Me?”Shepherd My sheep.”',
+      17: '“Simon son of John, do you love Me?”“Do you love Me?”“Feed My sheep.',
     };
     for (const verseNumber of [15, 16, 17] as const) {
       const verse = bsbJohn['21'][String(verseNumber) as '15' | '16' | '17'];
