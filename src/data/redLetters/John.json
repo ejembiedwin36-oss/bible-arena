@@ -414,7 +414,7 @@
       "spans": [
         {
           "start": 22,
-          "end": 47
+          "end": 51
         }
       ],
       "addedWords": [
@@ -1147,7 +1147,7 @@
       "text": "What and if ye shall see the Son of man ascend up where he was before?",
       "spans": [
         {
-          "start": 5,
+          "start": 0,
           "end": 70
         }
       ],
