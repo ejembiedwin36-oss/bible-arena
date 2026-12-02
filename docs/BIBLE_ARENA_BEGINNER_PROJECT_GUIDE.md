@@ -647,3 +647,8 @@ Vercel currently reports an account build-rate-limit failure. This does not mean
 ### Current next step
 
 Run the full test suite, API type-check, full TypeScript check, and production build against the latest code. Then open the active Bible Reader and verify red-letter display for all five editions in light and dark themes. Only after that should the next annotation-expansion batch begin.
+
+
+### Daily Devotion database clarification (read-only check, 2026-12-02)
+
+The live production database contains `devotions`, `devotion_scriptures`, and `devotion_completions`. It does not contain a table named `daily_devotions`. The Daily Devotion feature's exact query/provider mapping and the availability of published, verified records still need to be compared with these real table names. Do not create a new table or change production schema just to match an assumed name; inspect the feature's query and the live columns first.
