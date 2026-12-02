@@ -678,3 +678,12 @@ The Reader now offers the red-letter control for KJV, WEB, ASV, BSB, and YLT. AS
 - Deployment status check: Vercel reports failure for the latest John 21 test commit and both latest documentation commits. The status target points to Vercel's build-rate-limit upgrade page. This is a hosting build-rate limitation, not evidence that the new tests passed or failed. The latest code deployment is therefore not confirmed by this status check.
 - The connected GitHub tools expose workflow-run inspection and rerun operations, but not a way to dispatch a fresh arbitrary test workflow. Vitest, typecheck:api, and build remain outstanding until they can be run in an execution environment.
 - Current reviewed scope: John chapters 8–21, selected Jesus-speech passages, five English editions. Do not describe the entire Gospel of John as fully audited; continue expanding coverage and semantic review.
+
+## Earlier-chapter audit and ASV correction — 2026-12-02
+
+- Extended the source comparison to the existing John 1–7 annotations across all five editions (138 verses per edition, 690 entries). This found one source-text mismatch: ASV John 1:38 omitted the opening word “And” from the stored verse text.
+- Restored “And” and shifted the red span by four characters so that only Jesus' question “What seek ye?” remains red. Added a regression test for the exact ASV source wording and the speech segment.
+- Re-ran the John 1–7 comparison for all five editions: all 690 entries now match the corresponding read-only Supabase production source, with valid non-empty span boundaries.
+- Combined with the John 8–21 audit, the current reviewed dataset contains 421 selected verses per edition, 2,105 translation/verse entries across KJV, WEB, ASV, BSB, and YLT. The source/structure audits report no remaining mismatches or invalid spans in this selected set.
+- This is not a claim that every verse in all 21 chapters has been annotated or that all speaker boundaries are fully semantically audited. Automated tests, API typecheck, and production build still need execution.
+- Commits: ASV John 1:38 correction `9c4accf`; regression test `0f454c6`.
