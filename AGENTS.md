@@ -658,3 +658,14 @@ The Reader now offers the red-letter control for KJV, WEB, ASV, BSB, and YLT. AS
 - Commits: KJV `643d562`, WEB `ed9c3cf`, ASV `32cc85b`, BSB `47d041f`, YLT `2e572c9`, and John 20 tests `aab2d1b`.
 - Vitest, API typecheck, and production build remain unexecuted through the connected GitHub tools; tests are committed but not reported as passing.
 - Next: complete the Gospel of John red-letter review with Jesus' closing words in John 21.
+
+## John chapter 21 checkpoint — 2026-12-02
+
+- Added Jesus-speech annotations for 10 selected verses in John 21 across KJV, WEB, ASV, BSB, and YLT (50 entries): verses 5–6, 10, 12, 15–19, and 22.
+- Reviewed the extended conversation with Peter verse by verse. In verses 15–17, Jesus' questions and commands are red, Peter's replies remain black, and the repeated question quoted in the narration of verse 17 is included as Jesus' words. Verse 19 marks only “Follow Me,” leaving the narrator's explanation black.
+- The first John 21 pass exposed several boundary mistakes: verse 5 included the fishermen's reply in some versions; verse 6 in YLT omitted closing punctuation; and the first pass included speaker attributions/Peter's answers around the commands in verses 15–17 and 19. Corrected all five translation files and inspected the resulting red segments directly.
+- Added regression tests for all 50 entries, source-text reconstruction, Peter's replies, the repeated question in verse 17, and the narrator's explanation in verse 19.
+- Compared all 50 annotation texts with the corresponding read-only Supabase production rows. The final structural/source audit found no text mismatches, missing spans, invalid boundaries, or overlaps.
+- Commits: initial KJV `492feb1`, WEB `13ab429`, ASV `e292eab`, BSB `e0f2535`, YLT `3eab635`; boundary corrections KJV `0fcc138`, WEB `9e37502`, ASV `31a6063`, BSB `2198901`, YLT `0bde2bd`; tests `8e95aac`.
+- Vitest, API typecheck, and production build remain unexecuted through the connected GitHub tools; tests are committed but not reported as passing.
+- Next: perform a cross-chapter audit of the John 8–21 work and check deployment statuses before declaring this review batch complete.
