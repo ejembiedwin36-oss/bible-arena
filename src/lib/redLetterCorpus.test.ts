@@ -2606,3 +2606,22 @@ describe('John red-letter closing punctuation', () => {
     }
   });
 });
+
+describe('John red-letter opening quotation marks', () => {
+  it('includes opening quotation marks with the spoken text', () => {
+    const cases = [
+      { corpus: webJohn, chapter: 10, verse: 1, quote: '“' },
+      ...[ [8, 26], [8, 49], [8, 58], [9, 37], [9, 41], [10, 1], [10, 25], [11, 23], [11, 34], [11, 39] ].map(([chapter, verse]) => ({ corpus: bsbJohn, chapter, verse, quote: '“' })),
+      ...[ [8, 15], [8, 37], [8, 44], [8, 45], [9, 7], [10, 1], [10, 10], [10, 11], [10, 14], [10, 17], [11, 34] ].map(([chapter, verse]) => ({ corpus: yltJohn, chapter, verse, quote: "'" })),
+    ] as const;
+
+    for (const item of cases) {
+      const corpus = item.corpus as unknown as ChapterCorpus;
+      const verse = corpus[String(item.chapter)][String(item.verse)];
+      const parts = redLetterVerse(corpus, item.chapter, item.verse, verse.text);
+      expect(parts[0].red, `${item.chapter}:${item.verse} opening quote`).toBe(true);
+      expect(parts[0].text.startsWith(item.quote), `${item.chapter}:${item.verse} quote mark`).toBe(true);
+      expect(parts.map((part) => part.text).join('')).toBe(verse.text);
+    }
+  });
+});
