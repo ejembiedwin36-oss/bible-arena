@@ -3753,7 +3753,7 @@
       "spans": [
         {
           "start": 47,
-          "end": 110
+          "end": 108
         }
       ]
     },
@@ -3771,7 +3771,7 @@
       "spans": [
         {
           "start": 22,
-          "end": 37
+          "end": 35
         }
       ]
     },
@@ -3783,7 +3783,7 @@
           "end": 116
         },
         {
-          "start": 206,
+          "start": 188,
           "end": 221
         }
       ]
@@ -3796,7 +3796,7 @@
           "end": 81
         },
         {
-          "start": 171,
+          "start": 153,
           "end": 186
         }
       ]
@@ -3810,11 +3810,11 @@
         },
         {
           "start": 138,
-          "end": 164
+          "end": 163
         },
         {
-          "start": 282,
-          "end": 296
+          "start": 261,
+          "end": 295
         }
       ]
     },
@@ -3831,7 +3831,7 @@
       "text": "and this he said, signifying by what death he shall glorify God; and having said this, he saith to him, 'Be following me.'",
       "spans": [
         {
-          "start": 105,
+          "start": 87,
           "end": 122
         }
       ]
@@ -3841,7 +3841,7 @@
       "spans": [
         {
           "start": 21,
-          "end": 96
+          "end": 178
         }
       ]
     }
