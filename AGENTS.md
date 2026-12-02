@@ -736,3 +736,12 @@ The Reader now offers the red-letter control for KJV, WEB, ASV, BSB, and YLT. AS
 - The 423 annotated verses per edition (2,115 entries total) remain source-aligned with Supabase and have structurally valid, non-overlapping spans.
 - Vercel continues to report the account build-rate-limit failure; do not interpret that status as a failed GitHub build or as confirmation of a new Vercel deployment.
 - Next review: continue checking unannotated John verses for any remaining direct speech by Jesus, then broaden the semantic review beyond the currently selected 423 verses per edition.
+
+## Coverage sweep and latest green run — 2026-12-02
+
+- Reviewed unannotated verses across John 1–21 in the KJV and BSB corpora using speaker-attribution and direct-speech cues. The candidates surfaced by that sweep were other speakers (including John the Baptist, the healed man, Martha, disciples, the crowd, Pilate) or narrator retellings/quotations, not additional direct Jesus speech to mark. This is a targeted cue-based sweep, not a claim that every unannotated verse has received a complete manual review.
+- Checked John 11 and John 13 specifically: the new John 11:7 and John 13:11 passages are now included in both the expanded chapter lists and exact expected-speech tests for all five editions.
+- Added a dedicated BSB John 18:37 test for both of Jesus' speech segments, with the attribution “Jesus answered” kept black.
+- Latest code/test commit `419fe8d`: CI run `46854482030` passed 471 tests (29 files), API type-check, and production build. Reader verification run `46854481964` passed the same 471 tests, `typecheck:api`, full TypeScript `npx tsc --noEmit`, and production build.
+- No new Bible text or annotation entries were added in this sweep; the source-aligned scope remains 423 annotated verses per edition (2,115 entries total).
+- Vercel still reports the build-rate-limit account status. GitHub Actions is green; a new Vercel deployment is not confirmed by that status.
