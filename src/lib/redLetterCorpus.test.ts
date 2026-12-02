@@ -2382,3 +2382,50 @@ describe('John chapter 18 red-letter annotations across all five translations', 
     expect(john['18']['35']).toBeUndefined();
   });
 });
+
+const john19ReviewedVerses = [11, 26, 27, 28, 30] as const;
+
+describe('John chapter 19 red-letter annotations across all five translations', () => {
+  const versions = [
+    { version: 'KJV', corpus: john },
+    { version: 'WEB', corpus: webJohn },
+    { version: 'ASV', corpus: asvJohn },
+    { version: 'BSB', corpus: bsbJohn },
+    { version: 'YLT', corpus: yltJohn },
+  ] as const;
+
+  it.each(versions)('$version preserves source text and marks Jesus’ John 19 words red', ({ version, corpus }) => {
+    const typedCorpus = corpus as unknown as ChapterCorpus;
+    for (const verseNumber of john19ReviewedVerses) {
+      const verse = typedCorpus['19'][String(verseNumber)];
+      expect(verse, `${version} John 19:${verseNumber} annotation should exist`).toBeDefined();
+      const parts = redLetterVerse(typedCorpus, 19, verseNumber, verse.text);
+      expect(parts.map((part) => part.text).join('')).toBe(verse.text);
+      expect(parts.some((part) => part.red), `${version} John 19:${verseNumber} should contain Jesus’ words`).toBe(true);
+    }
+  });
+
+  it('keeps Pilate’s speech and the narration around Jesus’ final words black', () => {
+    for (const verseNumber of [10, 14, 15, 35]) {
+      expect(john['19'][String(verseNumber)]).toBeUndefined();
+    }
+    const verse27 = bsbJohn['19']['27'];
+    const parts27 = redLetterVerse(bsbJohn, 19, 27, verse27.text);
+    expect(parts27.filter((part) => part.red).map((part) => part.text)).toEqual(['“Here is your mother.”']);
+    expect(parts27.some((part) => !part.red && part.text.includes('So from that hour'))).toBe(true);
+  });
+
+  it('marks the BSB dialogue and final sayings exactly', () => {
+    const expected: Record<number, string> = {
+      11: 'You would have no authority over Me if it were not given to you from above. Therefore the one who handed Me over to you is guilty of greater sin.”',
+      26: '“Woman, here is your son.”',
+      28: '“I am thirsty.”',
+      30: '“It is finished.”',
+    };
+    for (const [verseNumber, spokenText] of Object.entries(expected)) {
+      const verse = bsbJohn['19'][verseNumber];
+      const parts = redLetterVerse(bsbJohn, 19, Number(verseNumber), verse.text);
+      expect(parts.filter((part) => part.red).map((part) => part.text).join('')).toBe(spokenText);
+    }
+  });
+});
