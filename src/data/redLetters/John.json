@@ -2188,6 +2188,15 @@
         }
       ]
     },
+    "7": {
+      "text": "Then after that saith he to his disciples, Let us go into Judaea again.",
+      "spans": [
+        {
+          "start": 43,
+          "end": 71
+        }
+      ]
+    },
     "9": {
       "text": "Jesus answered, Are there not twelve hours in the day? If any man walk in the day, he stumbleth not, because he seeth the light of this world.",
       "spans": [
@@ -2531,6 +2540,15 @@
         {
           "start": 20,
           "end": 128
+        }
+      ]
+    },
+    "11": {
+      "text": "For he knew who should betray him; therefore said he, Ye are not all clean.",
+      "spans": [
+        {
+          "start": 54,
+          "end": 75
         }
       ]
     },
@@ -3865,7 +3883,7 @@
       "spans": [
         {
           "start": 56,
-          "end": 117
+          "end": 71
         }
       ]
     }
