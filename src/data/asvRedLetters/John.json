@@ -3744,7 +3744,7 @@
       "spans": [
         {
           "start": 33,
-          "end": 64
+          "end": 87
         }
       ]
     },
@@ -3783,7 +3783,7 @@
           "end": 115
         },
         {
-          "start": 196,
+          "start": 177,
           "end": 210
         }
       ]
@@ -3796,7 +3796,7 @@
           "end": 72
         },
         {
-          "start": 153,
+          "start": 134,
           "end": 167
         }
       ]
@@ -3813,7 +3813,7 @@
           "end": 144
         },
         {
-          "start": 251,
+          "start": 229,
           "end": 265
         }
       ]
@@ -3831,7 +3831,7 @@
       "text": "Now this he spake, signifying by what manner of death he should glorify God. And when he had spoken this, he saith unto him, Follow me.",
       "spans": [
         {
-          "start": 125,
+          "start": 106,
           "end": 135
         }
       ]
