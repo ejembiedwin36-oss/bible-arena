@@ -1,6 +1,6 @@
 # Bible Arena — Product Requirements Document (PRD)
 
-**Version:** 1.0  
+**Version:** 1.1  
 **Status:** Living product definition  
 **Product:** Bible Arena  
 **Type:** Multilingual Bible reading, study, devotional, audio, learning, and AI-assisted Scripture platform
@@ -143,3 +143,65 @@ Bible Arena must not scrape copyrighted Bible translations or audio merely becau
 ## 10. Product truth rule
 
 Documentation and UI must distinguish implemented infrastructure from real available content. For example, listing Idoma in the catalogue does not mean Idoma Scripture has been licensed/imported, and deploying an ASR model does not prove production accuracy until it has been tested.
+
+
+## 11. Current implementation baseline (verified 2026-12-02)
+
+This section records the current state of the product so that requirements are not mistaken for completed features.
+
+### Available English Scripture editions
+
+The live production catalogue currently contains five active English editions:
+
+| Edition | Production verse rows |
+|---|---:|
+| King James Version (KJV) | 31,102 |
+| World English Bible (WEB) | 31,098 |
+| American Standard Version (ASV, 1901) | 31,086 |
+| Berean Standard Bible (BSB) | 31,086 |
+| Young's Literal Translation (YLT) | 31,102 |
+| **Total** | **154,474** |
+
+The production catalogue marks all five editions active and rights-verified. Edition-specific verse counts and reference keys can differ. The application must preserve each edition's own text and reference structure rather than assuming every translation has an identical verse set.
+
+### Implemented application areas
+
+The active application includes the Bible Reader, version selection, Verse Study, Topic Study, bookmarks, verse-linked personal notes, Daily Devotion, and the starter Bible Arena Challenge. These features have implementation and test coverage, but their completeness, production data availability, and deployment status must be assessed separately.
+
+### Red-letter words of Jesus — current scope
+
+The active Reader uses separate red-letter annotation corpora for KJV, WEB, ASV, BSB, and YLT. The current selected scope is 423 annotated verses per edition in the Gospel of John, representing 2,115 edition/verse entries.
+
+Requirements for this feature:
+
+1. Highlight only the words actually spoken by Jesus in the selected translation.
+2. Match annotation source text exactly to the corresponding edition's verse text.
+3. Use valid, non-empty, in-range, non-overlapping character spans.
+4. Keep narrator text, speaker attributions, and other speakers' replies unhighlighted unless the words are explicitly part of Jesus' speech.
+5. Preserve punctuation and quotation boundaries consistently with the selected translation.
+6. Keep each translation's annotation data independent; never reuse offsets from one edition for another.
+7. Provide regression tests for exact speech, excluded speech, source text, and span boundaries.
+8. Verify the actual Reader styling in light and dark themes; data correctness alone does not prove the red colour is visible.
+
+The current 423-verse-per-edition set has passed a read-only source-text and span-structure comparison against the corresponding production verse rows. This does not establish that every verse in John has been annotated or that all speaker boundaries have received a complete manual semantic review. Annotation expansion remains in progress.
+
+### Verification and deployment truth
+
+The latest fully green verification recorded in the project log passed 471 tests across 29 test files, API type-check, full TypeScript checking, and production build on commit `419fe8d`. Subsequent red-letter source/test corrections were made after that checkpoint and still require a fresh complete verification run. Vercel currently reports an account build-rate-limit failure; the newest changes must not be described as deployed until a successful deployment is confirmed.
+
+### Idoma status
+
+The Idoma ASR integration code and secure proxy path are prepared, but live paid GPU hosting has been postponed. No production-quality Idoma transcription accuracy claim may be made without end-to-end testing on consented, representative Idoma speech. The complete authorized Idoma Bible text has not yet been imported.
+
+## 12. Acceptance and release discipline
+
+A feature is not considered production-complete solely because its UI or integration code exists. Completion evidence should identify:
+
+- the implemented user journey and active route;
+- the authorized content/data source;
+- automated test results and the exact commit tested;
+- type-check/build results where applicable;
+- production deployment status, checked independently from GitHub CI;
+- known limitations and the next exact action.
+
+The product owner must approve production database/schema/security changes, paid infrastructure, and production deployment actions before they are performed.
