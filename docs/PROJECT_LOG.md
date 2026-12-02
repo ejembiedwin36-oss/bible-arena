@@ -1234,3 +1234,12 @@ The YLT source-preparation workflow run `45942618006` completed successfully.
 - Rechecked all 421 annotated verses in each of the five editions against production Supabase text: 2,105 entries, with zero source mismatches, missing spans, invalid boundaries, or overlaps.
 - Commits: KJV extra span corrections `6c6194f`, KJV edge corrections `a19fad2`; regression tests `f711c7d` and `621f16b`; punctuation corrections KJV `6cce4e5`, WEB `2bd3248`, ASV `9bd4f5f`, BSB `ba569e8`, YLT `cb15015`; punctuation regression test `ef0d1ad`.
 - Automated Vitest, API typecheck, and production build remain unexecuted. The Vercel build-rate-limit status is a hosting limitation, not evidence of test success or failure.
+
+## John speech-edge punctuation and quotation audit — 2026-12-02
+
+- Continued the KJV edge review and corrected two more incomplete spans: John 4:26 now includes the final word “he,” and John 6:62 now includes the opening word “What.” Both exact spoken passages are protected by tests.
+- A punctuation scan found omitted sentence punctuation or closing quotation marks in John 18:9 across all five editions, plus selected BSB John 4:17, 8:58 and John 21:17 spans. Extended those red spans to include the complete spoken ending.
+- A separate opening-boundary scan found opening quotation marks left black in WEB John 10:1, 10 BSB passages, and 11 YLT passages. Included the quotation marks with the spoken text and added a regression test covering all 22 cases. Updated existing exact-text expectations affected by these changes.
+- Rechecked the selected annotations: no remaining punctuation-only opening gaps were found. The only trailing non-letter suffixes left outside spans are the ASV John 8:11 square-bracket marker and the YLT John 6:5 narration dash; neither is part of Jesus' spoken words.
+- Commits: KJV edge correction `a19fad2`, edge regression `621f16b`; punctuation corrections KJV `6cce4e5`, WEB `2bd3248`, ASV `9bd4f5f`, BSB `ba569e8`, YLT `cb15015`; opening-quote corrections WEB `728e8a2`, BSB `c258cfd`, YLT `d1bc80a`; punctuation/quote tests `ef0d1ad`, `77b4582`, and adjusted assertions `0c244ef`.
+- The 2,105-entry Supabase source and structural audit remains clean. Vitest, API typecheck, and production build still have not been executed; Vercel is returning its build-rate-limit failure status.
