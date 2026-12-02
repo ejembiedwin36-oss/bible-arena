@@ -1064,3 +1064,13 @@ The YLT source-preparation workflow run `45942618006` completed successfully.
 - Commits: KJV `3e7f67e`, WEB `92b2b30`, ASV `77df528`, BSB `dfaba20`, YLT `cc267ad`, and John 9 regression tests `154318e`.
 - Vitest execution is still unverified through the connected GitHub tools. The earlier 368-test result is from commit `a56c6f7`; it must not be treated as validation of these new tests.
 - Next: review the remaining John 9 mixed-speech and quotation boundaries, then continue to John 10. Run the full test suite and type/build checks in an execution environment before declaring verification complete.
+
+## John chapter 10 checkpoint — 2026-12-02
+
+- Added Jesus-speech spans for 29 selected verses in John 10 to KJV, WEB, ASV, BSB, and YLT (145 annotations): verses 1–5, 7–18, 25–30, 32, and 34–38.
+- Preserved the narrator's explanation in verse 6 and dialogue from the Jews in verses 19–24, 31, and 33 as non-red text by leaving those verses unannotated.
+- Kept BSB John 10:25 in two red spans around the words “Jesus replied”; opening quotation marks in WEB, BSB, and YLT are excluded from the red spans. The scriptural quotation in verses 34–36 remains part of Jesus’ speech.
+- Added regression coverage for all 29 selected verses in all five editions, BSB's split attribution in 10:25, and representative unannotated narration/other-speaker verses.
+- Compared all 145 annotation source texts directly with the corresponding read-only Supabase production verse rows. A structural audit found no source-text mismatches, missing spans, invalid boundaries, or overlapping spans. This does not prove the tests have executed; Vitest remains unverified through the connected GitHub tools.
+- Commits: KJV `0528297`, WEB `58d7809`, ASV `e481973`, BSB `b7b2770`, YLT `66290d4`, and John 10 tests `5875a85`.
+- Next: continue the verse-by-verse speaker review into John 11, while keeping all text retrieval read-only and avoiding any production database changes for red-letter work.
