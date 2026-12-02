@@ -1840,7 +1840,7 @@ describe('John 8 translated red-letter annotations', () => {
       const typedCorpus = corpus as unknown as ChapterCorpus;
       for (const verseNumber of [14, 34]) {
         const verse = typedCorpus['8'][String(verseNumber)];
-        const parts = redLetterVerse(corpus, 8, verseNumber, verse.text);
+        const parts = redLetterVerse(typedCorpus, 8, verseNumber, verse.text);
         expect(parts[0].red, `${version} John 8:${verseNumber} attribution should remain black`).toBe(false);
       }
     }
