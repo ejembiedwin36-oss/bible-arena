@@ -1813,9 +1813,15 @@ describe('Matthew chapter 11 translation-specific red-letter spans', () => {
 });
 
 
-describe('John 8 translated red-letter annotations', () => {
-  const reviewedVerses = [12, 14, 16, 19, 21, 23, 24, 28, 31, 32, 34, 36, 44, 51, 56, 58];
+describe('John 8 red-letter annotations across all five translations', () => {
+  const reviewedVerses = [
+    7, 10, 11, 12, 14, 15, 16, 17, 18, 19,
+    21, 23, 24, 25, 26, 28, 29, 31, 32, 34,
+    35, 36, 37, 38, 39, 40, 41, 42, 43, 44,
+    45, 46, 47, 49, 50, 51, 54, 55, 56, 58,
+  ];
   const translatedCorpora = [
+    ['KJV', john],
     ['WEB', webJohn],
     ['ASV', asvJohn],
     ['BSB', bsbJohn],
