@@ -3831,8 +3831,8 @@
       "text": "So He called out to them, “Children, do you have any fish?” “No,” they answered.",
       "spans": [
         {
-          "start": 27,
-          "end": 59
+          "start": 26,
+          "end": 80
         }
       ]
     },
@@ -3858,7 +3858,7 @@
       "text": "“Come, have breakfast,” Jesus said to them. None of the disciples dared to ask Him, “Who are You?” They knew it was the Lord.",
       "spans": [
         {
-          "start": 1,
+          "start": 0,
           "end": 23
         }
       ]
@@ -3871,7 +3871,7 @@
           "end": 108
         },
         {
-          "start": 174,
+          "start": 158,
           "end": 189
         }
       ]
@@ -3884,7 +3884,7 @@
           "end": 63
         },
         {
-          "start": 130,
+          "start": 113,
           "end": 149
         }
       ]
@@ -3901,8 +3901,8 @@
           "end": 141
         },
         {
-          "start": 226,
-          "end": 240
+          "start": 206,
+          "end": 239
         }
       ]
     },
@@ -3919,7 +3919,7 @@
       "text": "Jesus said this to indicate the kind of death by which Peter would glorify God. And after He had said this, He told him, “Follow Me.” Jesus and the Beloved Disciple",
       "spans": [
         {
-          "start": 122,
+          "start": 108,
           "end": 133
         }
       ]
