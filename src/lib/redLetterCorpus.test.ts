@@ -2258,3 +2258,44 @@ describe('John chapter 15 red-letter annotations across all five translations', 
     expect(verse17.some((part) => !part.red && part.text.includes('The Hatred of the World'))).toBe(true);
   });
 });
+
+const john16ReviewedVerses = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 31, 32, 33] as const;
+
+describe('John chapter 16 red-letter annotations across all five translations', () => {
+  const versions = [
+    { version: 'KJV', corpus: john },
+    { version: 'WEB', corpus: webJohn },
+    { version: 'ASV', corpus: asvJohn },
+    { version: 'BSB', corpus: bsbJohn },
+    { version: 'YLT', corpus: yltJohn },
+  ] as const;
+
+  it.each(versions)('$version preserves source text and has reviewed John 16 Jesus-speech spans', ({ version, corpus }) => {
+    const typedCorpus = corpus as unknown as ChapterCorpus;
+    for (const verseNumber of john16ReviewedVerses) {
+      const verse = typedCorpus['16'][String(verseNumber)];
+      expect(verse, `${version} John 16:${verseNumber} annotation should exist`).toBeDefined();
+      const parts = redLetterVerse(typedCorpus, 16, verseNumber, verse.text);
+      expect(parts.map((part) => part.text).join('')).toBe(verse.text);
+      expect(parts.some((part) => part.red), `${version} John 16:${verseNumber} should contain Jesus’ words`).toBe(true);
+    }
+  });
+
+  it('keeps BSB narration headings and the attribution in verse 31 black', () => {
+    for (const [verseNumber, heading] of [[4, 'The Promise of the Holy Spirit'], [16, 'Grief Will Turn to Joy'], [22, 'Ask in My Name']] as const) {
+      const verse = bsbJohn['16'][String(verseNumber)];
+      const parts = redLetterVerse(bsbJohn, 16, verseNumber, verse.text);
+      expect(parts.some((part) => !part.red && part.text.includes(heading))).toBe(true);
+    }
+    const verse31 = bsbJohn['16']['31'];
+    const parts31 = redLetterVerse(bsbJohn, 16, 31, verse31.text);
+    expect(parts31.filter((part) => part.red).map((part) => part.text)).toEqual(['“Do you finally believe?”']);
+    expect(parts31.some((part) => !part.red && part.text.includes('Jesus replied'))).toBe(true);
+  });
+
+  it('does not mark the disciples’ dialogue as Jesus’ speech', () => {
+    for (const verseNumber of [17, 18, 29, 30]) {
+      expect(john['16'][String(verseNumber)]).toBeUndefined();
+    }
+  });
+});
