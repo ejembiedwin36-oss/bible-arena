@@ -2571,10 +2571,11 @@ describe('KJV John 3–7 complete spoken-word spans', () => {
       '7:19': 'Did not Moses give you the law, and yet none of you keepeth the law? Why go ye about to kill me?',
       '7:34': 'Ye shall seek me, and shall not find me: and where I am, thither ye cannot come.',
     };
+    const corpus = john as unknown as ChapterCorpus;
     for (const [reference, spokenText] of Object.entries(expected)) {
       const [chapter, verseNumber] = reference.split(':').map(Number);
-      const verse = john[String(chapter) as keyof typeof john][String(verseNumber) as never];
-      const parts = redLetterVerse(john, chapter, verseNumber, verse.text);
+      const verse = corpus[String(chapter)][String(verseNumber)];
+      const parts = redLetterVerse(corpus, chapter, verseNumber, verse.text);
       expect(parts.filter((part) => part.red).map((part) => part.text).join(''), reference).toBe(spokenText);
       expect(parts.map((part) => part.text).join(''), reference).toBe(verse.text);
     }
