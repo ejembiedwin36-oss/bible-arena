@@ -1981,7 +1981,7 @@ describe('John chapter 9 Jesus-speech spans across all five translations', () =>
   });
 });
 
-const john10ReviewedVerses = [
+const john10ExpandedReviewedVerses = [
   1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18,
   25, 26, 27, 28, 29, 30, 32, 34, 35, 36, 37, 38,
 ] as const;
@@ -1997,7 +1997,7 @@ describe('John chapter 10 red-letter annotations across all five translations', 
 
   it.each(versions)('$version has complete reviewed Jesus-speech annotations in John 10', ({ version, corpus }) => {
     const typedCorpus = corpus as unknown as ChapterCorpus;
-    for (const verseNumber of john10ReviewedVerses) {
+    for (const verseNumber of john10ExpandedReviewedVerses) {
       const verse = typedCorpus['10'][String(verseNumber)];
       expect(verse, `${version} John 10:${verseNumber} annotation should exist`).toBeDefined();
       const parts = redLetterVerse(typedCorpus, 10, verseNumber, verse.text);
@@ -2027,7 +2027,7 @@ describe('John chapter 10 red-letter annotations across all five translations', 
   });
 });
 
-const john11ReviewedVerses = [4, 9, 10, 11, 14, 15, 23, 25, 26, 34, 39, 40, 41, 42, 43, 44] as const;
+const john11ExpandedReviewedVerses = [4, 9, 10, 11, 14, 15, 23, 25, 26, 34, 39, 40, 41, 42, 43, 44] as const;
 
 describe('John chapter 11 red-letter annotations across all five translations', () => {
   const versions = [
@@ -2040,7 +2040,7 @@ describe('John chapter 11 red-letter annotations across all five translations', 
 
   it.each(versions)('$version has reviewed Jesus-speech annotations in John 11', ({ version, corpus }) => {
     const typedCorpus = corpus as unknown as ChapterCorpus;
-    for (const verseNumber of john11ReviewedVerses) {
+    for (const verseNumber of john11ExpandedReviewedVerses) {
       const verse = typedCorpus['11'][String(verseNumber)];
       expect(verse, `${version} John 11:${verseNumber} annotation should exist`).toBeDefined();
       const parts = redLetterVerse(typedCorpus, 11, verseNumber, verse.text);
@@ -2074,7 +2074,7 @@ describe('John chapter 11 red-letter annotations across all five translations', 
   });
 });
 
-const john12ReviewedVerses = [7, 8, 23, 24, 25, 26, 27, 28, 30, 31, 32, 35, 36, 44, 45, 46, 47, 48, 49, 50] as const;
+const john12ExpandedReviewedVerses = [7, 8, 23, 24, 25, 26, 27, 28, 30, 31, 32, 35, 36, 44, 45, 46, 47, 48, 49, 50] as const;
 
 describe('John chapter 12 red-letter annotations across all five translations', () => {
   const versions = [
@@ -2087,7 +2087,7 @@ describe('John chapter 12 red-letter annotations across all five translations', 
 
   it.each(versions)('$version preserves the source text and has reviewed John 12 speech spans', ({ version, corpus }) => {
     const typedCorpus = corpus as unknown as ChapterCorpus;
-    for (const verseNumber of john12ReviewedVerses) {
+    for (const verseNumber of john12ExpandedReviewedVerses) {
       const verse = typedCorpus['12'][String(verseNumber)];
       expect(verse, `${version} John 12:${verseNumber} annotation should exist`).toBeDefined();
       const parts = redLetterVerse(typedCorpus, 12, verseNumber, verse.text);
@@ -2127,7 +2127,7 @@ describe('John chapter 12 red-letter annotations across all five translations', 
   });
 });
 
-const john13ReviewedVerses = [7, 8, 10, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 26, 27, 31, 32, 33, 34, 35, 36, 38] as const;
+const john13ExpandedReviewedVerses = [7, 8, 10, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 26, 27, 31, 32, 33, 34, 35, 36, 38] as const;
 
 describe('John chapter 13 red-letter annotations across all five translations', () => {
   const versions = [
@@ -2140,7 +2140,7 @@ describe('John chapter 13 red-letter annotations across all five translations', 
 
   it.each(versions)('$version preserves source text and has reviewed John 13 speech spans', ({ version, corpus }) => {
     const typedCorpus = corpus as unknown as ChapterCorpus;
-    for (const verseNumber of john13ReviewedVerses) {
+    for (const verseNumber of john13ExpandedReviewedVerses) {
       const verse = typedCorpus['13'][String(verseNumber)];
       expect(verse, `${version} John 13:${verseNumber} annotation should exist`).toBeDefined();
       const parts = redLetterVerse(typedCorpus, 13, verseNumber, verse.text);
@@ -2190,7 +2190,7 @@ describe('John chapter 13 red-letter annotations across all five translations', 
   });
 });
 
-const john14ReviewedVerses = [1, 2, 3, 4, 6, 7, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 23, 24, 25, 26, 27, 28, 29, 30, 31] as const;
+const john14ExpandedReviewedVerses = [1, 2, 3, 4, 6, 7, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 23, 24, 25, 26, 27, 28, 29, 30, 31] as const;
 
 describe('John chapter 14 red-letter annotations across all five translations', () => {
   const versions = [
@@ -2203,7 +2203,7 @@ describe('John chapter 14 red-letter annotations across all five translations', 
 
   it.each(versions)('$version preserves source text and has reviewed John 14 Jesus-speech spans', ({ version, corpus }) => {
     const typedCorpus = corpus as unknown as ChapterCorpus;
-    for (const verseNumber of john14ReviewedVerses) {
+    for (const verseNumber of john14ExpandedReviewedVerses) {
       const verse = typedCorpus['14'][String(verseNumber)];
       expect(verse, `${version} John 14:${verseNumber} annotation should exist`).toBeDefined();
       const parts = redLetterVerse(typedCorpus, 14, verseNumber, verse.text);
@@ -2229,7 +2229,7 @@ describe('John chapter 14 red-letter annotations across all five translations', 
   });
 });
 
-const john15ReviewedVerses = Array.from({ length: 27 }, (_, index) => index + 1);
+const john15ExpandedReviewedVerses = Array.from({ length: 27 }, (_, index) => index + 1);
 
 describe('John chapter 15 red-letter annotations across all five translations', () => {
   const versions = [
@@ -2242,7 +2242,7 @@ describe('John chapter 15 red-letter annotations across all five translations', 
 
   it.each(versions)('$version preserves source text and marks Jesus’ John 15 discourse red', ({ version, corpus }) => {
     const typedCorpus = corpus as unknown as ChapterCorpus;
-    for (const verseNumber of john15ReviewedVerses) {
+    for (const verseNumber of john15ExpandedReviewedVerses) {
       const verse = typedCorpus['15'][String(verseNumber)];
       expect(verse, `${version} John 15:${verseNumber} annotation should exist`).toBeDefined();
       const parts = redLetterVerse(typedCorpus, 15, verseNumber, verse.text);
@@ -2259,7 +2259,7 @@ describe('John chapter 15 red-letter annotations across all five translations', 
   });
 });
 
-const john16ReviewedVerses = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 31, 32, 33] as const;
+const john16ExpandedReviewedVerses = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 31, 32, 33] as const;
 
 describe('John chapter 16 red-letter annotations across all five translations', () => {
   const versions = [
@@ -2272,7 +2272,7 @@ describe('John chapter 16 red-letter annotations across all five translations', 
 
   it.each(versions)('$version preserves source text and has reviewed John 16 Jesus-speech spans', ({ version, corpus }) => {
     const typedCorpus = corpus as unknown as ChapterCorpus;
-    for (const verseNumber of john16ReviewedVerses) {
+    for (const verseNumber of john16ExpandedReviewedVerses) {
       const verse = typedCorpus['16'][String(verseNumber)];
       expect(verse, `${version} John 16:${verseNumber} annotation should exist`).toBeDefined();
       const parts = redLetterVerse(typedCorpus, 16, verseNumber, verse.text);
@@ -2300,7 +2300,7 @@ describe('John chapter 16 red-letter annotations across all five translations', 
   });
 });
 
-const john17ReviewedVerses = Array.from({ length: 26 }, (_, index) => index + 1);
+const john17ExpandedReviewedVerses = Array.from({ length: 26 }, (_, index) => index + 1);
 
 describe('John chapter 17 red-letter annotations across all five translations', () => {
   const versions = [
@@ -2313,7 +2313,7 @@ describe('John chapter 17 red-letter annotations across all five translations', 
 
   it.each(versions)('$version preserves source text and marks Jesus’ prayer in John 17 red', ({ version, corpus }) => {
     const typedCorpus = corpus as unknown as ChapterCorpus;
-    for (const verseNumber of john17ReviewedVerses) {
+    for (const verseNumber of john17ExpandedReviewedVerses) {
       const verse = typedCorpus['17'][String(verseNumber)];
       expect(verse, `${version} John 17:${verseNumber} annotation should exist`).toBeDefined();
       const parts = redLetterVerse(typedCorpus, 17, verseNumber, verse.text);
@@ -2330,7 +2330,7 @@ describe('John chapter 17 red-letter annotations across all five translations', 
   });
 });
 
-const john18ReviewedVerses = [4, 5, 6, 7, 8, 9, 11, 20, 21, 23, 34, 36, 37] as const;
+const john18ExpandedReviewedVerses = [4, 5, 6, 7, 8, 9, 11, 20, 21, 23, 34, 36, 37] as const;
 
 describe('John chapter 18 red-letter annotations across all five translations', () => {
   const versions = [
@@ -2343,7 +2343,7 @@ describe('John chapter 18 red-letter annotations across all five translations', 
 
   it.each(versions)('$version preserves source text and has reviewed John 18 Jesus-speech spans', ({ version, corpus }) => {
     const typedCorpus = corpus as unknown as ChapterCorpus;
-    for (const verseNumber of john18ReviewedVerses) {
+    for (const verseNumber of john18ExpandedReviewedVerses) {
       const verse = typedCorpus['18'][String(verseNumber)];
       expect(verse, `${version} John 18:${verseNumber} annotation should exist`).toBeDefined();
       const parts = redLetterVerse(typedCorpus, 18, verseNumber, verse.text);
@@ -2383,7 +2383,7 @@ describe('John chapter 18 red-letter annotations across all five translations', 
   });
 });
 
-const john19ReviewedVerses = [11, 26, 27, 28, 30] as const;
+const john19ExpandedReviewedVerses = [11, 26, 27, 28, 30] as const;
 
 describe('John chapter 19 red-letter annotations across all five translations', () => {
   const versions = [
@@ -2396,7 +2396,7 @@ describe('John chapter 19 red-letter annotations across all five translations', 
 
   it.each(versions)('$version preserves source text and marks Jesus’ John 19 words red', ({ version, corpus }) => {
     const typedCorpus = corpus as unknown as ChapterCorpus;
-    for (const verseNumber of john19ReviewedVerses) {
+    for (const verseNumber of john19ExpandedReviewedVerses) {
       const verse = typedCorpus['19'][String(verseNumber)];
       expect(verse, `${version} John 19:${verseNumber} annotation should exist`).toBeDefined();
       const parts = redLetterVerse(typedCorpus, 19, verseNumber, verse.text);
@@ -2430,7 +2430,7 @@ describe('John chapter 19 red-letter annotations across all five translations', 
   });
 });
 
-const john20ReviewedVerses = [15, 16, 17, 19, 21, 22, 23, 26, 27, 29] as const;
+const john20ExpandedReviewedVerses = [15, 16, 17, 19, 21, 22, 23, 26, 27, 29] as const;
 
 describe('John chapter 20 red-letter annotations across all five translations', () => {
   const versions = [
@@ -2443,7 +2443,7 @@ describe('John chapter 20 red-letter annotations across all five translations', 
 
   it.each(versions)('$version preserves source text and marks Jesus’ resurrection words red', ({ version, corpus }) => {
     const typedCorpus = corpus as unknown as ChapterCorpus;
-    for (const verseNumber of john20ReviewedVerses) {
+    for (const verseNumber of john20ExpandedReviewedVerses) {
       const verse = typedCorpus['20'][String(verseNumber)];
       expect(verse, `${version} John 20:${verseNumber} annotation should exist`).toBeDefined();
       const parts = redLetterVerse(typedCorpus, 20, verseNumber, verse.text);
@@ -2482,7 +2482,7 @@ describe('John chapter 20 red-letter annotations across all five translations', 
   });
 });
 
-const john21ReviewedVerses = [5, 6, 10, 12, 15, 16, 17, 18, 19, 22] as const;
+const john21ExpandedReviewedVerses = [5, 6, 10, 12, 15, 16, 17, 18, 19, 22] as const;
 
 describe('John chapter 21 red-letter annotations across all five translations', () => {
   const versions = [
@@ -2495,7 +2495,7 @@ describe('John chapter 21 red-letter annotations across all five translations', 
 
   it.each(versions)('$version preserves source text and marks Jesus’ John 21 words red', ({ version, corpus }) => {
     const typedCorpus = corpus as unknown as ChapterCorpus;
-    for (const verseNumber of john21ReviewedVerses) {
+    for (const verseNumber of john21ExpandedReviewedVerses) {
       const verse = typedCorpus['21'][String(verseNumber)];
       expect(verse, `${version} John 21:${verseNumber} annotation should exist`).toBeDefined();
       const parts = redLetterVerse(typedCorpus, 21, verseNumber, verse.text);
