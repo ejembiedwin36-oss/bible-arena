@@ -2262,27 +2262,6 @@
           "start": 32,
           "end": 138
         }
-      ],
-      "addedWords": [
-        {
-          "start": 17,
-          "end": 21
-        }
-      ]
-    },
-    "7": {
-      "text": "Then after that saith he to his disciples, Let us go into Judaea again.",
-      "spans": [
-        {
-          "start": 43,
-          "end": 71
-        }
-      ],
-      "addedWords": [
-        {
-          "start": 28,
-          "end": 31
-        }
       ]
     },
     "9": {
@@ -2373,12 +2352,6 @@
           "start": 12,
           "end": 35
         }
-      ],
-      "addedWords": [
-        {
-          "start": 142,
-          "end": 146
-        }
       ]
     },
     "40": {
@@ -2397,16 +2370,6 @@
           "start": 110,
           "end": 155
         }
-      ],
-      "addedWords": [
-        {
-          "start": 30,
-          "end": 44
-        },
-        {
-          "start": 90,
-          "end": 93
-        }
       ]
     },
     "42": {
@@ -2414,17 +2377,7 @@
       "spans": [
         {
           "start": 0,
-          "end": 87
-        },
-        {
-          "start": 92,
           "end": 137
-        }
-      ],
-      "addedWords": [
-        {
-          "start": 88,
-          "end": 90
         }
       ]
     },
