@@ -2420,7 +2420,7 @@ describe('John chapter 19 red-letter annotations across all five translations', 
       11: 'You would have no authority over Me if it were not given to you from above. Therefore the one who handed Me over to you is guilty of greater sin.”',
       26: 'Woman, here is your son.”',
       28: 'I am thirsty.”',
-      30: 'It is finished.”',
+      30: '“It is finished.”',
     };
     for (const [verseNumber, spokenText] of Object.entries(expected)) {
       const verse = bsbJohn['19'][verseNumber];
