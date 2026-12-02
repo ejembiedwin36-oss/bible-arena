@@ -1053,3 +1053,14 @@ The YLT source-preparation workflow run `45942618006` completed successfully.
 - Vercel deployment status for the latest commit `c13cb18` is successful. The connected GitHub tools did not provide a way to execute the Vitest suite directly, so no claim is made that the new tests have run or passed. The previously recorded 368-test result belongs to earlier commit `a56c6f7`, not these follow-up changes.
 - Commits: `357ca9a` (all 40 John 8 verses across five versions in the test), `b6b0fee` (KJV span correction), and `c13cb18` (exact KJV regression assertions).
 - Next: continue a verse-by-verse semantic review of John 8 speaker boundaries in all five versions, then proceed to John 9. Run the full Vitest suite and API/type/build checks in an execution environment before declaring test verification complete.
+
+## John chapter 9 checkpoint — 2026-12-02
+
+- Continued after the John 8 review and added Jesus-speech annotations for John 9:3, 4, 5, 7, 35, 37, 39, and 41 in KJV, WEB, ASV, BSB, and YLT (40 verse annotations total).
+- Source wording was read from the connected production Bible catalogue for all five active editions. The database was queried read-only; no Supabase rows, schema, permissions, or settings were changed.
+- Speech boundaries were kept translation-specific: John 9:7 excludes the explanatory meaning of Siloam and the healing narration; BSB 9:37 and 9:41 use separate spans around the embedded speaker attributions; John 9:41 keeps the Pharisees’ quoted “We see” within Jesus’ spoken sentence.
+- Added regression tests that compare the exact red segments for all 40 translation/verse combinations, verify full displayed-text reconstruction, and check key narration/attribution exclusions.
+- Post-commit structural audit found 8 entries in each of the five John corpora, with no missing spans, invalid boundaries, or overlapping spans. This audit does not replace executing Vitest or a final visual reader check.
+- Commits: KJV `3e7f67e`, WEB `92b2b30`, ASV `77df528`, BSB `dfaba20`, YLT `cc267ad`, and John 9 regression tests `154318e`.
+- Vitest execution is still unverified through the connected GitHub tools. The earlier 368-test result is from commit `a56c6f7`; it must not be treated as validation of these new tests.
+- Next: review the remaining John 9 mixed-speech and quotation boundaries, then continue to John 10. Run the full test suite and type/build checks in an execution environment before declaring verification complete.
