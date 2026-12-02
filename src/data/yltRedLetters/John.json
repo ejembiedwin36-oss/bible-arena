@@ -1287,7 +1287,7 @@
       "text": "Again, therefore, Jesus spake to them, saying, 'I am the light of the world; he who is following me shall not walk in the darkness, but he shall have the light of the life.'",
       "spans": [
         {
-          "start": 48,
+          "start": 47,
           "end": 173
         }
       ]
@@ -1296,7 +1296,7 @@
       "text": "Jesus answered and said to them, 'And if I testify of myself — my testimony is true, because I have known whence I came, and whither I go, and ye — ye have not known whence I come, or whither I go.",
       "spans": [
         {
-          "start": 34,
+          "start": 33,
           "end": 197
         }
       ]
@@ -1341,7 +1341,7 @@
       "text": "They said, therefore, to him, 'Where is thy father?' Jesus answered, 'Ye have neither known me nor my Father: if me ye had known, my Father also ye had known.'",
       "spans": [
         {
-          "start": 70,
+          "start": 69,
           "end": 159
         }
       ]
@@ -1350,7 +1350,7 @@
       "text": "therefore said Jesus again to them, 'I go away, and ye will seek me, and in your sin ye shall die; whither I go away, ye are not able to come.'",
       "spans": [
         {
-          "start": 37,
+          "start": 36,
           "end": 143
         }
       ]
@@ -1359,7 +1359,7 @@
       "text": "and he said to them, 'Ye are from beneath, I am from above; ye are of this world, I am not of this world;",
       "spans": [
         {
-          "start": 22,
+          "start": 21,
           "end": 105
         }
       ]
@@ -1395,7 +1395,7 @@
       "text": "Jesus, therefore, said to them, 'When ye may lift up the Son of Man then ye will know that I am [he]; and of myself I do nothing, but according as my Father did teach me, these things I speak;",
       "spans": [
         {
-          "start": 33,
+          "start": 32,
           "end": 192
         }
       ]
@@ -1413,7 +1413,7 @@
       "text": "Jesus, therefore, said unto the Jews who believed in him, 'If ye may remain in my word, truly my disciples ye are, and ye shall know the truth,",
       "spans": [
         {
-          "start": 59,
+          "start": 58,
           "end": 143
         }
       ]
@@ -1431,8 +1431,8 @@
       "text": "Jesus answered them, 'Verily, verily, I say to you — Every one who is committing sin, is a servant of the sin,",
       "spans": [
         {
-          "start": 22,
-          "end": 85
+          "start": 21,
+          "end": 110
         }
       ]
     },
@@ -1611,8 +1611,8 @@
       "text": "Jesus said to them, 'Verily, verily, I say to you, Before Abraham's coming — I am;'",
       "spans": [
         {
-          "start": 21,
-          "end": 82
+          "start": 20,
+          "end": 83
         }
       ]
     }
