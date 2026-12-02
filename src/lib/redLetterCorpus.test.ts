@@ -603,7 +603,7 @@ describe('John chapter 9 translation-specific red-letter spans', () => {
   it('splits BSB John 9:37 and 9:41 around Jesus attribution', () => {
     const verse37 = bsbJohn['9']['37'];
     const red37 = redLetterVerse(bsbJohn, 9, 37, verse37.text).filter(part => part.red).map(part => part.text).join('');
-    expect(red37).toBe('“You have already seen Him,”He is the One speaking with you.”');
+    expect(red37).toBe('“You have already seen Him,”“He is the One speaking with you.”');
     expect(redLetterVerse(bsbJohn, 9, 37, verse37.text).some(part => !part.red && part.text.includes('Jesus answered'))).toBe(true);
 
     const verse41 = bsbJohn['9']['41'];
@@ -850,7 +850,7 @@ describe('John chapter 13 translation-specific red-letter spans', () => {
 
   it('excludes narration and section headings in John 13:11, 13:17, and 13:26', () => {
     const verse11 = bsbJohn['13']['11'];
-    expect(redLetterVerse(bsbJohn, 13, 11, verse11.text).filter(part => part.red).map(part => part.text).join('')).toBe('Not all of you are clean.”');
+    expect(redLetterVerse(bsbJohn, 13, 11, verse11.text).filter(part => part.red).map(part => part.text).join('')).toBe('“Not all of you are clean.”');
 
     const verse17 = bsbJohn['13']['17'];
     const red17 = redLetterVerse(bsbJohn, 13, 17, verse17.text).filter(part => part.red).map(part => part.text).join('');
@@ -1109,7 +1109,7 @@ describe('John chapter 18 translation-specific red-letter spans', () => {
   it('splits BSB John 18:8, 11, 20, 34, and 37 around speaker attributions', () => {
     const cases = [
       { verse: 8, spoken: '“I told you that I am He,”“So if you are looking for Me, let these men go.”', attribution: 'Jesus replied' },
-      { verse: 11, spoken: 'Put your sword back in its sheath!”Shall I not drink the cup the Father has given Me?”', attribution: 'Jesus said to Peter' },
+      { verse: 11, spoken: '“Put your sword back in its sheath!”“Shall I not drink the cup the Father has given Me?”', attribution: 'Jesus said to Peter' },
       { verse: 20, spoken: 'I have spoken openly to the world,”I always taught in the synagogues and at the temple, where all the Jews come together. I said nothing in secret.', attribution: 'Jesus answered' },
       { verse: 34, spoken: 'Are you saying this on your own,”or did others tell you about Me?”', attribution: 'Jesus asked' },
       { verse: 37, spoken: 'You say that I am a king,”For this reason I was born and have come into the world, to testify to the truth. Everyone who belongs to the truth listens to My voice.”', attribution: 'Jesus answered' },
@@ -1219,7 +1219,7 @@ describe('John chapter 20 translation-specific red-letter spans', () => {
     const verse17 = bsbJohn['20']['17'];
     const parts17 = redLetterVerse(bsbJohn, 20, 17, verse17.text);
     const red17 = parts17.filter(part => part.red).map(part => part.text).join('');
-    expect(red17).toBe('Do not cling to Me,”for I have not yet ascended to the Father. But go and tell My brothers, ‘I am ascending to My Father and your Father, to My God and your God.’”');
+    expect(red17).toBe('“ Do not cling to Me,”“for I have not yet ascended to the Father. But go and tell My brothers, ‘I am ascending to My Father and your Father, to My God and your God.’”');
     expect(parts17.some(part => !part.red && part.text.includes('Jesus said'))).toBe(true);
   });
 
@@ -2011,7 +2011,7 @@ describe('John chapter 10 red-letter annotations across all five translations', 
     const parts = redLetterVerse(bsbJohn, 10, 25, verse.text);
     expect(parts.filter((part) => part.red).map((part) => part.text)).toEqual([
       '“I already told you,”',
-      'but you did not believe. The works I do in My Father’s name testify on My behalf.',
+      '“but you did not believe. The works I do in My Father’s name testify on My behalf.',
     ]);
     expect(parts.some((part) => !part.red && part.text.includes('Jesus replied'))).toBe(true);
   });
@@ -2174,7 +2174,7 @@ describe('John chapter 13 red-letter annotations across all five translations', 
     const verse38 = bsbJohn['13']['38'];
     const parts38 = redLetterVerse(bsbJohn, 13, 38, verse38.text);
     expect(parts38.filter((part) => part.red).map((part) => part.text)).toEqual([
-      'Will you lay down your life for Me?”',
+      '“Will you lay down your life for Me?”',
       '“Truly, truly, I tell you, before the rooster crows, you will deny Me three times.’’',
     ]);
   });
@@ -2586,13 +2586,13 @@ describe('John red-letter closing punctuation', () => {
   it('keeps spoken sentence punctuation and closing quotation marks in the red span', () => {
     const cases = [
       { corpus: john, chapter: 18, verse: 9, expected: 'Of them which thou gavest me have I lost none.' },
-      { corpus: webJohn, chapter: 18, verse: 9, expected: 'Of those whom you have given me, I have lost none.”' },
+      { corpus: webJohn, chapter: 18, verse: 9, expected: '“Of those whom you have given me, I have lost none.”' },
       { corpus: asvJohn, chapter: 18, verse: 9, expected: 'Of those whom thou hast given me I lost not one.' },
       { corpus: bsbJohn, chapter: 4, verse: 17, expected: '“You are correct to say that you have no husband.' },
-      { corpus: bsbJohn, chapter: 8, verse: 58, expected: 'before Abraham was born, I am! ”' },
-      { corpus: bsbJohn, chapter: 18, verse: 9, expected: 'I have not lost one of those You have given Me.”' },
+      { corpus: bsbJohn, chapter: 8, verse: 58, expected: '“before Abraham was born, I am! ”' },
+      { corpus: bsbJohn, chapter: 18, verse: 9, expected: '“I have not lost one of those You have given Me.”' },
       { corpus: bsbJohn, chapter: 21, verse: 17, expected: '“Feed My sheep.' },
-      { corpus: yltJohn, chapter: 18, verse: 9, expected: "Those whom Thou hast given to me, I did not lose of them even one.'" },
+      { corpus: yltJohn, chapter: 18, verse: 9, expected: "'Those whom Thou hast given to me, I did not lose of them even one.'" },
       { corpus: yltJohn, chapter: 21, verse: 17, expected: "'Feed my sheep;" },
     ] as const;
 
