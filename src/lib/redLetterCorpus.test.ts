@@ -1980,3 +1980,49 @@ describe('John chapter 9 Jesus-speech spans across all five translations', () =>
     expect(redLetterVerse(webJohn, 9, 35, 'Changed wording')).toEqual([{ text: 'Changed wording', red: false }]);
   });
 });
+
+const john10ReviewedVerses = [
+  1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18,
+  25, 26, 27, 28, 29, 30, 32, 34, 35, 36, 37, 38,
+] as const;
+
+describe('John chapter 10 red-letter annotations across all five translations', () => {
+  const versions = [
+    { version: 'KJV', corpus: john },
+    { version: 'WEB', corpus: webJohn },
+    { version: 'ASV', corpus: asvJohn },
+    { version: 'BSB', corpus: bsbJohn },
+    { version: 'YLT', corpus: yltJohn },
+  ] as const;
+
+  it.each(versions)('$version has complete reviewed Jesus-speech annotations in John 10', ({ version, corpus }) => {
+    const typedCorpus = corpus as unknown as ChapterCorpus;
+    for (const verseNumber of john10ReviewedVerses) {
+      const verse = typedCorpus['10'][String(verseNumber)];
+      expect(verse, `${version} John 10:${verseNumber} annotation should exist`).toBeDefined();
+      const parts = redLetterVerse(typedCorpus, 10, verseNumber, verse.text);
+      expect(parts.map((part) => part.text).join('')).toBe(verse.text);
+      expect(parts.some((part) => part.red), `${version} John 10:${verseNumber} should contain Jesus’ words`).toBe(true);
+    }
+  });
+
+  it('keeps BSB speaker attributions outside Jesus’ speech in John 10:25', () => {
+    const verse = bsbJohn['10']['25'];
+    const parts = redLetterVerse(bsbJohn, 10, 25, verse.text);
+    expect(parts.filter((part) => part.red).map((part) => part.text)).toEqual([
+      'I already told you,”',
+      'but you did not believe. The works I do in My Father’s name testify on My behalf.',
+    ]);
+    expect(parts.some((part) => !part.red && part.text.includes('Jesus replied'))).toBe(true);
+  });
+
+  it('does not mark narration or other speakers red in John 10', () => {
+    expect(john['10']['6']).toBeUndefined();
+    expect(john['10']['19']).toBeUndefined();
+    expect(john['10']['24']).toBeUndefined();
+    expect(john['10']['31']).toBeUndefined();
+    expect(john['10']['33']).toBeUndefined();
+    expect(john['10']['39']).toBeUndefined();
+    expect(redLetterVerse(webJohn, 10, 25, 'Changed wording')).toEqual([{ text: 'Changed wording', red: false }]);
+  });
+});
