@@ -638,3 +638,13 @@ The Reader now offers the red-letter control for KJV, WEB, ASV, BSB, and YLT. AS
 - Commits: KJV `471830b`, WEB `51c4274`, ASV `f37101c`, BSB `4ab7ad0`, YLT `a32cb25`, BSB mixed-span correction `2cbe622`, and John 18 tests `4c4112a`.
 - Vitest, API typecheck, and production build remain unexecuted through the connected GitHub tools; no claim is made that the committed tests have passed.
 - Next: continue with the trial and crucifixion dialogue in John 19, including Jesus' words to Pilate, His mother, the beloved disciple, and the final sayings from the cross.
+
+## John chapter 19 checkpoint — 2026-12-02
+
+- Added Jesus' words in five selected verses of John 19 across KJV, WEB, ASV, BSB, and YLT (25 entries): verses 11, 26–28, and 30.
+- Covered Jesus' answer to Pilate, His words to His mother and the beloved disciple, “I am thirsty,” and “It is finished.” Pilate's questions, the crowd's words, and surrounding narration remain black.
+- Added regression tests for all 25 entries, exact source-text reconstruction, BSB final-saying text, and representative Pilate/narration exclusions. A follow-up test-only correction aligned the expected BSB text with the chosen quote-mark boundaries.
+- Compared all 25 annotation texts with the corresponding read-only Supabase production rows. The audit found no source-text mismatches, missing spans, or invalid boundaries.
+- Commits: KJV `f4bbd7d`, WEB `bec303e`, ASV `73f8611`, BSB `71e8179`, YLT `196e41e`, tests `5b8e716`, and quote-boundary test correction `7fc6e48`.
+- Vitest, API typecheck, and production build remain unexecuted through the connected GitHub tools; the tests are committed but not reported as passing.
+- Next: continue with the resurrection appearances and Jesus' words in John 20.
