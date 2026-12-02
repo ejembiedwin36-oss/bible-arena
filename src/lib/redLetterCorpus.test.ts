@@ -2189,3 +2189,42 @@ describe('John chapter 13 red-letter annotations across all five translations', 
     expect(john['13']['37']).toBeUndefined();
   });
 });
+
+const john14ReviewedVerses = [1, 2, 3, 4, 6, 7, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 23, 24, 25, 26, 27, 28, 29, 30, 31] as const;
+
+describe('John chapter 14 red-letter annotations across all five translations', () => {
+  const versions = [
+    { version: 'KJV', corpus: john },
+    { version: 'WEB', corpus: webJohn },
+    { version: 'ASV', corpus: asvJohn },
+    { version: 'BSB', corpus: bsbJohn },
+    { version: 'YLT', corpus: yltJohn },
+  ] as const;
+
+  it.each(versions)('$version preserves source text and has reviewed John 14 Jesus-speech spans', ({ version, corpus }) => {
+    const typedCorpus = corpus as unknown as ChapterCorpus;
+    for (const verseNumber of john14ReviewedVerses) {
+      const verse = typedCorpus['14'][String(verseNumber)];
+      expect(verse, `${version} John 14:${verseNumber} annotation should exist`).toBeDefined();
+      const parts = redLetterVerse(typedCorpus, 14, verseNumber, verse.text);
+      expect(parts.map((part) => part.text).join('')).toBe(verse.text);
+      expect(parts.some((part) => part.red), `${version} John 14:${verseNumber} should contain Jesus’ words`).toBe(true);
+    }
+  });
+
+  it('excludes BSB section headings appended to verses 4, 14, and 26', () => {
+    for (const verseNumber of [4, 14, 26]) {
+      const verse = bsbJohn['14'][String(verseNumber)];
+      const parts = redLetterVerse(bsbJohn, 14, verseNumber, verse.text);
+      expect(parts.some((part) => !part.red && /The Way, the Truth, and the Life|Jesus Promises the Holy Spirit|Peace I Leave with You/.test(part.text))).toBe(true);
+    }
+  });
+
+  it('keeps the speaker introductions black in verses 6, 9, and 23', () => {
+    for (const verseNumber of [6, 9, 23]) {
+      const verse = bsbJohn['14'][String(verseNumber)];
+      const parts = redLetterVerse(bsbJohn, 14, verseNumber, verse.text);
+      expect(parts.some((part) => !part.red && /Jesus (answered|replied)/.test(part.text))).toBe(true);
+    }
+  });
+});
