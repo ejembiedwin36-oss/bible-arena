@@ -3585,7 +3585,11 @@
       "text": "“I told you that I am He,” Jesus replied. “So if you are looking for Me, let these men go.”",
       "spans": [
         {
-          "start": 43,
+          "start": 0,
+          "end": 26
+        },
+        {
+          "start": 42,
           "end": 91
         }
       ]
@@ -3603,7 +3607,11 @@
       "text": "“Put your sword back in its sheath!” Jesus said to Peter. “Shall I not drink the cup the Father has given Me?”",
       "spans": [
         {
-          "start": 59,
+          "start": 0,
+          "end": 36
+        },
+        {
+          "start": 58,
           "end": 110
         }
       ]
