@@ -2556,3 +2556,27 @@ describe('ASV John 1:38 source-text integrity', () => {
     expect(parts[0]).toEqual({ text: 'And Jesus turned, and beheld them following, and saith unto them, ', red: false });
   });
 });
+
+describe('KJV John 3–7 complete spoken-word spans', () => {
+  it('does not omit words between continuous parts of Jesus’ speech', () => {
+    const expected: Record<string, string> = {
+      '3:5': 'Verily, verily, I say unto thee, Except a man be born of water and of the Spirit, he cannot enter into the kingdom of God.',
+      '3:12': 'If I have told you earthly things, and ye believe not, how shall ye believe, if I tell you of heavenly things?',
+      '3:13': 'And no man hath ascended up to heaven, but he that came down from heaven, even the Son of man which is in heaven.',
+      '4:24': 'God is a Spirit: and they that worship him must worship him in spirit and in truth.',
+      '5:23': 'That all men should honour the Son, even as they honour the Father. He that honoureth not the Son honoureth not the Father which hath sent him.',
+      '5:36': 'But I have greater witness than that of John: for the works which the Father hath given me to finish, the same works that I do, bear witness of me, that the Father hath sent me.',
+      '5:44': 'How can ye believe, which receive honour one of another, and seek not the honour that cometh from God only?',
+      '5:45': 'Do not think that I will accuse you to the Father: there is one that accuseth you, even Moses, in whom ye trust.',
+      '7:19': 'Did not Moses give you the law, and yet none of you keepeth the law? Why go ye about to kill me?',
+      '7:34': 'Ye shall seek me, and shall not find me: and where I am, thither ye cannot come.',
+    };
+    for (const [reference, spokenText] of Object.entries(expected)) {
+      const [chapter, verseNumber] = reference.split(':').map(Number);
+      const verse = john[String(chapter) as keyof typeof john][String(verseNumber) as never];
+      const parts = redLetterVerse(john, chapter, verseNumber, verse.text);
+      expect(parts.filter((part) => part.red).map((part) => part.text).join(''), reference).toBe(spokenText);
+      expect(parts.map((part) => part.text).join(''), reference).toBe(verse.text);
+    }
+  });
+});
