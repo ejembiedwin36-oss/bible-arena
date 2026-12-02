@@ -1964,15 +1964,6 @@
         }
       ]
     },
-    "7": {
-      "text": "then after this, he saith to the disciples, 'We may go to Judea again;'",
-      "spans": [
-        {
-          "start": 45,
-          "end": 71
-        }
-      ]
-    },
     "9": {
       "text": "Jesus answered, 'Are there not twelve hours in the day? if any one may walk in the day, he doth not stumble, because the light of this world he doth see;",
       "spans": [
@@ -1992,11 +1983,11 @@
       ]
     },
     "11": {
-      "text": "These things he said, and after this he saith to them, 'Lazarus our friend hath fallen asleep, but I go on that I may awake him;'",
+      "text": "These things he said, and after this he saith to them, 'Lazarus our friend hath fallen asleep, but I go on that I may awake him;",
       "spans": [
         {
           "start": 56,
-          "end": 129
+          "end": 128
         }
       ]
     },
