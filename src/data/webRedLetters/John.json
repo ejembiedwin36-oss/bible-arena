@@ -3512,7 +3512,7 @@
       "text": "They answered him, “Jesus of Nazareth.” Jesus said to them, “I am he.” Judas also, who betrayed him, was standing with them.",
       "spans": [
         {
-          "start": 61,
+          "start": 60,
           "end": 70
         }
       ]
@@ -3548,7 +3548,7 @@
       "text": "that the word might be fulfilled which he spoke, “Of those whom you have given me, I have lost none.”",
       "spans": [
         {
-          "start": 50,
+          "start": 49,
           "end": 101
         }
       ]
