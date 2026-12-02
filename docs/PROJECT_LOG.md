@@ -1309,3 +1309,14 @@ The YLT source-preparation workflow run `45942618006` completed successfully.
 
 
 - Follow-up read-only schema check: the live production devotion-related tables are `devotions`, `devotion_scriptures`, and `devotion_completions`; there is no `daily_devotions` table. The README and beginner guide now state that the remaining work is to compare the Daily Devotion feature's exact query/provider mapping and published-content availability against these real table names. No schema or data was changed.
+
+
+## Live Reader check — 2026-12-02 follow-up
+
+- Product owner tested the published Bible Reader and reported that Jesus' words appear red in KJV and WEB, but not ASV, BSB, or YLT.
+- Inspected the current main-branch Reader component: ASV, BSB, and YLT are included in the supported-version list; the component loads separate version-specific annotation corpora and applies the red-letter spans through the same styled element used for KJV and WEB.
+- Inspected the current John annotation files: ASV, BSB, and YLT each contain John 3:16 with a full-verse red span. Their stored verse wording matches the corresponding read-only production `bible_verses` text. The live database also has direct `bible_verses` rows for all five editions, so no translation-table mapping or production data change is needed to solve this observed display difference.
+- Checked GitHub's Vercel status for the ASV red-letter correction commit `fbd853ec1d`: Vercel reports failure and links to the account's build-rate-limit upgrade page. This explains why newer main-branch code may not yet be included in the live site.
+- Diagnosis: the source code and data for all five editions are present, while the deployed website still displays only the two earlier-supported editions. The evidence strongly suggests a stale deployment caused by the Vercel build-rate limit. The exact deployed bundle has not been independently inspected, so this remains the most likely diagnosis rather than a confirmed bundle-level finding.
+- No source code or production database was changed during this check; no annotation was fabricated or altered. A new Vercel deployment could not be initiated through the connected tools.
+- Next: restore/obtain Vercel deployment capacity, deploy the latest main branch, then visually verify John 3:16 for KJV, WEB, ASV, BSB, and YLT in light and dark themes. Only after that should this display issue be marked resolved. Update the PRD with this release requirement.
