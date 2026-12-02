@@ -4044,7 +4044,7 @@
       "spans": [
         {
           "start": 28,
-          "end": 78
+          "end": 55
         }
       ]
     },
@@ -4083,8 +4083,8 @@
           "end": 104
         },
         {
-          "start": 166,
-          "end": 199
+          "start": 124,
+          "end": 185
         }
       ]
     },
@@ -4096,8 +4096,8 @@
           "end": 75
         },
         {
-          "start": 137,
-          "end": 170
+          "start": 95,
+          "end": 156
         }
       ]
     },
@@ -4113,8 +4113,8 @@
           "end": 145
         },
         {
-          "start": 230,
-          "end": 266
+          "start": 252,
+          "end": 252
         }
       ]
     },
@@ -4131,8 +4131,8 @@
       "text": "This spake he, signifying by what death he should glorify God. And when he had spoken this, he saith unto him, Follow me.",
       "spans": [
         {
-          "start": 92,
-          "end": 121
+          "start": 111,
+          "end": 111
         }
       ]
     },
