@@ -559,3 +559,13 @@ The Reader now offers the red-letter control for KJV, WEB, ASV, BSB, and YLT. AS
 - Commits: KJV `be10ed4`, WEB `cd72d88`, ASV `64aeadb`, BSB `ddeeecf`, YLT `f8a2852`, YLT punctuation correction `24761d6`, and John 11 tests `4707afd`.
 - Vitest execution remains unverified through the connected GitHub tools. Structural/source checks are complete, but they are not a substitute for running the full test suite and type/build checks.
 - Next: continue the same translation-specific speaker review with John 12.
+
+## John chapter 12 checkpoint — 2026-12-02
+
+- Added Jesus-speech annotations for 20 selected verses in John 12 to KJV, WEB, ASV, BSB, and YLT (100 annotations): verses 7–8, 23–28, 30–32, 35–36, and 44–50.
+- Split BSB John 12:7 around the embedded “Jesus replied” attribution; kept the voice from heaven in verse 28 outside Jesus’ speech; excluded the BSB section heading appended after verse 8; and stopped verse 36 before the narrator resumes.
+- Added regression coverage for all 100 selected translation/verse entries, BSB's mixed-speech boundaries, source-text reconstruction, and representative narration/heading exclusions.
+- Compared all 100 annotation source texts with their corresponding read-only Supabase production rows. The audit found no text mismatches, missing spans, invalid span boundaries, or overlapping spans.
+- Commits: KJV `6f2aaef`, WEB `beb3dca`, ASV `d12a8f9`, BSB `f466910`, YLT `6f8ebe5`, and John 12 regression tests `2b0b92c`.
+- The connected GitHub tools still do not provide execution of the Vitest suite; the new tests are committed but not claimed as executed or passed. Full Vitest, API typecheck, and production build remain to be run in an execution environment.
+- Next: continue the translation-specific speaker review with John 13.
