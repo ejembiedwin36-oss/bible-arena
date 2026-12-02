@@ -2370,15 +2370,6 @@
         }
       ]
     },
-    "11": {
-      "text": "For He knew who would betray Him. That is why He said, “Not all of you are clean.”",
-      "spans": [
-        {
-          "start": 56,
-          "end": 82
-        }
-      ]
-    },
     "12": {
       "text": "When Jesus had washed their feet and put on His outer garments, He reclined with them again and asked, “Do you know what I have done for you?",
       "spans": [
@@ -2544,10 +2535,6 @@
     "38": {
       "text": "“Will you lay down your life for Me?” Jesus replied. “Truly, truly, I tell you, before the rooster crows, you will deny Me three times.’’",
       "spans": [
-        {
-          "start": 1,
-          "end": 37
-        },
         {
           "start": 54,
           "end": 137
