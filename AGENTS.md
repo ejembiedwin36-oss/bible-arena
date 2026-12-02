@@ -509,3 +509,12 @@ The Reader now offers the red-letter control for KJV, WEB, ASV, BSB, and YLT. AS
 - Added regression tests for all 26 verses in all five versions, attribution boundaries, heading exclusions, and text mismatch fallback. A direct exact-text audit confirmed all 104 new annotations match production text and have valid spans.
 - CI and Reader verification are pending for Matthew 11; deployment is not confirmed.
 - Next: verify Matthew 11, then continue with Matthew chapter 12.
+
+
+## John chapter 8 checkpoint — 2026-12-02
+
+- Added reviewed Jesus-speech spans for 16 selected verses in John 8 (12, 14, 16, 19, 21, 23, 24, 28, 31, 32, 34, 36, 44, 51, 56, and 58) to WEB, ASV, BSB, and YLT (64 translated annotations); existing KJV annotations were preserved.
+- Kept speaker introductions outside the red spans and used separate spans where BSB includes an intervening speaker attribution in verses 19 and 58. Opening quotation marks in YLT speech are excluded from the red spans.
+- Added regression tests for all 16 selected verses across the four translated corpora, attribution boundaries, BSB mixed-speaker verses, and exact text preservation.
+- Verification for commit `a56c6f7`: CI and Reader verification succeeded; 368 tests passed, API and TypeScript checks passed, and the production build passed. Deployment to the live website has not been independently confirmed.
+- Next: continue reviewing the remaining Jesus-speech verses in John 8, then proceed to John 9.
