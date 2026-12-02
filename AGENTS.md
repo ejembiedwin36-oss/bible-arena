@@ -687,3 +687,14 @@ The Reader now offers the red-letter control for KJV, WEB, ASV, BSB, and YLT. AS
 - Combined with the John 8–21 audit, the current reviewed dataset contains 421 selected verses per edition, 2,105 translation/verse entries across KJV, WEB, ASV, BSB, and YLT. The source/structure audits report no remaining mismatches or invalid spans in this selected set.
 - This is not a claim that every verse in all 21 chapters has been annotated or that all speaker boundaries are fully semantically audited. Automated tests, API typecheck, and production build still need execution.
 - Commits: ASV John 1:38 correction `9c4accf`; regression test `0f454c6`.
+
+## KJV John 3–7 span correction — 2026-12-02
+
+- A cross-corpus inspection of gaps between multiple red spans found 10 KJV verses where ordinary words inside continuous Jesus speech had incorrectly been left black: John 3:5, 3:12–13; 4:24; 5:23, 5:36, 5:44–45; and 7:19, 7:34.
+- Merged the red spans across the omitted words while preserving narration before Jesus' answer in John 3:5. No Bible verse wording was changed.
+- Added exact expected-speech regression assertions for all 10 corrected verses, and typed the test corpus through the existing ChapterCorpus test type.
+- The gap review found other multi-span breaks in BSB that correspond to speaker attributions and replies; those were intentionally kept black. After the KJV corrections, the lexical-gap scan found no further non-attribution word gaps in the selected John 1–21 annotations.
+- Re-ran the complete source and span-structure comparison for all 421 annotated verses in each of KJV, WEB, ASV, BSB, and YLT (2,105 entries total). All source texts match the read-only Supabase production verses; every entry has valid, non-overlapping spans.
+- Commits: KJV correction `8044d0e`; exact speech regression test `f8ed52d`; test typing refinement `0ee5b1d`. The earlier ASV John 1:38 source correction is `9c4accf`, with regression coverage `0f454c6`.
+- Automated Vitest, API typecheck, and production build have still not been executed. Vercel status checks are failing at the account build-rate limit; this is not a test result. Do not report these tests as passing.
+- Continue semantic review and expand coverage; the 421 verses per edition are the current annotated set, not every verse in John.
