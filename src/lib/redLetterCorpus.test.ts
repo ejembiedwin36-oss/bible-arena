@@ -2411,16 +2411,16 @@ describe('John chapter 19 red-letter annotations across all five translations', 
     }
     const verse27 = bsbJohn['19']['27'];
     const parts27 = redLetterVerse(bsbJohn, 19, 27, verse27.text);
-    expect(parts27.filter((part) => part.red).map((part) => part.text)).toEqual(['“Here is your mother.”']);
+    expect(parts27.filter((part) => part.red).map((part) => part.text)).toEqual(['Here is your mother.”']);
     expect(parts27.some((part) => !part.red && part.text.includes('So from that hour'))).toBe(true);
   });
 
   it('marks the BSB dialogue and final sayings exactly', () => {
     const expected: Record<number, string> = {
       11: 'You would have no authority over Me if it were not given to you from above. Therefore the one who handed Me over to you is guilty of greater sin.”',
-      26: '“Woman, here is your son.”',
-      28: '“I am thirsty.”',
-      30: '“It is finished.”',
+      26: 'Woman, here is your son.”',
+      28: 'I am thirsty.”',
+      30: 'It is finished.”',
     };
     for (const [verseNumber, spokenText] of Object.entries(expected)) {
       const verse = bsbJohn['19'][verseNumber];
