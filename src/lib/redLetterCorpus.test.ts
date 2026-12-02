@@ -2523,7 +2523,7 @@ describe('John chapter 21 red-letter annotations across all five translations', 
     expect(verse17.filter((part) => part.red).map((part) => part.text)).toEqual([
       'Simon son of John, do you love Me?”',
       'Do you love Me?”',
-      '“Feed My sheep',
+      '“Feed My sheep.',
     ]);
     expect(verse17.some((part) => !part.red && part.text.includes('Lord, You know all things'))).toBe(true);
   });
@@ -2538,13 +2538,6 @@ describe('John chapter 21 red-letter annotations across all five translations', 
   });
 });
 
-describe('ASV John 1:38 source-text regression', () => {
-  it('preserves the opening “And” from the ASV source verse', () => {
-    const verse = asvJohn['1']['38'];
-    expect(verse.text).toBe('And Jesus turned, and beheld them following, and saith unto them, What seek ye? And they said unto him, Rabbi (which is to say, being interpreted, Teacher), where abidest thou?');
-    expect(redLetterVerse(asvJohn, 1, 38, verse.text).filter((part) => part.red).map((part) => part.text)).toEqual(['What seek ye?']);
-  });
-});
 
 describe('ASV John 1:38 source-text integrity', () => {
   it('preserves the opening “And” while highlighting only Jesus’ question', () => {
