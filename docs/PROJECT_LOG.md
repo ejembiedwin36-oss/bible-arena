@@ -1153,3 +1153,14 @@ The YLT source-preparation workflow run `45942618006` completed successfully.
 - Commits: KJV `20283ee`, WEB `2cf09d2`, ASV `b3a4f90`, BSB `9a61052`, YLT `b9a4982`, and John 17 tests `0634be7`.
 - Vitest, API typecheck, and production build remain unexecuted through the connected GitHub tools; the new tests are committed but not reported as passing.
 - Next: continue with Jesus' teaching in John 18, carefully distinguishing Jesus' words from Peter's denials, the officials, Pilate, and other speakers.
+
+## John chapter 18 checkpoint — 2026-12-02
+
+- Added annotations for 13 selected verses in John 18 across KJV, WEB, ASV, BSB, and YLT (65 entries): verses 4–9, 11, 20–21, 23, 34, 36, and 37.
+- Included Jesus' quoted words repeated by the narrator in verses 6 and 9, and Jesus' repeated question in verse 7. The crowd's responses, Peter's actions, the officer's words, and Pilate's speech remain black.
+- Corrected mixed-speaker BSB passages after reviewing where the attribution appears after Jesus' first spoken segment: John 18:8, 18:11, and 18:20 now use separate spans around the attribution. John 18:34 also separates Jesus' question around “Jesus asked.” In verse 37, Pilate's question is excluded and Jesus' reply is red.
+- Added regression tests for all 65 entries, source-text reconstruction, BSB split passages, quoted words in narration, and other-speaker exclusions.
+- Compared all 65 annotation texts with the corresponding read-only Supabase production rows. The audit found no source-text mismatches, missing spans, invalid boundaries, or overlaps.
+- Commits: KJV `471830b`, WEB `51c4274`, ASV `f37101c`, BSB `4ab7ad0`, YLT `a32cb25`, BSB mixed-span correction `2cbe622`, and John 18 tests `4c4112a`.
+- Vitest, API typecheck, and production build remain unexecuted through the connected GitHub tools; no claim is made that the committed tests have passed.
+- Next: continue with the trial and crucifixion dialogue in John 19, including Jesus' words to Pilate, His mother, the beloved disciple, and the final sayings from the cross.
