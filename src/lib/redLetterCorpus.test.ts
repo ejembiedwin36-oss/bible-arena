@@ -1811,3 +1811,49 @@ describe('Matthew chapter 11 translation-specific red-letter spans', () => {
     expect(redLetterVerse(yltMatthew, 11, 30, 'Changed wording')).toEqual([{ text: 'Changed wording', red: false }]);
   });
 });
+
+
+describe('John 8 translated red-letter annotations', () => {
+  const reviewedVerses = [12, 14, 16, 19, 21, 23, 24, 28, 31, 32, 34, 36, 44, 51, 56, 58];
+  const translatedCorpora = [
+    ['WEB', webJohn],
+    ['ASV', asvJohn],
+    ['BSB', bsbJohn],
+    ['YLT', yltJohn],
+  ] as const;
+
+  it('preserves exact text and valid red-letter spans for every reviewed John 8 verse', () => {
+    for (const [version, corpus] of translatedCorpora) {
+      for (const verseNumber of reviewedVerses) {
+        const verse = corpus['8'][String(verseNumber)];
+        expect(verse, `${version} John 8:${verseNumber} should be reviewed`).toBeDefined();
+        const parts = redLetterVerse(corpus, 8, verseNumber, verse.text);
+        expect(parts.map((part) => part.text).join('')).toBe(verse.text);
+        expect(parts.some((part) => part.red), `${version} John 8:${verseNumber} should contain red speech`).toBe(true);
+      }
+    }
+  });
+
+  it('keeps speaker attributions outside the red text in translated John 8:14 and 8:34', () => {
+    for (const [version, corpus] of translatedCorpora) {
+      for (const verseNumber of [14, 34]) {
+        const verse = corpus['8'][String(verseNumber)];
+        const parts = redLetterVerse(corpus, 8, verseNumber, verse.text);
+        expect(parts[0].red, `${version} John 8:${verseNumber} attribution should remain black`).toBe(false);
+      }
+    }
+  });
+
+  it('keeps the other speakers black in BSB John 8:19 and Jesus declaration separated in 8:58', () => {
+    const verse19 = bsbJohn['8']['19'];
+    const parts19 = redLetterVerse(bsbJohn, 8, 19, verse19.text);
+    expect(parts19[0].red).toBe(false);
+    expect(parts19.some((part) => part.text.includes('You do not know Me') && part.red)).toBe(true);
+    expect(parts19.some((part) => part.text.includes('Where is Your Father?') && part.red)).toBe(false);
+
+    const verse58 = bsbJohn['8']['58'];
+    const parts58 = redLetterVerse(bsbJohn, 8, 58, verse58.text);
+    expect(parts58.some((part) => part.text.includes('Jesus declared') && part.red)).toBe(false);
+    expect(parts58.some((part) => part.text.includes('before Abraham was born') && part.red)).toBe(true);
+  });
+});
