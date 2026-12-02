@@ -1306,3 +1306,6 @@ The YLT source-preparation workflow run `45942618006` completed successfully.
 - No production database schema, data, security policy, deployment, or paid hosting changes were made during this documentation review. Supabase checks in this review were read-only.
 - Updated: `README.md`, `docs/PRODUCT_REQUIREMENTS.md`, `docs/IMPLEMENTATION_ROADMAP.md`, and this project log. The beginner guide receives a current-status clarification so its earlier historical notes are not mistaken for today's state.
 - Next exact step: run the full automated verification against the latest code, then visually confirm the red-letter rendering in the active Reader for all five editions and both themes. Continue semantic annotation expansion only after this baseline is verified.
+
+
+- Follow-up read-only schema check: the live production devotion-related tables are `devotions`, `devotion_scriptures`, and `devotion_completions`; there is no `daily_devotions` table. The README and beginner guide now state that the remaining work is to compare the Daily Devotion feature's exact query/provider mapping and published-content availability against these real table names. No schema or data was changed.
