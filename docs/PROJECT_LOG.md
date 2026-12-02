@@ -1293,3 +1293,16 @@ The YLT source-preparation workflow run `45942618006` completed successfully.
 
 - The latest full application verification before the ASV John 1:38 data-only correction was performed after the reader stylesheet fix on commit `bb3ef8494075f4afcd14d82d15fee9fcb39ea25b`: GitHub Actions run `46855193403` passed Python syntax validation, API type-check, all 471 tests, and production build; reader verification run `46855193349` passed 471 tests, API type-check, full TypeScript check, and production build.
 - The ASV John 1:38 correction commit `9c4accf65c12f6370c4e8cafc2593042ccf4f52e` was made afterward and has not yet received a fresh Actions run. Vercel's status remains the account build-rate-limit failure, not an application test result.
+
+
+## Documentation and product baseline review — 2026-12-02
+
+- Reviewed the current GitHub repository documentation, recent commit history, live Supabase project status, production table catalogue, and Bible edition records before continuing development.
+- Found that README and the implementation roadmap still described KJV and WEB as the only active English editions and contained deployment/schema statements that no longer matched the current project state. Updated those documents and the PRD to reflect the verified five-edition production catalogue and the current red-letter work.
+- Read-only production query confirmed five active, rights-verified editions: KJV 31,102 verse rows; WEB 31,098; ASV 31,086; BSB 31,086; YLT 31,102; 154,474 verse rows total. These are edition-specific counts; they should not be forced into identical verse-key totals.
+- Current red-letter corpus remains 423 selected verses per edition in John (2,115 edition/verse entries). The source/structure audit recorded in the prior entries found exact source text and valid, non-overlapping spans for this selected set. This is not a claim that every verse in John or the whole Bible has been annotated or fully semantically reviewed.
+- The active Reader's red-letter CSS import was corrected on 2026-12-02. The latest fully green recorded application verification remains commit `419fe8d` (471 tests across 29 test files, API type-check, full TypeScript check, and production build). Later code/data corrections, including the ASV John 1:38 correction and BSB John 18:37 quote-boundary correction, require a fresh full verification run.
+- Vercel currently reports an account build-rate-limit failure. This is a hosting/account status, not a test result. Deployment of the latest changes is not confirmed.
+- No production database schema, data, security policy, deployment, or paid hosting changes were made during this documentation review. Supabase checks in this review were read-only.
+- Updated: `README.md`, `docs/PRODUCT_REQUIREMENTS.md`, `docs/IMPLEMENTATION_ROADMAP.md`, and this project log. The beginner guide receives a current-status clarification so its earlier historical notes are not mistaken for today's state.
+- Next exact step: run the full automated verification against the latest code, then visually confirm the red-letter rendering in the active Reader for all five editions and both themes. Continue semantic annotation expansion only after this baseline is verified.
