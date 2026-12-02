@@ -290,7 +290,7 @@ describe('John chapter 4 translation-specific red-letter spans', () => {
       { corpus: webJohn, text: '“You said well, ‘I have no husband,’' },
       { corpus: asvJohn, text: 'Thou saidst well, I have no husband:' },
       { corpus: yltJohn, text: "'Well didst thou say — A husband I have not;" },
-      { corpus: bsbJohn, text: '“You are correct to say that you have no husband' },
+      { corpus: bsbJohn, text: '“You are correct to say that you have no husband.' },
     ];
     for (const item of expected) {
       const verse = (item.corpus as unknown as ChapterCorpus)['4']['17'];
@@ -545,7 +545,7 @@ describe('John chapter 8 translation-specific red-letter spans', () => {
     const verse = bsbJohn['8']['58'];
     const parts = redLetterVerse(bsbJohn, 8, 58, verse.text);
     const red = parts.filter(part => part.red).map(part => part.text).join('');
-    expect(red).toBe('Truly, truly, I tell you,”before Abraham was born, I am!');
+    expect(red).toBe('“Truly, truly, I tell you,”“before Abraham was born, I am! ”');
     expect(parts.some(part => !part.red && part.text.includes('Jesus declared'))).toBe(true);
   });
 
@@ -685,7 +685,7 @@ describe('John chapter 10:25-38 translation-specific red-letter spans', () => {
     const verse = bsbJohn['10']['25'];
     const parts = redLetterVerse(bsbJohn, 10, 25, verse.text);
     const red = parts.filter(part => part.red).map(part => part.text).join('');
-    expect(red).toBe('I already told you,”but you did not believe. The works I do in My Father’s name testify on My behalf.');
+    expect(red).toBe('“I already told you,”“but you did not believe. The works I do in My Father’s name testify on My behalf.');
     expect(parts.some(part => !part.red && part.text.includes('Jesus replied'))).toBe(true);
   });
 
@@ -781,7 +781,7 @@ describe('John chapter 12 translation-specific red-letter spans', () => {
     const verse7 = bsbJohn['12']['7'];
     const parts7 = redLetterVerse(bsbJohn, 12, 7, verse7.text);
     const red7 = parts7.filter(part => part.red).map(part => part.text).join('');
-    expect(red7).toBe('Leave her alone,”She has kept this perfume in preparation for the day of My burial.');
+    expect(red7).toBe('“Leave her alone,”“She has kept this perfume in preparation for the day of My burial.');
     expect(parts7.some(part => !part.red && part.text.includes('Jesus replied'))).toBe(true);
 
     const verse8 = bsbJohn['12']['8'];
@@ -867,7 +867,7 @@ describe('John chapter 13 translation-specific red-letter spans', () => {
     const verse = bsbJohn['13']['38'];
     const parts = redLetterVerse(bsbJohn, 13, 38, verse.text);
     const red = parts.filter(part => part.red).map(part => part.text).join('');
-    expect(red).toBe('Will you lay down your life for Me?”Truly, truly, I tell you, before the rooster crows, you will deny Me three times.’’');
+    expect(red).toBe('“Will you lay down your life for Me?”“Truly, truly, I tell you, before the rooster crows, you will deny Me three times.’’');
     expect(parts.some(part => !part.red && part.text.includes('Jesus replied'))).toBe(true);
   });
 
@@ -1014,7 +1014,7 @@ describe('John chapter 16 translation-specific red-letter spans', () => {
   it('keeps BSB John 16:31 Jesus replied attribution outside the spoken question', () => {
     const verse = bsbJohn['16']['31'];
     const parts = redLetterVerse(bsbJohn, 16, 31, verse.text);
-    expect(parts.filter(part => part.red).map(part => part.text).join('')).toBe('Do you finally believe?”');
+    expect(parts.filter(part => part.red).map(part => part.text).join('')).toBe('“Do you finally believe?”');
     expect(parts.some(part => !part.red && part.text.includes('Jesus replied'))).toBe(true);
   });
 
@@ -1093,9 +1093,9 @@ describe('John chapter 18 translation-specific red-letter spans', () => {
 
   it('highlights the reported words in John 18:6 but not the surrounding narration', () => {
     const cases = [
-      { corpus: webJohn, speech: 'I am he,”', narration: 'they went backward' },
+      { corpus: webJohn, speech: '“I am he,”', narration: 'they went backward' },
       { corpus: asvJohn, speech: 'I am he,', narration: 'they went backward' },
-      { corpus: bsbJohn, speech: 'I am He,”', narration: 'they drew back' },
+      { corpus: bsbJohn, speech: '“I am He,”', narration: 'they drew back' },
       { corpus: yltJohn, speech: 'I am [he],\'' },
     ];
     for (const item of cases) {
@@ -1108,7 +1108,7 @@ describe('John chapter 18 translation-specific red-letter spans', () => {
 
   it('splits BSB John 18:8, 11, 20, 34, and 37 around speaker attributions', () => {
     const cases = [
-      { verse: 8, spoken: 'I told you that I am He,”So if you are looking for Me, let these men go.”', attribution: 'Jesus replied' },
+      { verse: 8, spoken: '“I told you that I am He,”“So if you are looking for Me, let these men go.”', attribution: 'Jesus replied' },
       { verse: 11, spoken: 'Put your sword back in its sheath!”Shall I not drink the cup the Father has given Me?”', attribution: 'Jesus said to Peter' },
       { verse: 20, spoken: 'I have spoken openly to the world,”I always taught in the synagogues and at the temple, where all the Jews come together. I said nothing in secret.', attribution: 'Jesus answered' },
       { verse: 34, spoken: 'Are you saying this on your own,”or did others tell you about Me?”', attribution: 'Jesus asked' },
@@ -1177,7 +1177,7 @@ describe('John chapter 19 translation-specific red-letter spans', () => {
   it('excludes the BSB John 19:30 section heading', () => {
     const verse = bsbJohn['19']['30'];
     const red = redLetterVerse(bsbJohn, 19, 30, verse.text).filter(part => part.red).map(part => part.text).join('');
-    expect(red).toBe('It is finished.”');
+    expect(red).toBe('“It is finished.”');
     expect(red).not.toContain('Jesus’ Side Is Pierced');
   });
 
@@ -1212,7 +1212,7 @@ describe('John chapter 20 translation-specific red-letter spans', () => {
     const verse15 = bsbJohn['20']['15'];
     const parts15 = redLetterVerse(bsbJohn, 20, 15, verse15.text);
     const red15 = parts15.filter(part => part.red).map(part => part.text).join('');
-    expect(red15).toBe('Woman, why are you weeping?”Whom are you seeking?”');
+    expect(red15).toBe('“Woman, why are you weeping?”“Whom are you seeking?”');
     expect(parts15.some(part => !part.red && part.text.includes('Jesus asked'))).toBe(true);
     expect(red15).not.toContain('Sir, if you have carried Him off');
 
@@ -1272,7 +1272,7 @@ describe('John chapter 21 translation-specific red-letter spans', () => {
   it('keeps the fishermen’s answer outside Jesus’ words in John 21:5 and 21:6', () => {
     const verse5 = bsbJohn['21']['5'];
     const red5 = redLetterVerse(bsbJohn, 21, 5, verse5.text).filter(part => part.red).map(part => part.text).join('');
-    expect(red5).toBe('Children, do you have any fish?”');
+    expect(red5).toBe('“Children, do you have any fish?”');
     expect(red5).not.toContain('No,” they answered');
 
     const verse6 = bsbJohn['21']['6'];
@@ -1283,7 +1283,7 @@ describe('John chapter 21 translation-specific red-letter spans', () => {
 
   it('splits BSB John 21:15-17 around Peter’s replies and Jesus’ attributions', () => {
     const expected = {
-      15: 'Simon son of John, do you love Me more than these?”Feed My lambs.”',
+      15: 'Simon son of John, do you love Me more than these?”“Feed My lambs.”',
       16: 'Simon son of John, do you love Me?”Shepherd My sheep.”',
       17: 'Simon son of John, do you love Me?”Do you love Me?”Feed My sheep.',
     };
@@ -1299,7 +1299,7 @@ describe('John chapter 21 translation-specific red-letter spans', () => {
   it('keeps the John 21:19 narration and section heading outside Follow Me', () => {
     const verse = bsbJohn['21']['19'];
     const parts = redLetterVerse(bsbJohn, 21, 19, verse.text);
-    expect(parts.filter(part => part.red).map(part => part.text).join('')).toBe('Follow Me.”');
+    expect(parts.filter(part => part.red).map(part => part.text).join('')).toBe('“Follow Me.”');
     expect(parts.some(part => !part.red && part.text.includes('Jesus said this to indicate'))).toBe(true);
     expect(parts.some(part => !part.red && part.text.includes('Jesus and the Beloved Disciple'))).toBe(true);
   });
@@ -1336,7 +1336,7 @@ describe('John chapter 8 remaining translation-specific red-letter spans', () =>
       { verse: 11, spoken: 'Then neither do I condemn you,”Now go and sin no more.”', attribution: 'Jesus declared' },
       { verse: 19, spoken: 'You do not know Me or My Father,”If you knew Me, you would know My Father as well.”', attribution: 'Jesus answered' },
       { verse: 39, spoken: 'If you were children of Abraham,”you would do the works of Abraham.', attribution: 'said Jesus' },
-      { verse: 49, spoken: 'I do not have a demon,”but I honor My Father, and you dishonor Me.', attribution: 'Jesus replied' },
+      { verse: 49, spoken: '“I do not have a demon,”“but I honor My Father, and you dishonor Me.', attribution: 'Jesus replied' },
     ];
     for (const item of cases) {
       const verse = bsbJohn['8'][String(item.verse) as '11' | '19' | '39' | '49'];
@@ -1937,15 +1937,15 @@ describe('John chapter 9 Jesus-speech spans across all five translations', () =>
       5: ['While I am in the world, I am the light of the world.”'],
       7: ['Go, wash in the Pool of Siloam”'],
       35: ['Do you believe in the Son of Man?”'],
-      37: ['You have already seen Him,”', 'He is the One speaking with you.”'],
+      37: ['“You have already seen Him,”', '“He is the One speaking with you.”'], 
       39: ['For judgment I have come into this world, so that the blind may see and those who see may become blind.”'],
-      41: ['If you were blind,”', 'you would not be guilty of sin. But since you claim you can see, your guilt remains.”'],
+      41: ['“If you were blind,”', '“you would not be guilty of sin. But since you claim you can see, your guilt remains.”'], 
     },
     YLT: {
       3: ['Neither did this one sin nor his parents, but that the works of God may be manifested in him;'],
       4: ['it behoveth me to be working the works of Him who sent me while it is day; night doth come, when no one is able to work: —'],
       5: ["when I am in the world, I am a light of the world.'"],
-      7: ["Go away, wash at the pool of Siloam,'"],
+      7: ["'Go away, wash at the pool of Siloam,'"],
       35: ["Dost thou believe in the Son of God?'"],
       37: ["Thou hast both seen him, and he who is speaking with thee is he;'"],
       39: ["For judgment I to this world did come, that those not seeing may see, and those seeing may become blind.'"],
