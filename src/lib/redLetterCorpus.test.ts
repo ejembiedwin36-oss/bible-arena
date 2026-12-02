@@ -2329,3 +2329,56 @@ describe('John chapter 17 red-letter annotations across all five translations', 
     expect(verse19.some((part) => !part.red && part.text.includes('Prayer for All Believers'))).toBe(true);
   });
 });
+
+const john18ReviewedVerses = [4, 5, 6, 7, 8, 9, 11, 20, 21, 23, 34, 36, 37] as const;
+
+describe('John chapter 18 red-letter annotations across all five translations', () => {
+  const versions = [
+    { version: 'KJV', corpus: john },
+    { version: 'WEB', corpus: webJohn },
+    { version: 'ASV', corpus: asvJohn },
+    { version: 'BSB', corpus: bsbJohn },
+    { version: 'YLT', corpus: yltJohn },
+  ] as const;
+
+  it.each(versions)('$version preserves source text and has reviewed John 18 Jesus-speech spans', ({ version, corpus }) => {
+    const typedCorpus = corpus as unknown as ChapterCorpus;
+    for (const verseNumber of john18ReviewedVerses) {
+      const verse = typedCorpus['18'][String(verseNumber)];
+      expect(verse, `${version} John 18:${verseNumber} annotation should exist`).toBeDefined();
+      const parts = redLetterVerse(typedCorpus, 18, verseNumber, verse.text);
+      expect(parts.map((part) => part.text).join('')).toBe(verse.text);
+      expect(parts.some((part) => part.red), `${version} John 18:${verseNumber} should contain Jesus’ words`).toBe(true);
+    }
+  });
+
+  it('keeps BSB attributions and other speakers black in mixed-speaker passages', () => {
+    const expected: Record<number, string[]> = {
+      8: ['“I told you that I am He,”', '“So if you are looking for Me, let these men go.”'],
+      11: ['“Put your sword back in its sheath!”', '“Shall I not drink the cup the Father has given Me?”'],
+      20: ['“I have spoken openly to the world,”', '“I always taught in the synagogues and at the temple, where all the Jews come together. I said nothing in secret.'],
+      34: ['“ Are you saying this on your own,”', '“or did others tell you about Me?”'],
+    };
+    for (const [verseNumber, spokenSegments] of Object.entries(expected)) {
+      const verse = bsbJohn['18'][verseNumber];
+      const parts = redLetterVerse(bsbJohn, 18, Number(verseNumber), verse.text);
+      expect(parts.filter((part) => part.red).map((part) => part.text)).toEqual(spokenSegments);
+    }
+
+    const verse37 = bsbJohn['18']['37'];
+    const parts37 = redLetterVerse(bsbJohn, 18, 37, verse37.text);
+    expect(parts37.some((part) => !part.red && part.text.includes('Pilate said'))).toBe(true);
+    expect(parts37.some((part) => !part.red && part.text.includes('Jesus answered'))).toBe(true);
+  });
+
+  it('marks Jesus’ quoted words in the narration but excludes the crowd and Pilate', () => {
+    const verse6 = redLetterVerse(bsbJohn, 18, 6, bsbJohn['18']['6'].text);
+    expect(verse6.filter((part) => part.red).map((part) => part.text)).toEqual(['“I am He,”']);
+    const verse9 = redLetterVerse(bsbJohn, 18, 9, bsbJohn['18']['9'].text);
+    expect(verse9.filter((part) => part.red).map((part) => part.text)).toEqual(['“I have not lost one of those You have given Me.”']);
+    expect(john['18']['10']).toBeUndefined();
+    expect(john['18']['22']).toBeUndefined();
+    expect(john['18']['33']).toBeUndefined();
+    expect(john['18']['35']).toBeUndefined();
+  });
+});
