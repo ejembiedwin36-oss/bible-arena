@@ -617,3 +617,13 @@ The Reader now offers the red-letter control for KJV, WEB, ASV, BSB, and YLT. AS
 - Commits: KJV `522da01`, WEB `115b4d8`, ASV `bfe07c9`, BSB `6df2a3b`, YLT `73b5eb8`, and John 16 tests `e803a79`.
 - Vitest, API typecheck, and production build remain unexecuted through the connected GitHub tools; no claim is made that the committed tests have passed.
 - Next: continue with Jesus' prayer in John 17.
+
+## John chapter 17 checkpoint — 2026-12-02
+
+- Added Jesus' prayer annotations for all 26 verses of John 17 in KJV, WEB, ASV, BSB, and YLT (130 translation/verse entries). Verse 1's narrator/scene-setting introduction is left black; the prayer itself is red from its opening address to the Father.
+- Excluded BSB section headings appended after verses 5 (“Prayer for the Disciples”) and 19 (“Prayer for All Believers”) while preserving the complete source verse text.
+- Added regression tests for all 130 entries, full source-text reconstruction, and both BSB heading exclusions.
+- Compared all 130 annotation texts with the corresponding read-only Supabase production rows. The audit found no source-text mismatches, missing spans, or invalid boundaries.
+- Commits: KJV `20283ee`, WEB `2cf09d2`, ASV `b3a4f90`, BSB `9a61052`, YLT `b9a4982`, and John 17 tests `0634be7`.
+- Vitest, API typecheck, and production build remain unexecuted through the connected GitHub tools; the new tests are committed but not reported as passing.
+- Next: continue with Jesus' teaching in John 18, carefully distinguishing Jesus' words from Peter's denials, the officials, Pilate, and other speakers.
