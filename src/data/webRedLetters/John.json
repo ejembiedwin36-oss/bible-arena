@@ -1964,6 +1964,15 @@
         }
       ]
     },
+    "7": {
+      "text": "Then after this he said to the disciples, “Let’s go into Judea again.”",
+      "spans": [
+        {
+          "start": 42,
+          "end": 70
+        }
+      ]
+    },
     "9": {
       "text": "Jesus answered, “Aren’t there twelve hours of daylight? If a man walks in the day, he doesn’t stumble, because he sees the light of this world.",
       "spans": [
@@ -2307,6 +2316,15 @@
         {
           "start": 20,
           "end": 139
+        }
+      ]
+    },
+    "11": {
+      "text": "For he knew him who would betray him, therefore he said, “You are not all clean.”",
+      "spans": [
+        {
+          "start": 57,
+          "end": 81
         }
       ]
     },
@@ -3503,8 +3521,8 @@
       "text": "When therefore he said to them, “I am he,” they went backward, and fell to the ground.",
       "spans": [
         {
-          "start": 33,
-          "end": 41
+          "start": 32,
+          "end": 42
         }
       ]
     },
@@ -3640,8 +3658,8 @@
       "text": "When Jesus therefore had received the vinegar, he said, “It is finished.” He bowed his head, and gave up his spirit.",
       "spans": [
         {
-          "start": 57,
-          "end": 116
+          "start": 56,
+          "end": 73
         }
       ]
     }
