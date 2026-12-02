@@ -518,3 +518,12 @@ The Reader now offers the red-letter control for KJV, WEB, ASV, BSB, and YLT. AS
 - Added regression tests for all 16 selected verses across the four translated corpora, attribution boundaries, BSB mixed-speaker verses, and exact text preservation.
 - Verification for commit `a56c6f7`: CI and Reader verification succeeded; 368 tests passed, API and TypeScript checks passed, and the production build passed. Deployment to the live website has not been independently confirmed.
 - Next: continue reviewing the remaining Jesus-speech verses in John 8, then proceed to John 9.
+
+## John chapter 8 follow-up — 2026-12-02
+
+- Expanded the John 8 regression coverage to all 40 annotated verses across KJV, WEB, ASV, BSB, and YLT (200 translation/verse combinations). The test checks that each annotation exists, that rendering preserves the exact source verse, and that each reviewed verse contains a red segment.
+- Corrected KJV John 8 spans that omitted words within continuous Jesus speech. The affected verses are 14, 24, 25, 28, 31, 35, 43, 44, 45, 47, and 56. Added exact expected-speech assertions for these 11 verses to prevent recurrence.
+- A direct structural audit of the 40 selected verses in each of the five corpora found no missing annotations or invalid span boundaries. This is a structural audit, not a substitute for human verification of every speaker boundary.
+- Vercel deployment status for the latest commit `c13cb18` is successful. The connected GitHub tools did not provide a way to execute the Vitest suite directly, so no claim is made that the new tests have run or passed. The previously recorded 368-test result belongs to earlier commit `a56c6f7`, not these follow-up changes.
+- Commits: `357ca9a` (all 40 John 8 verses across five versions in the test), `b6b0fee` (KJV span correction), and `c13cb18` (exact KJV regression assertions).
+- Next: continue a verse-by-verse semantic review of John 8 speaker boundaries in all five versions, then proceed to John 9. Run the full Vitest suite and API/type/build checks in an execution environment before declaring test verification complete.
