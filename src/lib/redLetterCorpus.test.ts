@@ -1841,6 +1841,31 @@ describe('John 8 red-letter annotations across all five translations', () => {
     }
   });
 
+  it('does not omit words inside continuous KJV speech in John 8', () => {
+    const expectedSpeech: Record<number, string> = {
+      14: 'Though I bear record of myself, yet my record is true: for I know whence I came, and whither I go; but ye cannot tell whence I come, and whither I go.',
+      24: 'I said therefore unto you, that ye shall die in your sins: for if ye believe not that I am he, ye shall die in your sins.',
+      25: 'Even the same that I said unto you from the beginning.',
+      28: 'When ye have lifted up the Son of man, then shall ye know that I am he, and that I do nothing of myself; but as my Father hath taught me, I speak these things.',
+      31: 'If ye continue in my word, then are ye my disciples indeed;',
+      35: 'And the servant abideth not in the house for ever: but the Son abideth ever.',
+      43: 'Why do ye not understand my speech? even because ye cannot hear my word.',
+      44: 'Ye are of your father the devil, and the lusts of your father ye will do. He was a murderer from the beginning, and abode not in the truth, because there is no truth in him. When he speaketh a lie, he speaketh of his own: for he is a liar, and the father of it.',
+      45: 'And because I tell you the truth, ye believe me not.',
+      47: "He that is of God heareth God's words: ye therefore hear them not, because ye are not of God.",
+      56: 'Your father Abraham rejoiced to see my day: and he saw it, and was glad.',
+    };
+    for (const [verseKey, expected] of Object.entries(expectedSpeech)) {
+      const verseNumber = Number(verseKey);
+      const verse = john['8'][verseKey as keyof typeof john['8']];
+      const redText = redLetterVerse(john, 8, verseNumber, verse.text)
+        .filter((part) => part.red)
+        .map((part) => part.text)
+        .join('');
+      expect(redText, `KJV John 8:${verseNumber} should retain every spoken word`).toBe(expected);
+    }
+  });
+
   it('keeps speaker attributions outside the red text in translated John 8:14 and 8:34', () => {
     for (const [version, corpus] of translatedCorpora) {
       const typedCorpus = corpus as unknown as ChapterCorpus;
