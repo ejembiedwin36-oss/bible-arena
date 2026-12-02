@@ -608,7 +608,7 @@ describe('John chapter 9 translation-specific red-letter spans', () => {
 
     const verse41 = bsbJohn['9']['41'];
     const red41 = redLetterVerse(bsbJohn, 9, 41, verse41.text).filter(part => part.red).map(part => part.text).join('');
-    expect(red41).toBe('“If you were blind,”you would not be guilty of sin. But since you claim you can see, your guilt remains.”');
+    expect(red41).toBe('“If you were blind,”“you would not be guilty of sin. But since you claim you can see, your guilt remains.”');
     expect(red41).not.toContain('Jesus replied');
   });
 
@@ -1110,7 +1110,7 @@ describe('John chapter 18 translation-specific red-letter spans', () => {
     const cases = [
       { verse: 8, spoken: '“I told you that I am He,”“So if you are looking for Me, let these men go.”', attribution: 'Jesus replied' },
       { verse: 11, spoken: '“Put your sword back in its sheath!”“Shall I not drink the cup the Father has given Me?”', attribution: 'Jesus said to Peter' },
-      { verse: 20, spoken: 'I have spoken openly to the world,”I always taught in the synagogues and at the temple, where all the Jews come together. I said nothing in secret.', attribution: 'Jesus answered' },
+      { verse: 20, spoken: '“I have spoken openly to the world,”“I always taught in the synagogues and at the temple, where all the Jews come together. I said nothing in secret.', attribution: 'Jesus answered' },
       { verse: 34, spoken: 'Are you saying this on your own,”or did others tell you about Me?”', attribution: 'Jesus asked' },
       { verse: 37, spoken: 'You say that I am a king,”For this reason I was born and have come into the world, to testify to the truth. Everyone who belongs to the truth listens to My voice.”', attribution: 'Jesus answered' },
     ];
