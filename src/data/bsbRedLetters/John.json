@@ -2020,15 +2020,6 @@
         }
       ]
     },
-    "7": {
-      "text": "and then He said to the disciples, “Let us go back to Judea.”",
-      "spans": [
-        {
-          "start": 36,
-          "end": 61
-        }
-      ]
-    },
     "9": {
       "text": "Jesus answered, “Are there not twelve hours of daylight? If anyone walks in the daytime, he will not stumble, because he sees by the light of this world.",
       "spans": [
@@ -2079,7 +2070,7 @@
       "spans": [
         {
           "start": 1,
-          "end": 47
+          "end": 31
         }
       ]
     },
