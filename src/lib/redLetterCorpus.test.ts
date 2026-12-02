@@ -2228,3 +2228,33 @@ describe('John chapter 14 red-letter annotations across all five translations', 
     }
   });
 });
+
+const john15ReviewedVerses = Array.from({ length: 27 }, (_, index) => index + 1);
+
+describe('John chapter 15 red-letter annotations across all five translations', () => {
+  const versions = [
+    { version: 'KJV', corpus: john },
+    { version: 'WEB', corpus: webJohn },
+    { version: 'ASV', corpus: asvJohn },
+    { version: 'BSB', corpus: bsbJohn },
+    { version: 'YLT', corpus: yltJohn },
+  ] as const;
+
+  it.each(versions)('$version preserves source text and marks Jesus’ John 15 discourse red', ({ version, corpus }) => {
+    const typedCorpus = corpus as unknown as ChapterCorpus;
+    for (const verseNumber of john15ReviewedVerses) {
+      const verse = typedCorpus['15'][String(verseNumber)];
+      expect(verse, `${version} John 15:${verseNumber} annotation should exist`).toBeDefined();
+      const parts = redLetterVerse(typedCorpus, 15, verseNumber, verse.text);
+      expect(parts.map((part) => part.text).join('')).toBe(verse.text);
+      expect(parts.some((part) => part.red), `${version} John 15:${verseNumber} should contain Jesus’ words`).toBe(true);
+    }
+  });
+
+  it('excludes BSB section headings appended after John 15:8 and 15:17', () => {
+    const verse8 = redLetterVerse(bsbJohn, 15, 8, bsbJohn['15']['8'].text);
+    expect(verse8.some((part) => !part.red && part.text.includes('No Greater Love'))).toBe(true);
+    const verse17 = redLetterVerse(bsbJohn, 15, 17, bsbJohn['15']['17'].text);
+    expect(verse17.some((part) => !part.red && part.text.includes('The Hatred of the World'))).toBe(true);
+  });
+});
