@@ -2073,3 +2073,56 @@ describe('John chapter 11 red-letter annotations across all five translations', 
     expect(redLetterVerse(webJohn, 11, 40, 'Changed wording')).toEqual([{ text: 'Changed wording', red: false }]);
   });
 });
+
+const john12ReviewedVerses = [7, 8, 23, 24, 25, 26, 27, 28, 30, 31, 32, 35, 36, 44, 45, 46, 47, 48, 49, 50] as const;
+
+describe('John chapter 12 red-letter annotations across all five translations', () => {
+  const versions = [
+    { version: 'KJV', corpus: john },
+    { version: 'WEB', corpus: webJohn },
+    { version: 'ASV', corpus: asvJohn },
+    { version: 'BSB', corpus: bsbJohn },
+    { version: 'YLT', corpus: yltJohn },
+  ] as const;
+
+  it.each(versions)('$version preserves the source text and has reviewed John 12 speech spans', ({ version, corpus }) => {
+    const typedCorpus = corpus as unknown as ChapterCorpus;
+    for (const verseNumber of john12ReviewedVerses) {
+      const verse = typedCorpus['12'][String(verseNumber)];
+      expect(verse, `${version} John 12:${verseNumber} annotation should exist`).toBeDefined();
+      const parts = redLetterVerse(typedCorpus, 12, verseNumber, verse.text);
+      expect(parts.map((part) => part.text).join('')).toBe(verse.text);
+      expect(parts.some((part) => part.red), `${version} John 12:${verseNumber} should contain Jesus’ words`).toBe(true);
+    }
+  });
+
+  it('keeps the BSB attribution and the heavenly voice outside Jesus’ speech', () => {
+    const verse7 = bsbJohn['12']['7'];
+    const parts7 = redLetterVerse(bsbJohn, 12, 7, verse7.text);
+    expect(parts7.filter((part) => part.red).map((part) => part.text)).toEqual([
+      '“Leave her alone,”',
+      '“She has kept this perfume in preparation for the day of My burial.',
+    ]);
+    expect(parts7.some((part) => !part.red && part.text.includes('Jesus replied'))).toBe(true);
+
+    const verse28 = bsbJohn['12']['28'];
+    const parts28 = redLetterVerse(bsbJohn, 12, 28, verse28.text);
+    expect(parts28.filter((part) => part.red).map((part) => part.text)).toEqual(['Father, glorify Your name!”']);
+    expect(parts28.some((part) => !part.red && part.text.includes('Then a voice came from heaven'))).toBe(true);
+  });
+
+  it('excludes headings and narration after Jesus’ words', () => {
+    const verse8 = bsbJohn['12']['8'];
+    const parts8 = redLetterVerse(bsbJohn, 12, 8, verse8.text);
+    expect(parts8.some((part) => !part.red && part.text.includes('The Plot to Kill Lazarus'))).toBe(true);
+
+    const verse36 = webJohn['12']['36'];
+    const parts36 = redLetterVerse(webJohn, 12, 36, verse36.text);
+    expect(parts36.some((part) => !part.red && part.text.includes('Jesus said these things'))).toBe(true);
+
+    expect(john['12']['29']).toBeUndefined();
+    expect(john['12']['33']).toBeUndefined();
+    expect(john['12']['34']).toBeUndefined();
+    expect(john['12']['37']).toBeUndefined();
+  });
+});
