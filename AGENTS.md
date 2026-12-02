@@ -717,3 +717,13 @@ The Reader now offers the red-letter control for KJV, WEB, ASV, BSB, and YLT. AS
 - Rechecked the selected annotations: no remaining punctuation-only opening gaps were found. The only trailing non-letter suffixes left outside spans are the ASV John 8:11 square-bracket marker and the YLT John 6:5 narration dash; neither is part of Jesus' spoken words.
 - Commits: KJV edge correction `a19fad2`, edge regression `621f16b`; punctuation corrections KJV `6cce4e5`, WEB `2bd3248`, ASV `9bd4f5f`, BSB `ba569e8`, YLT `cb15015`; opening-quote corrections WEB `728e8a2`, BSB `c258cfd`, YLT `d1bc80a`; punctuation/quote tests `ef0d1ad`, `77b4582`, and adjusted assertions `0c244ef`.
 - The 2,105-entry Supabase source and structural audit remains clean. Vitest, API typecheck, and production build still have not been executed; Vercel is returning its build-rate-limit failure status.
+
+## Final verification checkpoint — 2026-12-02
+
+- Added the previously missing Jesus-speech annotations for John 11:7 and 13:11 across KJV, WEB, ASV, BSB, and YLT (10 new entries). Added the missing first spoken clause in BSB John 18:37 while keeping “Jesus answered” as narration/attribution outside the red spans.
+- Corrected BSB John 19:30 so only “It is finished.” is red; the actions that follow are narration. Also corrected the ASV John 18:6 comma boundary.
+- Completed the remaining test-fixture typing fixes by using the shared `ChapterCorpus` type for indexed test access.
+- Final annotated set: 423 verses per edition across five editions (2,115 translation/verse entries). The read-only Supabase source comparison found exact source-text matches for all entries. The final structural scan found zero missing spans, invalid offsets, or overlaps.
+- GitHub Actions verification passed on commit `a4cee50`: Reader verification run `46854117338` passed `npm test` (461 tests), `npm run typecheck:api`, `npx tsc --noEmit`, and `npm run build`. CI run `46854117586` also passed Python syntax validation, API type-check, all web/API tests, and the production build.
+- Vercel still reports a build-rate-limit failure for the latest commit. GitHub Actions verification is green, but this Vercel status does not confirm a new Vercel deployment.
+- The current annotated scope is 423 selected verses per edition, not every verse in the Gospel of John. Continue the verse-by-verse semantic review and expand coverage carefully.
