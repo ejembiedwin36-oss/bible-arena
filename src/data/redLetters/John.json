@@ -3395,17 +3395,7 @@
       "spans": [
         {
           "start": 0,
-          "end": 145
-        },
-        {
-          "start": 151,
           "end": 203
-        }
-      ],
-      "addedWords": [
-        {
-          "start": 146,
-          "end": 150
         }
       ]
     },
@@ -3414,17 +3404,7 @@
       "spans": [
         {
           "start": 0,
-          "end": 65
-        },
-        {
-          "start": 69,
           "end": 78
-        }
-      ],
-      "addedWords": [
-        {
-          "start": 66,
-          "end": 68
         }
       ]
     },
@@ -3433,17 +3413,7 @@
       "spans": [
         {
           "start": 0,
-          "end": 102
-        },
-        {
-          "start": 106,
           "end": 115
-        }
-      ],
-      "addedWords": [
-        {
-          "start": 103,
-          "end": 105
         }
       ]
     },
@@ -3497,17 +3467,7 @@
       "spans": [
         {
           "start": 0,
-          "end": 132
-        },
-        {
-          "start": 136,
           "end": 140
-        }
-      ],
-      "addedWords": [
-        {
-          "start": 133,
-          "end": 135
         }
       ]
     },
