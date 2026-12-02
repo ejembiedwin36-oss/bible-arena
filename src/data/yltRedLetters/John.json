@@ -1964,6 +1964,15 @@
         }
       ]
     },
+    "7": {
+      "text": "then after this, he saith to the disciples, 'We may go to Judea again;'",
+      "spans": [
+        {
+          "start": 44,
+          "end": 71
+        }
+      ]
+    },
     "9": {
       "text": "Jesus answered, 'Are there not twelve hours in the day? if any one may walk in the day, he doth not stumble, because the light of this world he doth see;",
       "spans": [
@@ -2307,6 +2316,15 @@
         {
           "start": 21,
           "end": 140
+        }
+      ]
+    },
+    "11": {
+      "text": "for he knew him who is delivering him up; because of this he said, 'Ye are not all clean.'",
+      "spans": [
+        {
+          "start": 67,
+          "end": 90
         }
       ]
     },
@@ -3503,8 +3521,8 @@
       "text": "when, therefore, he said to them — 'I am [he],' they went away backward, and fell to the ground.",
       "spans": [
         {
-          "start": 36,
-          "end": 46
+          "start": 35,
+          "end": 47
         }
       ]
     },
@@ -3640,8 +3658,8 @@
       "text": "when, therefore, Jesus received the vinegar, he said, 'It hath been finished;' and having bowed the head, gave up the spirit.",
       "spans": [
         {
-          "start": 55,
-          "end": 125
+          "start": 54,
+          "end": 78
         }
       ]
     }
