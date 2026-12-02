@@ -1095,3 +1095,13 @@ The YLT source-preparation workflow run `45942618006` completed successfully.
 - Commits: KJV `6f2aaef`, WEB `beb3dca`, ASV `d12a8f9`, BSB `f466910`, YLT `6f8ebe5`, and John 12 regression tests `2b0b92c`.
 - The connected GitHub tools still do not provide execution of the Vitest suite; the new tests are committed but not claimed as executed or passed. Full Vitest, API typecheck, and production build remain to be run in an execution environment.
 - Next: continue the translation-specific speaker review with John 13.
+
+## John chapter 13 checkpoint — 2026-12-02
+
+- Added Jesus-speech annotations for 22 selected verses in John 13 to KJV, WEB, ASV, BSB, and YLT (110 annotations): verses 7–8, 10, 12–21, 26–27, and 31–38.
+- Mixed-speaker passages are split by translation. Peter's question in verse 8, his question in verse 36, and his statement in verse 37 are not marked as Jesus' words. Verse 26 stops before the narrator describes handing over the dipped bread. BSB section headings appended after verses 17 and 35 are excluded.
+- A review caught an omission in BSB John 13:38: Jesus' first question (“Will you lay down your life for Me?”) occurs before the words “Jesus replied,” so the first annotation pass had omitted it. Corrected the verse to use two red spans, covering both Jesus statements and leaving the attribution black. Regression test asserts both spans.
+- The initial source/structure audit checked all 110 entries against read-only Supabase source rows with no text mismatches, missing spans, invalid boundaries, or overlaps. The BSB verse 38 correction was then re-audited directly: all 22 BSB entries match the source and have valid non-overlapping spans.
+- Commits: KJV `ab5c053`, WEB `eb385b8`, ASV `43c9bed`, BSB `8bd6070`, YLT `171db32`, regression tests `83a0eee`, and BSB verse 38 correction `febfe5c`.
+- Vitest has not been executed through the connected GitHub tools; the tests are committed but not claimed as passing. Full test, typecheck, and build verification remain outstanding.
+- Next: continue the same source-text and speaker-boundary review with John 14.
