@@ -1597,7 +1597,7 @@
           "end": 24
         },
         {
-          "start": 41,
+          "start": 40,
           "end": 84
         }
       ]
@@ -3576,7 +3576,7 @@
       "text": "“Jesus of Nazareth,” they answered. Jesus said, “I am He.” And Judas His betrayer was standing there with them.",
       "spans": [
         {
-          "start": 49,
+          "start": 48,
           "end": 58
         }
       ]
@@ -3616,7 +3616,7 @@
       "text": "This was to fulfill the word He had spoken: “I have not lost one of those You have given Me.”",
       "spans": [
         {
-          "start": 45,
+          "start": 44,
           "end": 93
         }
       ]
@@ -3885,7 +3885,7 @@
       "text": "When they had finished eating, Jesus asked Simon Peter, “Simon son of John, do you love Me more than these?” “Yes, Lord,” he answered, “You know I love You.” Jesus replied, “Feed My lambs.”",
       "spans": [
         {
-          "start": 57,
+          "start": 56,
           "end": 108
         },
         {
@@ -3898,7 +3898,7 @@
       "text": "Jesus asked a second time, “Simon son of John, do you love Me?” “Yes, Lord,” he answered, “You know I love You.” Jesus told him, “Shepherd My sheep.”",
       "spans": [
         {
-          "start": 28,
+          "start": 27,
           "end": 63
         },
         {
@@ -3911,11 +3911,11 @@
       "text": "Jesus asked a third time, “Simon son of John, do you love Me?” Peter was deeply hurt that Jesus had asked him a third time, “Do you love Me?” “Lord, You know all things,” he replied. “You know I love You.” Jesus said to him, “Feed My sheep.",
       "spans": [
         {
-          "start": 27,
+          "start": 26,
           "end": 62
         },
         {
-          "start": 125,
+          "start": 124,
           "end": 141
         },
         {
