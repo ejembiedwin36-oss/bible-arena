@@ -1096,7 +1096,7 @@ describe('John chapter 18 translation-specific red-letter spans', () => {
       { corpus: webJohn, speech: '“I am he,”', narration: 'they went backward' },
       { corpus: asvJohn, speech: 'I am he,', narration: 'they went backward' },
       { corpus: bsbJohn, speech: '“I am He,”', narration: 'they drew back' },
-      { corpus: yltJohn, speech: "'I am [he],'"
+      { corpus: yltJohn, speech: "'I am [he],'" },
     ];
     for (const item of cases) {
       const verse = item.corpus['18']['6'];
