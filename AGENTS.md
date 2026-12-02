@@ -753,3 +753,12 @@ The Reader now offers the red-letter control for KJV, WEB, ASV, BSB, and YLT. AS
 - Verified after the visual wiring fix on commit bb3ef84: Reader verification run 46855193349 passed all 471 tests, API type-check, full TypeScript check, and production build. CI run 46855193403 also passed Python syntax validation, API type-check, all tests, and production build.
 - The reader selects independent KJV, WEB, ASV, BSB, and YLT John corpora by the selected version abbreviation; it does not use the database's coarse whole-verse flag for these translations.
 - Vercel continues to show the account build-rate-limit failure. GitHub Actions confirms the build, but Vercel deployment remains unconfirmed.
+
+## ASV John 1:38 source-text correction — 2026-12-02
+
+- The full 21-chapter source-alignment audit found one mismatch: the ASV John 1:38 annotation had accidentally omitted the opening word “And” from its stored verse text, although the red span correctly highlighted only “What seek ye?”.
+- Restored the missing word and shifted the span offsets by four characters, preserving the original Jesus-speech highlight.
+- Added/confirmed a regression assertion that checks the exact full ASV verse, the red question, and the unchanged black narration.
+- Re-ran the complete read-only Supabase source/structure audit across all five editions and every current annotation entry: 423 verses per edition, 2,115 entries total. No source-text mismatches, missing spans, invalid boundaries, or overlaps remain.
+- Correction commit: `9c4accf65c12f6370c4e8cafc2593042ccf4f52e`.
+- The ASV correction commit has no associated GitHub Actions workflow run. Vercel reports the known account build-rate-limit failure. The previous verified checkpoint `419fe8d` passed 471 tests, API type-check, and production build before this final text-data correction; the exact correction commit has not yet had those checks rerun.
