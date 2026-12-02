@@ -2026,3 +2026,50 @@ describe('John chapter 10 red-letter annotations across all five translations', 
     expect(redLetterVerse(webJohn, 10, 25, 'Changed wording')).toEqual([{ text: 'Changed wording', red: false }]);
   });
 });
+
+const john11ReviewedVerses = [4, 9, 10, 11, 14, 15, 23, 25, 26, 34, 39, 40, 41, 42, 43, 44] as const;
+
+describe('John chapter 11 red-letter annotations across all five translations', () => {
+  const versions = [
+    { version: 'KJV', corpus: john },
+    { version: 'WEB', corpus: webJohn },
+    { version: 'ASV', corpus: asvJohn },
+    { version: 'BSB', corpus: bsbJohn },
+    { version: 'YLT', corpus: yltJohn },
+  ] as const;
+
+  it.each(versions)('$version has reviewed Jesus-speech annotations in John 11', ({ version, corpus }) => {
+    const typedCorpus = corpus as unknown as ChapterCorpus;
+    for (const verseNumber of john11ReviewedVerses) {
+      const verse = typedCorpus['11'][String(verseNumber)];
+      expect(verse, `${version} John 11:${verseNumber} annotation should exist`).toBeDefined();
+      const parts = redLetterVerse(typedCorpus, 11, verseNumber, verse.text);
+      expect(parts.map((part) => part.text).join('')).toBe(verse.text);
+      expect(parts.some((part) => part.red), `${version} John 11:${verseNumber} should contain Jesus’ words`).toBe(true);
+    }
+  });
+
+  it('keeps the other speakers black in mixed-speaker BSB John 11 verses', () => {
+    const verse34 = bsbJohn['11']['34'];
+    const parts34 = redLetterVerse(bsbJohn, 11, 34, verse34.text);
+    expect(parts34.filter((part) => part.red).map((part) => part.text)).toEqual(['Where have you put him?”']);
+    expect(parts34.some((part) => !part.red && part.text.includes('Come and see, Lord'))).toBe(true);
+
+    const verse39 = bsbJohn['11']['39'];
+    const parts39 = redLetterVerse(bsbJohn, 11, 39, verse39.text);
+    expect(parts39.filter((part) => part.red).map((part) => part.text)).toEqual(['Take away the stone,”']);
+    expect(parts39.some((part) => !part.red && part.text.includes('Lord, by now he stinks'))).toBe(true);
+
+    const verse44 = bsbJohn['11']['44'];
+    const parts44 = redLetterVerse(bsbJohn, 11, 44, verse44.text);
+    expect(parts44.filter((part) => part.red).map((part) => part.text)).toEqual(['Unwrap him and let him go,”']);
+    expect(parts44.some((part) => !part.red && part.text.includes('The Plot to Kill Jesus'))).toBe(true);
+  });
+
+  it('leaves Martha’s answer and narration outside the red-letter corpus', () => {
+    expect(john['11']['24']).toBeUndefined();
+    expect(john['11']['35']).toBeUndefined();
+    expect(john['11']['38']).toBeUndefined();
+    expect(redLetterVerse(webJohn, 11, 40, 'Changed wording')).toEqual([{ text: 'Changed wording', red: false }]);
+  });
+});
