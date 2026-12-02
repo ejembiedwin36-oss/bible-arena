@@ -2429,3 +2429,55 @@ describe('John chapter 19 red-letter annotations across all five translations', 
     }
   });
 });
+
+const john20ReviewedVerses = [15, 16, 17, 19, 21, 22, 23, 26, 27, 29] as const;
+
+describe('John chapter 20 red-letter annotations across all five translations', () => {
+  const versions = [
+    { version: 'KJV', corpus: john },
+    { version: 'WEB', corpus: webJohn },
+    { version: 'ASV', corpus: asvJohn },
+    { version: 'BSB', corpus: bsbJohn },
+    { version: 'YLT', corpus: yltJohn },
+  ] as const;
+
+  it.each(versions)('$version preserves source text and marks Jesus’ resurrection words red', ({ version, corpus }) => {
+    const typedCorpus = corpus as unknown as ChapterCorpus;
+    for (const verseNumber of john20ReviewedVerses) {
+      const verse = typedCorpus['20'][String(verseNumber)];
+      expect(verse, `${version} John 20:${verseNumber} annotation should exist`).toBeDefined();
+      const parts = redLetterVerse(typedCorpus, 20, verseNumber, verse.text);
+      expect(parts.map((part) => part.text).join('')).toBe(verse.text);
+      expect(parts.some((part) => part.red), `${version} John 20:${verseNumber} should contain Jesus’ words`).toBe(true);
+    }
+  });
+
+  it('splits BSB speech around attributions and excludes the section heading', () => {
+    const verse15 = redLetterVerse(bsbJohn, 20, 15, bsbJohn['20']['15'].text);
+    expect(verse15.filter((part) => part.red).map((part) => part.text)).toEqual([
+      '“Woman, why are you weeping?”',
+      '“Whom are you seeking?”',
+    ]);
+    expect(verse15.some((part) => !part.red && part.text.includes('Jesus asked'))).toBe(true);
+
+    const verse19 = redLetterVerse(bsbJohn, 20, 19, bsbJohn['20']['19'].text);
+    expect(verse19.filter((part) => part.red).map((part) => part.text)).toEqual(['“Peace be with you!”']);
+    expect(verse19.some((part) => !part.red && part.text.includes('He said to them'))).toBe(true);
+
+    const verse23 = redLetterVerse(bsbJohn, 20, 23, bsbJohn['20']['23'].text);
+    expect(verse23.some((part) => !part.red && part.text.includes('Jesus Appears to Thomas'))).toBe(true);
+    const verse29 = redLetterVerse(bsbJohn, 20, 29, bsbJohn['20']['29'].text);
+    expect(verse29.some((part) => !part.red && part.text.includes('The Purpose of John’s Book'))).toBe(true);
+  });
+
+  it('does not mark Mary’s or Thomas’ replies as Jesus’ words', () => {
+    expect(john['20']['18']).toBeUndefined();
+    expect(john['20']['24']).toBeUndefined();
+    expect(john['20']['25']).toBeUndefined();
+    const verse17 = redLetterVerse(bsbJohn, 20, 17, bsbJohn['20']['17'].text);
+    expect(verse17.filter((part) => part.red).map((part) => part.text)).toEqual([
+      '“ Do not cling to Me,”',
+      '“for I have not yet ascended to the Father. But go and tell My brothers, ‘I am ascending to My Father and your Father, to My God and your God.’”',
+    ]);
+  });
+});
