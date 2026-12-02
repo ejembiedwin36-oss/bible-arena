@@ -1696,7 +1696,7 @@
       "text": "'Verily, verily, I say to you, He who is not entering through the door to the fold of the sheep, but is going up from another side, that one is a thief and a robber;",
       "spans": [
         {
-          "start": 0,
+          "start": 1,
           "end": 165
         }
       ]
@@ -1768,7 +1768,7 @@
       "text": "'The thief doth not come, except that he may steal, and kill, and destroy; I came that they may have life, and may have [it] abundantly.",
       "spans": [
         {
-          "start": 0,
+          "start": 1,
           "end": 136
         }
       ]
@@ -1777,7 +1777,7 @@
       "text": "'I am the good shepherd; the good shepherd his life layeth down for the sheep;",
       "spans": [
         {
-          "start": 0,
+          "start": 1,
           "end": 78
         }
       ]
@@ -1804,7 +1804,7 @@
       "text": "'I am the good shepherd, and I know my [sheep], and am known by mine,",
       "spans": [
         {
-          "start": 0,
+          "start": 1,
           "end": 69
         }
       ]
@@ -1831,7 +1831,7 @@
       "text": "'Because of this doth the Father love me, because I lay down my life, that again I may take it;",
       "spans": [
         {
-          "start": 0,
+          "start": 1,
           "end": 95
         }
       ]
