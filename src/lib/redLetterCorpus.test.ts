@@ -2034,7 +2034,7 @@ describe('John chapter 10 red-letter annotations across all five translations', 
   });
 });
 
-const john11ExpandedReviewedVerses = [4, 9, 10, 11, 14, 15, 23, 25, 26, 34, 39, 40, 41, 42, 43, 44] as const;
+const john11ExpandedReviewedVerses = [4, 7, 9, 10, 11, 14, 15, 23, 25, 26, 34, 39, 40, 41, 42, 43, 44] as const;
 
 describe('John chapter 11 red-letter annotations across all five translations', () => {
   const versions = [
@@ -2134,7 +2134,7 @@ describe('John chapter 12 red-letter annotations across all five translations', 
   });
 });
 
-const john13ExpandedReviewedVerses = [7, 8, 10, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 26, 27, 31, 32, 33, 34, 35, 36, 38] as const;
+const john13ExpandedReviewedVerses = [7, 8, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 26, 27, 31, 32, 33, 34, 35, 36, 38] as const;
 
 describe('John chapter 13 red-letter annotations across all five translations', () => {
   const versions = [
@@ -2365,6 +2365,7 @@ describe('John chapter 18 red-letter annotations across all five translations', 
       11: ['“Put your sword back in its sheath!”', '“Shall I not drink the cup the Father has given Me?”'],
       20: ['“I have spoken openly to the world,”', '“I always taught in the synagogues and at the temple, where all the Jews come together. I said nothing in secret.'],
       34: ['“ Are you saying this on your own,”', '“or did others tell you about Me?”'],
+      37: ['“You say that I am a king,”', 'For this reason I was born and have come into the world, to testify to the truth. Everyone who belongs to the truth listens to My voice.”'],
     };
     for (const [verseNumber, spokenSegments] of Object.entries(expected)) {
       const verse = typedBsbJohnCorpus['18'][verseNumber];
@@ -2486,6 +2487,30 @@ describe('John chapter 20 red-letter annotations across all five translations', 
       '“ Do not cling to Me,”',
       '“for I have not yet ascended to the Father. But go and tell My brothers, ‘I am ascending to My Father and your Father, to My God and your God.’”',
     ]);
+  });
+});
+
+
+const john11And13ExactSpeechCases = [
+  { version: 'KJV', corpus: john, chapter: 11, verse: 7, expected: 'Let us go into Judaea again.' },
+  { version: 'WEB', corpus: webJohn, chapter: 11, verse: 7, expected: '“Let’s go into Judea again.”' },
+  { version: 'ASV', corpus: asvJohn, chapter: 11, verse: 7, expected: 'Let us go into Judæa again.' },
+  { version: 'BSB', corpus: bsbJohn, chapter: 11, verse: 7, expected: '“Let us go back to Judea.”' },
+  { version: 'YLT', corpus: yltJohn, chapter: 11, verse: 7, expected: "'We may go to Judea again;'" },
+  { version: 'KJV', corpus: john, chapter: 13, verse: 11, expected: 'Ye are not all clean.' },
+  { version: 'WEB', corpus: webJohn, chapter: 13, verse: 11, expected: '“You are not all clean.”' },
+  { version: 'ASV', corpus: asvJohn, chapter: 13, verse: 11, expected: 'Ye are not all clean.' },
+  { version: 'BSB', corpus: bsbJohn, chapter: 13, verse: 11, expected: '“Not all of you are clean.”' },
+  { version: 'YLT', corpus: yltJohn, chapter: 13, verse: 11, expected: "'Ye are not all clean.'" },
+] as const;
+
+describe('newly completed John 11 and 13 speech annotations', () => {
+  it.each(john11And13ExactSpeechCases)('$version John $chapter:$verse highlights the complete spoken words', (item) => {
+    const corpus = item.corpus as unknown as ChapterCorpus;
+    const verse = corpus[String(item.chapter)][String(item.verse)];
+    const parts = redLetterVerse(corpus, item.chapter, item.verse, verse.text);
+    expect(parts.filter((part) => part.red).map((part) => part.text).join('')).toBe(item.expected);
+    expect(parts.map((part) => part.text).join('')).toBe(verse.text);
   });
 });
 
