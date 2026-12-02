@@ -727,3 +727,12 @@ The Reader now offers the red-letter control for KJV, WEB, ASV, BSB, and YLT. AS
 - GitHub Actions verification passed on commit `a4cee50`: Reader verification run `46854117338` passed `npm test` (461 tests), `npm run typecheck:api`, `npx tsc --noEmit`, and `npm run build`. CI run `46854117586` also passed Python syntax validation, API type-check, all web/API tests, and the production build.
 - Vercel still reports a build-rate-limit failure for the latest commit. GitHub Actions verification is green, but this Vercel status does not confirm a new Vercel deployment.
 - The current annotated scope is 423 selected verses per edition, not every verse in the Gospel of John. Continue the verse-by-verse semantic review and expand coverage carefully.
+
+## Expanded regression verification — 2026-12-02
+
+- Added exact spoken-text assertions for the newly completed John 11:7 and 13:11 passages in all five translations, and included those verses in the broader chapter test sets.
+- Added an explicit BSB John 18:37 regression assertion covering both of Jesus' spoken segments while leaving Pilate's and the narrator's words black.
+- Latest verification commit: `419fe8d`. GitHub Actions CI run `46854482030` passed all 471 tests across 29 test files, the server-side API type-check, and the production build. Reader verification run `46854481964` also passed all 471 tests, `typecheck:api`, full `npx tsc --noEmit`, and `npm run build`.
+- The 423 annotated verses per edition (2,115 entries total) remain source-aligned with Supabase and have structurally valid, non-overlapping spans.
+- Vercel continues to report the account build-rate-limit failure; do not interpret that status as a failed GitHub build or as confirmation of a new Vercel deployment.
+- Next review: continue checking unannotated John verses for any remaining direct speech by Jesus, then broaden the semantic review beyond the currently selected 423 verses per edition.
