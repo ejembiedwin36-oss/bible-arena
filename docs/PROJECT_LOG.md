@@ -1122,3 +1122,13 @@ The YLT source-preparation workflow run `45942618006` completed successfully.
 - John 14 commits: KJV `d7c56aa`, WEB `56134f8`, ASV `2199641`, BSB `6f4fe9b`, YLT `c968f29`, and tests `b30943a`.
 - Vitest, API typecheck, and production build have not been executed through the connected GitHub tools; committed tests are not claimed as passing.
 - Next: continue the same translation-specific source and speaker-boundary review with John 15.
+
+## John chapter 15 checkpoint — 2026-12-02
+
+- Added Jesus-speech annotations for all 27 verses of John 15 in KJV, WEB, ASV, BSB, and YLT (135 translation/verse entries). The chapter is a continuous discourse by Jesus in these source editions.
+- BSB includes section headings in the verse text after verses 8 (“No Greater Love”) and 17 (“The Hatred of the World”). Those headings are preserved in the source text but excluded from the red spans.
+- Added regression tests for all 135 entries, complete source-text reconstruction, and both BSB heading exclusions.
+- Compared all 135 annotation texts with the corresponding read-only Supabase production rows. The audit found no source-text mismatches, missing spans, or invalid boundaries.
+- Commits: KJV `ce73dc5`, WEB `5813015`, ASV `5bd6f14`, BSB `d2fb21b`, YLT `deeec6e`, and John 15 tests `94ddc5a`.
+- Vitest, API typecheck, and production build remain unexecuted through the connected GitHub tools; tests are committed but not reported as passing.
+- Next: continue the speaker-boundary review with John 16.
