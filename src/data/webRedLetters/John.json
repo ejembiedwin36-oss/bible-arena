@@ -1964,15 +1964,6 @@
         }
       ]
     },
-    "7": {
-      "text": "Then after this he said to the disciples, “Let’s go into Judea again.”",
-      "spans": [
-        {
-          "start": 43,
-          "end": 70
-        }
-      ]
-    },
     "9": {
       "text": "Jesus answered, “Aren’t there twelve hours of daylight? If a man walks in the day, he doesn’t stumble, because he sees the light of this world.",
       "spans": [
@@ -2104,7 +2095,7 @@
       "spans": [
         {
           "start": 129,
-          "end": 154
+          "end": 155
         }
       ]
     }
