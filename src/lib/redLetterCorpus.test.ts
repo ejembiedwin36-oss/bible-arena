@@ -2507,14 +2507,14 @@ describe('John chapter 21 red-letter annotations across all five translations', 
   it('keeps Peter’s replies black and isolates Jesus’ three questions and commands', () => {
     const verse15 = redLetterVerse(bsbJohn, 21, 15, bsbJohn['21']['15'].text);
     expect(verse15.filter((part) => part.red).map((part) => part.text)).toEqual([
-      'Simon son of John, do you love Me more than these?”',
+      '“Simon son of John, do you love Me more than these?”',
       '“Feed My lambs.”',
     ]);
     expect(verse15.some((part) => !part.red && part.text.includes('Yes, Lord'))).toBe(true);
 
     const verse16 = redLetterVerse(bsbJohn, 21, 16, bsbJohn['21']['16'].text);
     expect(verse16.filter((part) => part.red).map((part) => part.text)).toEqual([
-      'Simon son of John, do you love Me?”',
+      '“Simon son of John, do you love Me?”',
       '“Shepherd My sheep.”',
     ]);
     expect(verse16.some((part) => !part.red && part.text.includes('Yes, Lord'))).toBe(true);
