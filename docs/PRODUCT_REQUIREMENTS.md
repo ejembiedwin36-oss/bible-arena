@@ -205,3 +205,12 @@ A feature is not considered production-complete solely because its UI or integra
 - known limitations and the next exact action.
 
 The product owner must approve production database/schema/security changes, paid infrastructure, and production deployment actions before they are performed.
+
+
+### Live red-letter check — 2026-12-02 follow-up
+
+The product owner's browser check reports that the currently published Reader displays Jesus' words in red for KJV and WEB, but not for ASV, BSB, or YLT. A read-only inspection of the current GitHub source confirms that separate John annotation corpora and version-specific loaders exist for all five editions; John 3:16 source text and red spans are present for ASV, BSB, and YLT and match the live production verse wording. The Reader code also includes those three abbreviations in its supported-version list.
+
+The current Vercel status check on the ASV/BSB red-letter code commit reports an account build-rate-limit failure, with the target directing the account owner to Vercel's build-rate-limit upgrade page. Therefore, the most likely explanation for the observed difference is that the published site is serving an older deployment that predates the ASV/BSB/YLT corpus support. This is a deployment diagnosis based on the source and status evidence; it is not yet proof of the exact deployed bundle contents.
+
+**Release requirement:** publish the latest main-branch build once the Vercel build-rate limit permits it, then visually verify John 3:16 for KJV, WEB, ASV, BSB, and YLT in the actual deployed Reader, in both light and dark themes. Do not mark the feature complete based only on source files or automated tests. No production database changes are required for this issue.
