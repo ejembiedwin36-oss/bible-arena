@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import './BibleReaderPanel.css';
 import { useNavigate } from 'react-router-dom';
 import { IdomaVoiceInput } from './IdomaVoiceInput';
 import { useRedLetterBook, redLetterVerse } from '../lib/redLetterCorpus';
