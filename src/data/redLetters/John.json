@@ -2606,26 +2606,7 @@
       "spans": [
         {
           "start": 20,
-          "end": 62
-        },
-        {
-          "start": 67,
           "end": 128
-        }
-      ],
-      "addedWords": [
-        {
-          "start": 63,
-          "end": 66
-        }
-      ]
-    },
-    "11": {
-      "text": "For he knew who should betray him; therefore said he, Ye are not all clean.",
-      "spans": [
-        {
-          "start": 54,
-          "end": 75
         }
       ]
     },
@@ -2643,17 +2624,7 @@
       "spans": [
         {
           "start": 0,
-          "end": 48
-        },
-        {
-          "start": 52,
           "end": 57
-        }
-      ],
-      "addedWords": [
-        {
-          "start": 49,
-          "end": 51
         }
       ]
     },
@@ -2662,17 +2633,7 @@
       "spans": [
         {
           "start": 0,
-          "end": 10
-        },
-        {
-          "start": 16,
           "end": 97
-        }
-      ],
-      "addedWords": [
-        {
-          "start": 11,
-          "end": 15
         }
       ]
     },
@@ -2717,13 +2678,7 @@
       "spans": [
         {
           "start": 0,
-          "end": 86
-        }
-      ],
-      "addedWords": [
-        {
-          "start": 87,
-          "end": 89
+          "end": 90
         }
       ]
     },
@@ -2750,21 +2705,7 @@
       "spans": [
         {
           "start": 16,
-          "end": 72
-        }
-      ],
-      "addedWords": [
-        {
-          "start": 73,
-          "end": 75
-        },
-        {
-          "start": 117,
-          "end": 119
-        },
-        {
-          "start": 139,
-          "end": 146
+          "end": 76
         }
       ]
     },
@@ -2818,17 +2759,7 @@
       "spans": [
         {
           "start": 0,
-          "end": 17
-        },
-        {
-          "start": 22,
           "end": 84
-        }
-      ],
-      "addedWords": [
-        {
-          "start": 18,
-          "end": 21
         }
       ]
     },
