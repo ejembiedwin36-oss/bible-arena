@@ -207,6 +207,13 @@ describe('John chapter 2 translation-specific red-letter spans', () => {
 
 
 type ChapterCorpus = Record<string, Record<string, { text: string; spans: { start: number; end: number }[] }>>;
+
+const typedJohnCorpus = john as unknown as ChapterCorpus;
+const typedWebJohnCorpus = webJohn as unknown as ChapterCorpus;
+const typedAsvJohnCorpus = asvJohn as unknown as ChapterCorpus;
+const typedBsbJohnCorpus = bsbJohn as unknown as ChapterCorpus;
+const typedYltJohnCorpus = yltJohn as unknown as ChapterCorpus;
+
 const john3Versions = [
   { version: 'KJV', corpus: john },
   { version: 'WEB', corpus: webJohn },
@@ -242,7 +249,7 @@ describe('John chapter 3 translation-specific red-letter spans', () => {
   });
 
   it('highlights both BSB speech portions in John 3:10 but not “said Jesus”', () => {
-    const verse = bsbJohn['3']['10'];
+    const verse = typedBsbJohnCorpus['3']['10'];
     const parts = redLetterVerse(bsbJohn, 3, 10, verse.text);
     expect(parts.filter((part) => part.red).map((part) => part.text).join('')).toBe(
       '“You are Israel’s teacher,”“and you do not understand these things?',
@@ -251,7 +258,7 @@ describe('John chapter 3 translation-specific red-letter spans', () => {
   });
 
   it('does not colour the BSB section heading appended after John 3:21', () => {
-    const verse = bsbJohn['3']['21'];
+    const verse = typedBsbJohnCorpus['3']['21'];
     const parts = redLetterVerse(bsbJohn, 3, 21, verse.text);
     const redText = parts.filter((part) => part.red).map((part) => part.text).join('');
     expect(redText).toBe('But whoever practices the truth comes into the Light, so that it may be seen clearly that what he has done has been accomplished in God.”');
@@ -301,16 +308,16 @@ describe('John chapter 4 translation-specific red-letter spans', () => {
   });
 
   it('keeps BSB attribution separate in John 4:21 and 4:50', () => {
-    const verse21 = bsbJohn['4']['21'];
+    const verse21 = typedBsbJohnCorpus['4']['21'];
     const red21 = redLetterVerse(bsbJohn, 4, 21, verse21.text).filter((part) => part.red).map((part) => part.text).join('');
     expect(red21).toBe('“Believe Me, woman,”“a time is coming when you will worship the Father neither on this mountain nor in Jerusalem.');
-    const verse50 = bsbJohn['4']['50'];
+    const verse50 = typedBsbJohnCorpus['4']['50'];
     const red50 = redLetterVerse(bsbJohn, 4, 50, verse50.text).filter((part) => part.red).map((part) => part.text).join('');
     expect(red50).toBe('“Go,”“Your son will live.”');
   });
 
   it('does not colour the BSB section heading after John 4:38', () => {
-    const verse = bsbJohn['4']['38'];
+    const verse = typedBsbJohnCorpus['4']['38'];
     const red = redLetterVerse(bsbJohn, 4, 38, verse.text).filter((part) => part.red).map((part) => part.text).join('');
     expect(red).toBe('I sent you to reap what you have not worked for; others have done the hard work, and now you have taken up their labor.”');
     expect(red).not.toContain('Many Samaritans Believe');
@@ -371,11 +378,11 @@ describe('John chapter 5 translation-specific red-letter spans', () => {
   });
 
   it('excludes BSB section headings from John 5:30 and 5:38', () => {
-    const verse30 = bsbJohn['5']['30'];
+    const verse30 = typedBsbJohnCorpus['5']['30'];
     const red30 = redLetterVerse(bsbJohn, 5, 30, verse30.text).filter((part) => part.red).map((part) => part.text).join('');
     expect(red30).toBe('I can do nothing by Myself; I judge only as I hear. And My judgment is just, because I do not seek My own will, but the will of Him who sent Me.');
     expect(red30).not.toContain('Testimonies about Jesus');
-    const verse38 = bsbJohn['5']['38'];
+    const verse38 = typedBsbJohnCorpus['5']['38'];
     const red38 = redLetterVerse(bsbJohn, 5, 38, verse38.text).filter((part) => part.red).map((part) => part.text).join('');
     expect(red38).toBe('nor does His word abide in you, because you do not believe the One He sent.');
     expect(red38).not.toContain('The Witness of Scripture');
@@ -425,11 +432,11 @@ describe('John chapter 6 translation-specific red-letter spans', () => {
   });
 
   it('does not colour BSB John 6:58 section heading or John 6:64 narration', () => {
-    const verse58 = bsbJohn['6']['58'];
+    const verse58 = typedBsbJohnCorpus['6']['58'];
     const red58 = redLetterVerse(bsbJohn, 6, 58, verse58.text).filter(part => part.red).map(part => part.text).join('');
     expect(red58).toBe('This is the bread that came down from heaven. Unlike your fathers, who ate the manna and died, the one who eats this bread will live forever.”');
     expect(red58).not.toContain('Many Disciples Turn Back');
-    const verse64 = bsbJohn['6']['64'];
+    const verse64 = typedBsbJohnCorpus['6']['64'];
     const red64 = redLetterVerse(bsbJohn, 6, 64, verse64.text).filter(part => part.red).map(part => part.text).join('');
     expect(red64).toBe('However, there are some of you who do not believe.”');
     expect(red64).not.toContain('For Jesus had known');
@@ -486,11 +493,11 @@ describe('John chapter 7 translation-specific red-letter spans', () => {
   });
 
   it('keeps BSB John 7:16 speaker attribution separate and excludes the 7:24 section heading', () => {
-    const verse16 = bsbJohn['7']['16'];
+    const verse16 = typedBsbJohnCorpus['7']['16'];
     const red16 = redLetterVerse(bsbJohn, 7, 16, verse16.text).filter(part => part.red).map(part => part.text).join('');
     expect(red16).toBe('“My teaching is not My own,”“ It comes from Him who sent Me.');
     expect(redLetterVerse(bsbJohn, 7, 16, verse16.text).some(part => !part.red && part.text.includes('Jesus replied'))).toBe(true);
-    const verse24 = bsbJohn['7']['24'];
+    const verse24 = typedBsbJohnCorpus['7']['24'];
     const red24 = redLetterVerse(bsbJohn, 7, 24, verse24.text).filter(part => part.red).map(part => part.text).join('');
     expect(red24).toBe('Stop judging by outward appearances, and start judging justly.”');
     expect(red24).not.toContain('Is Jesus the Christ?');
@@ -542,7 +549,7 @@ describe('John chapter 8 translation-specific red-letter spans', () => {
   });
 
   it('splits BSB John 8:58 around the speaker attribution', () => {
-    const verse = bsbJohn['8']['58'];
+    const verse = typedBsbJohnCorpus['8']['58'];
     const parts = redLetterVerse(bsbJohn, 8, 58, verse.text);
     const red = parts.filter(part => part.red).map(part => part.text).join('');
     expect(red).toBe('“Truly, truly, I tell you,”“before Abraham was born, I am! ”');
@@ -590,23 +597,23 @@ describe('John chapter 9 translation-specific red-letter spans', () => {
   });
 
   it('keeps speaker introductions and the Siloam explanation outside the red spans', () => {
-    const verse3 = webJohn['9']['3'];
+    const verse3 = typedWebJohnCorpus['9']['3'];
     const parts3 = redLetterVerse(webJohn, 9, 3, verse3.text);
     expect(parts3.some(part => !part.red && part.text.includes('Jesus answered'))).toBe(true);
 
-    const verse7 = webJohn['9']['7'];
+    const verse7 = typedWebJohnCorpus['9']['7'];
     const red7 = redLetterVerse(webJohn, 9, 7, verse7.text).filter(part => part.red).map(part => part.text).join('');
     expect(red7).toBe('Go, wash in the pool of Siloam”');
     expect(red7).not.toContain('Sent');
   });
 
   it('splits BSB John 9:37 and 9:41 around Jesus attribution', () => {
-    const verse37 = bsbJohn['9']['37'];
+    const verse37 = typedBsbJohnCorpus['9']['37'];
     const red37 = redLetterVerse(bsbJohn, 9, 37, verse37.text).filter(part => part.red).map(part => part.text).join('');
     expect(red37).toBe('“You have already seen Him,”“He is the One speaking with you.”');
     expect(redLetterVerse(bsbJohn, 9, 37, verse37.text).some(part => !part.red && part.text.includes('Jesus answered'))).toBe(true);
 
-    const verse41 = bsbJohn['9']['41'];
+    const verse41 = typedBsbJohnCorpus['9']['41'];
     const red41 = redLetterVerse(bsbJohn, 9, 41, verse41.text).filter(part => part.red).map(part => part.text).join('');
     expect(red41).toBe('“If you were blind,”“you would not be guilty of sin. But since you claim you can see, your guilt remains.”');
     expect(red41).not.toContain('Jesus replied');
@@ -682,7 +689,7 @@ describe('John chapter 10:25-38 translation-specific red-letter spans', () => {
   });
 
   it('splits BSB John 10:25 around Jesus replied and keeps attribution uncoloured', () => {
-    const verse = bsbJohn['10']['25'];
+    const verse = typedBsbJohnCorpus['10']['25'];
     const parts = redLetterVerse(bsbJohn, 10, 25, verse.text);
     const red = parts.filter(part => part.red).map(part => part.text).join('');
     expect(red).toBe('“I already told you,”“but you did not believe. The works I do in My Father’s name testify on My behalf.');
@@ -730,21 +737,21 @@ describe('John chapter 11 translation-specific red-letter spans', () => {
   });
 
   it('keeps speaker introductions and other speakers out of John 11 red text', () => {
-    const verse9 = webJohn['11']['9'];
+    const verse9 = typedWebJohnCorpus['11']['9'];
     expect(redLetterVerse(webJohn, 11, 9, verse9.text).some(part => !part.red && part.text.includes('Jesus answered'))).toBe(true);
 
-    const verse34 = bsbJohn['11']['34'];
+    const verse34 = typedBsbJohnCorpus['11']['34'];
     const red34 = redLetterVerse(bsbJohn, 11, 34, verse34.text).filter(part => part.red).map(part => part.text).join('');
     expect(red34).toBe('“Where have you put him?”');
     expect(red34).not.toContain('Come and see');
     expect(redLetterVerse(bsbJohn, 11, 34, verse34.text).some(part => !part.red && part.text.includes('He asked'))).toBe(true);
 
-    const verse39 = bsbJohn['11']['39'];
+    const verse39 = typedBsbJohnCorpus['11']['39'];
     const red39 = redLetterVerse(bsbJohn, 11, 39, verse39.text).filter(part => part.red).map(part => part.text).join('');
     expect(red39).toBe('“Take away the stone,”');
     expect(red39).not.toContain('Lord, by now he stinks');
 
-    const verse44 = bsbJohn['11']['44'];
+    const verse44 = typedBsbJohnCorpus['11']['44'];
     const red44 = redLetterVerse(bsbJohn, 11, 44, verse44.text).filter(part => part.red).map(part => part.text).join('');
     expect(red44).toBe('Unwrap him and let him go,”');
     expect(red44).not.toContain('The Plot to Kill Jesus');
@@ -778,32 +785,32 @@ describe('John chapter 12 translation-specific red-letter spans', () => {
   });
 
   it('splits BSB John 12:7 and excludes the John 12:8 section heading', () => {
-    const verse7 = bsbJohn['12']['7'];
+    const verse7 = typedBsbJohnCorpus['12']['7'];
     const parts7 = redLetterVerse(bsbJohn, 12, 7, verse7.text);
     const red7 = parts7.filter(part => part.red).map(part => part.text).join('');
     expect(red7).toBe('“Leave her alone,”“She has kept this perfume in preparation for the day of My burial.');
     expect(parts7.some(part => !part.red && part.text.includes('Jesus replied'))).toBe(true);
 
-    const verse8 = bsbJohn['12']['8'];
+    const verse8 = typedBsbJohnCorpus['12']['8'];
     const red8 = redLetterVerse(bsbJohn, 12, 8, verse8.text).filter(part => part.red).map(part => part.text).join('');
     expect(red8).toBe('The poor you will always have with you, but you will not always have Me.”');
     expect(red8).not.toContain('The Plot to Kill Lazarus');
   });
 
   it('stops Jesus speech before the heavenly voice and narration in John 12:28 and 12:36', () => {
-    const verse28 = webJohn['12']['28'];
+    const verse28 = typedWebJohnCorpus['12']['28'];
     const red28 = redLetterVerse(webJohn, 12, 28, verse28.text).filter(part => part.red).map(part => part.text).join('');
     expect(red28).toBe('Father, glorify your name!”');
     expect(red28).not.toContain('I have both glorified it');
 
-    const verse36 = bsbJohn['12']['36'];
+    const verse36 = typedBsbJohnCorpus['12']['36'];
     const red36 = redLetterVerse(bsbJohn, 12, 36, verse36.text).filter(part => part.red).map(part => part.text).join('');
     expect(red36).toBe('While you have the Light, believe in the Light, so that you may become sons of light.”');
     expect(red36).not.toContain('After Jesus had spoken');
   });
 
   it('keeps the John 12:44 speaker introduction outside the red text', () => {
-    const verse = webJohn['12']['44'];
+    const verse = typedWebJohnCorpus['12']['44'];
     const parts = redLetterVerse(webJohn, 12, 44, verse.text);
     expect(parts.some(part => !part.red && part.text.includes('Jesus cried out and said'))).toBe(true);
     expect(parts.some(part => part.red)).toBe(true);
@@ -837,34 +844,34 @@ describe('John chapter 13 translation-specific red-letter spans', () => {
   });
 
   it('keeps Peter’s words and Jesus speaker attributions uncoloured in John 13:8 and 13:36', () => {
-    const verse8 = bsbJohn['13']['8'];
+    const verse8 = typedBsbJohnCorpus['13']['8'];
     const red8 = redLetterVerse(bsbJohn, 13, 8, verse8.text).filter(part => part.red).map(part => part.text).join('');
     expect(red8).toBe('Unless I wash you, you have no part with Me.”');
     expect(redLetterVerse(bsbJohn, 13, 8, verse8.text).some(part => !part.red && part.text.includes('Never shall You wash my feet'))).toBe(true);
 
-    const verse36 = bsbJohn['13']['36'];
+    const verse36 = typedBsbJohnCorpus['13']['36'];
     const parts36 = redLetterVerse(bsbJohn, 13, 36, verse36.text);
     expect(parts36.some(part => !part.red && part.text.includes('Simon Peter asked'))).toBe(true);
     expect(parts36.some(part => !part.red && part.text.includes('Jesus answered'))).toBe(true);
   });
 
   it('excludes narration and section headings in John 13:11, 13:17, and 13:26', () => {
-    const verse11 = bsbJohn['13']['11'];
+    const verse11 = typedBsbJohnCorpus['13']['11'];
     expect(redLetterVerse(bsbJohn, 13, 11, verse11.text).filter(part => part.red).map(part => part.text).join('')).toBe('“Not all of you are clean.”');
 
-    const verse17 = bsbJohn['13']['17'];
+    const verse17 = typedBsbJohnCorpus['13']['17'];
     const red17 = redLetterVerse(bsbJohn, 13, 17, verse17.text).filter(part => part.red).map(part => part.text).join('');
     expect(red17).toBe('If you know these things, you will be blessed if you do them.');
     expect(red17).not.toContain('Jesus Predicts His Betrayal');
 
-    const verse26 = bsbJohn['13']['26'];
+    const verse26 = typedBsbJohnCorpus['13']['26'];
     const red26 = redLetterVerse(bsbJohn, 13, 26, verse26.text).filter(part => part.red).map(part => part.text).join('');
     expect(red26).toBe('It is the one to whom I give this morsel after I have dipped it.”');
     expect(red26).not.toContain('Then He dipped the morsel');
   });
 
   it('splits BSB John 13:38 around Jesus replied', () => {
-    const verse = bsbJohn['13']['38'];
+    const verse = typedBsbJohnCorpus['13']['38'];
     const parts = redLetterVerse(bsbJohn, 13, 38, verse.text);
     const red = parts.filter(part => part.red).map(part => part.text).join('');
     expect(red).toBe('“Will you lay down your life for Me?”“Truly, truly, I tell you, before the rooster crows, you will deny Me three times.’’');
@@ -899,24 +906,24 @@ describe('John chapter 14 translation-specific red-letter spans', () => {
   });
 
   it('keeps BSB John 14 section headings outside the red text', () => {
-    const verse4 = bsbJohn['14']['4'];
+    const verse4 = typedBsbJohnCorpus['14']['4'];
     const red4 = redLetterVerse(bsbJohn, 14, 4, verse4.text).filter(part => part.red).map(part => part.text).join('');
     expect(red4).toBe('You know the way to the place where I am going. ”');
     expect(red4).not.toContain('The Way, the Truth, and the Life');
 
-    const verse14 = bsbJohn['14']['14'];
+    const verse14 = typedBsbJohnCorpus['14']['14'];
     const red14 = redLetterVerse(bsbJohn, 14, 14, verse14.text).filter(part => part.red).map(part => part.text).join('');
     expect(red14).toBe('If you ask Me for anything in My name, I will do it.');
     expect(red14).not.toContain('Jesus Promises the Holy Spirit');
 
-    const verse26 = bsbJohn['14']['26'];
+    const verse26 = typedBsbJohnCorpus['14']['26'];
     const red26 = redLetterVerse(bsbJohn, 14, 26, verse26.text).filter(part => part.red).map(part => part.text).join('');
     expect(red26).toBe('But the Advocate, the Holy Spirit, whom the Father will send in My name, will teach you all things and will remind you of everything I have told you.');
     expect(red26).not.toContain('Peace I Leave with You');
   });
 
   it('keeps the John 14:6 speaker introduction outside the red text', () => {
-    const verse = bsbJohn['14']['6'];
+    const verse = typedBsbJohnCorpus['14']['6'];
     const parts = redLetterVerse(bsbJohn, 14, 6, verse.text);
     expect(parts.some(part => !part.red && part.text.includes('Jesus answered'))).toBe(true);
     expect(parts.some(part => part.red)).toBe(true);
@@ -950,12 +957,12 @@ describe('John chapter 15 translation-specific red-letter spans', () => {
   });
 
   it('excludes BSB John 15:8 and 15:17 section headings', () => {
-    const verse8 = bsbJohn['15']['8'];
+    const verse8 = typedBsbJohnCorpus['15']['8'];
     const red8 = redLetterVerse(bsbJohn, 15, 8, verse8.text).filter(part => part.red).map(part => part.text).join('');
     expect(red8).toBe('This is to My Father’s glory, that you bear much fruit, proving yourselves to be My disciples.');
     expect(red8).not.toContain('No Greater Love');
 
-    const verse17 = bsbJohn['15']['17'];
+    const verse17 = typedBsbJohnCorpus['15']['17'];
     const red17 = redLetterVerse(bsbJohn, 15, 17, verse17.text).filter(part => part.red).map(part => part.text).join('');
     expect(red17).toBe('This is My command to you: Love one another.');
     expect(red17).not.toContain('The Hatred of the World');
@@ -995,7 +1002,7 @@ describe('John chapter 16 translation-specific red-letter spans', () => {
       { verse: 22, speech: 'So also you have sorrow now, but I will see you again and your hearts will rejoice, and no one will take away your joy.' },
     ];
     for (const item of cases) {
-      const verse = bsbJohn['16'][String(item.verse) as '4' | '16' | '22'];
+      const verse = typedBsbJohnCorpus['16'][String(item.verse) as '4' | '16' | '22'];
       const red = redLetterVerse(bsbJohn, 16, item.verse, verse.text).filter(part => part.red).map(part => part.text).join('');
       expect(red).toBe(item.speech);
       expect(red).not.toContain('The Promise of the Holy Spirit');
@@ -1005,14 +1012,14 @@ describe('John chapter 16 translation-specific red-letter spans', () => {
   });
 
   it('keeps the speaker introduction outside John 16:19 red text', () => {
-    const verse = bsbJohn['16']['19'];
+    const verse = typedBsbJohnCorpus['16']['19'];
     const parts = redLetterVerse(bsbJohn, 16, 19, verse.text);
     expect(parts.some(part => !part.red && part.text.includes('Jesus said to them'))).toBe(true);
     expect(parts.some(part => part.red)).toBe(true);
   });
 
   it('keeps BSB John 16:31 Jesus replied attribution outside the spoken question', () => {
-    const verse = bsbJohn['16']['31'];
+    const verse = typedBsbJohnCorpus['16']['31'];
     const parts = redLetterVerse(bsbJohn, 16, 31, verse.text);
     expect(parts.filter(part => part.red).map(part => part.text).join('')).toBe('“Do you finally believe?”');
     expect(parts.some(part => !part.red && part.text.includes('Jesus replied'))).toBe(true);
@@ -1046,19 +1053,19 @@ describe('John chapter 17 translation-specific red-letter spans', () => {
   });
 
   it('keeps John 17:1 narration outside the prayer', () => {
-    const verse = bsbJohn['17']['1'];
+    const verse = typedBsbJohnCorpus['17']['1'];
     const parts = redLetterVerse(bsbJohn, 17, 1, verse.text);
     expect(parts.some(part => !part.red && part.text.includes('When Jesus had spoken these things'))).toBe(true);
     expect(parts.filter(part => part.red).map(part => part.text).join('')).toBe('Father, the hour has come. Glorify Your Son, that Your Son may glorify You.');
   });
 
   it('excludes BSB John 17:5 and 17:19 section headings', () => {
-    const verse5 = bsbJohn['17']['5'];
+    const verse5 = typedBsbJohnCorpus['17']['5'];
     const red5 = redLetterVerse(bsbJohn, 17, 5, verse5.text).filter(part => part.red).map(part => part.text).join('');
     expect(red5).toBe('And now, Father, glorify Me in Your presence with the glory I had with You before the world existed.');
     expect(red5).not.toContain('Prayer for the Disciples');
 
-    const verse19 = bsbJohn['17']['19'];
+    const verse19 = typedBsbJohnCorpus['17']['19'];
     const red19 = redLetterVerse(bsbJohn, 17, 19, verse19.text).filter(part => part.red).map(part => part.text).join('');
     expect(red19).toBe('For them I sanctify Myself, so that they too may be sanctified by the truth.');
     expect(red19).not.toContain('Prayer for All Believers');
@@ -1115,7 +1122,7 @@ describe('John chapter 18 translation-specific red-letter spans', () => {
       { verse: 37, spoken: '“You say that I am a king,”For this reason I was born and have come into the world, to testify to the truth. Everyone who belongs to the truth listens to My voice.”', attribution: 'Jesus answered' },
     ];
     for (const item of cases) {
-      const verse = bsbJohn['18'][String(item.verse) as '8' | '11' | '20' | '34' | '37'];
+      const verse = typedBsbJohnCorpus['18'][String(item.verse) as '8' | '11' | '20' | '34' | '37'];
       const parts = redLetterVerse(bsbJohn, 18, item.verse, verse.text);
       expect(parts.filter(part => part.red).map(part => part.text).join('')).toBe(item.spoken);
       expect(parts.some(part => !part.red && part.text.includes(item.attribution))).toBe(true);
@@ -1123,9 +1130,9 @@ describe('John chapter 18 translation-specific red-letter spans', () => {
   });
 
   it('keeps other speakers uncoloured in John 18:5 and 18:7', () => {
-    const verse5 = bsbJohn['18']['5'];
+    const verse5 = typedBsbJohnCorpus['18']['5'];
     expect(redLetterVerse(bsbJohn, 18, 5, verse5.text).some(part => !part.red && part.text.includes('Jesus of Nazareth'))).toBe(true);
-    const verse7 = bsbJohn['18']['7'];
+    const verse7 = typedBsbJohnCorpus['18']['7'];
     expect(redLetterVerse(bsbJohn, 18, 7, verse7.text).some(part => !part.red && part.text.includes('Jesus of Nazareth'))).toBe(true);
   });
 
@@ -1157,7 +1164,7 @@ describe('John chapter 19 translation-specific red-letter spans', () => {
   });
 
   it('keeps the John 19:11 speaker introduction outside the complete spoken answer', () => {
-    const verse = bsbJohn['19']['11'];
+    const verse = typedBsbJohnCorpus['19']['11'];
     const parts = redLetterVerse(bsbJohn, 19, 11, verse.text);
     const red = parts.filter(part => part.red).map(part => part.text).join('');
     expect(red).toBe('You would have no authority over Me if it were not given to you from above. Therefore the one who handed Me over to you is guilty of greater sin.”');
@@ -1165,17 +1172,17 @@ describe('John chapter 19 translation-specific red-letter spans', () => {
   });
 
   it('highlights only Jesus’ words to His mother and the disciple', () => {
-    const verse26 = bsbJohn['19']['26'];
+    const verse26 = typedBsbJohnCorpus['19']['26'];
     expect(redLetterVerse(bsbJohn, 19, 26, verse26.text).filter(part => part.red).map(part => part.text).join('')).toBe('Woman, here is your son.”');
 
-    const verse27 = bsbJohn['19']['27'];
+    const verse27 = typedBsbJohnCorpus['19']['27'];
     const red27 = redLetterVerse(bsbJohn, 19, 27, verse27.text).filter(part => part.red).map(part => part.text).join('');
     expect(red27).toBe('Here is your mother.”');
     expect(red27).not.toContain('The Death of Jesus');
   });
 
   it('excludes the BSB John 19:30 section heading', () => {
-    const verse = bsbJohn['19']['30'];
+    const verse = typedBsbJohnCorpus['19']['30'];
     const red = redLetterVerse(bsbJohn, 19, 30, verse.text).filter(part => part.red).map(part => part.text).join('');
     expect(red).toBe('“It is finished.”');
     expect(red).not.toContain('Jesus’ Side Is Pierced');
@@ -1209,14 +1216,14 @@ describe('John chapter 20 translation-specific red-letter spans', () => {
   });
 
   it('splits BSB John 20:15 and 20:17 around speaker attributions', () => {
-    const verse15 = bsbJohn['20']['15'];
+    const verse15 = typedBsbJohnCorpus['20']['15'];
     const parts15 = redLetterVerse(bsbJohn, 20, 15, verse15.text);
     const red15 = parts15.filter(part => part.red).map(part => part.text).join('');
     expect(red15).toBe('“Woman, why are you weeping?”“Whom are you seeking?”');
     expect(parts15.some(part => !part.red && part.text.includes('Jesus asked'))).toBe(true);
     expect(red15).not.toContain('Sir, if you have carried Him off');
 
-    const verse17 = bsbJohn['20']['17'];
+    const verse17 = typedBsbJohnCorpus['20']['17'];
     const parts17 = redLetterVerse(bsbJohn, 20, 17, verse17.text);
     const red17 = parts17.filter(part => part.red).map(part => part.text).join('');
     expect(red17).toBe('“ Do not cling to Me,”“for I have not yet ascended to the Father. But go and tell My brothers, ‘I am ascending to My Father and your Father, to My God and your God.’”');
@@ -1224,19 +1231,19 @@ describe('John chapter 20 translation-specific red-letter spans', () => {
   });
 
   it('keeps Mary’s reply and Rabboni outside Jesus’ words in John 20:16', () => {
-    const verse = bsbJohn['20']['16'];
+    const verse = typedBsbJohnCorpus['20']['16'];
     const parts = redLetterVerse(bsbJohn, 20, 16, verse.text);
     expect(parts.filter(part => part.red).map(part => part.text).join('')).toBe('Mary.”');
     expect(parts.some(part => !part.red && part.text.includes('Rabboni'))).toBe(true);
   });
 
   it('excludes BSB John 20:23 and 20:29 section headings', () => {
-    const verse23 = bsbJohn['20']['23'];
+    const verse23 = typedBsbJohnCorpus['20']['23'];
     const red23 = redLetterVerse(bsbJohn, 20, 23, verse23.text).filter(part => part.red).map(part => part.text).join('');
     expect(red23).toBe('If you forgive anyone his sins, they are forgiven; if you withhold forgiveness from anyone, it is withheld.”');
     expect(red23).not.toContain('Jesus Appears to Thomas');
 
-    const verse29 = bsbJohn['20']['29'];
+    const verse29 = typedBsbJohnCorpus['20']['29'];
     const red29 = redLetterVerse(bsbJohn, 20, 29, verse29.text).filter(part => part.red).map(part => part.text).join('');
     expect(red29).toBe('Because you have seen Me, you have believed; blessed are those who have not seen and yet have believed.”');
     expect(red29).not.toContain('The Purpose of John’s Book');
@@ -1270,12 +1277,12 @@ describe('John chapter 21 translation-specific red-letter spans', () => {
   });
 
   it('keeps the fishermen’s answer outside Jesus’ words in John 21:5 and 21:6', () => {
-    const verse5 = bsbJohn['21']['5'];
+    const verse5 = typedBsbJohnCorpus['21']['5'];
     const red5 = redLetterVerse(bsbJohn, 21, 5, verse5.text).filter(part => part.red).map(part => part.text).join('');
     expect(red5).toBe('“Children, do you have any fish?”');
     expect(red5).not.toContain('No,” they answered');
 
-    const verse6 = bsbJohn['21']['6'];
+    const verse6 = typedBsbJohnCorpus['21']['6'];
     const red6 = redLetterVerse(bsbJohn, 21, 6, verse6.text).filter(part => part.red).map(part => part.text).join('');
     expect(red6).toBe('Cast the net on the right side of the boat, and you will find some.”');
     expect(red6).not.toContain('So they cast it there');
@@ -1288,7 +1295,7 @@ describe('John chapter 21 translation-specific red-letter spans', () => {
       17: '“Simon son of John, do you love Me?”“Do you love Me?”“Feed My sheep.',
     };
     for (const verseNumber of [15, 16, 17] as const) {
-      const verse = bsbJohn['21'][String(verseNumber) as '15' | '16' | '17'];
+      const verse = typedBsbJohnCorpus['21'][String(verseNumber) as '15' | '16' | '17'];
       const parts = redLetterVerse(bsbJohn, 21, verseNumber, verse.text);
       const red = parts.filter(part => part.red).map(part => part.text).join('');
       expect(red).toBe(expected[verseNumber]);
@@ -1297,7 +1304,7 @@ describe('John chapter 21 translation-specific red-letter spans', () => {
   });
 
   it('keeps the John 21:19 narration and section heading outside Follow Me', () => {
-    const verse = bsbJohn['21']['19'];
+    const verse = typedBsbJohnCorpus['21']['19'];
     const parts = redLetterVerse(bsbJohn, 21, 19, verse.text);
     expect(parts.filter(part => part.red).map(part => part.text).join('')).toBe('“Follow Me.”');
     expect(parts.some(part => !part.red && part.text.includes('Jesus said this to indicate'))).toBe(true);
@@ -1339,7 +1346,7 @@ describe('John chapter 8 remaining translation-specific red-letter spans', () =>
       { verse: 49, spoken: '“I do not have a demon,”“but I honor My Father, and you dishonor Me.', attribution: 'Jesus replied' },
     ];
     for (const item of cases) {
-      const verse = bsbJohn['8'][String(item.verse) as '11' | '19' | '39' | '49'];
+      const verse = typedBsbJohnCorpus['8'][String(item.verse) as '11' | '19' | '39' | '49'];
       const parts = redLetterVerse(bsbJohn, 8, item.verse, verse.text);
       expect(parts.filter(part => part.red).map(part => part.text).join('')).toBe(item.spoken);
       expect(parts.some(part => !part.red && part.text.includes(item.attribution))).toBe(true);
@@ -1347,26 +1354,26 @@ describe('John chapter 8 remaining translation-specific red-letter spans', () =>
   });
 
   it('keeps other speakers uncoloured and excludes BSB John 8 headings', () => {
-    const verse7 = bsbJohn['8']['7'];
+    const verse7 = typedBsbJohnCorpus['8']['7'];
     expect(redLetterVerse(bsbJohn, 8, 7, verse7.text).filter(part => part.red).map(part => part.text).join('')).toBe('Let him who is without sin among you be the first to cast a stone at her.”');
 
-    const verse10 = bsbJohn['8']['10'];
+    const verse10 = typedBsbJohnCorpus['8']['10'];
     expect(redLetterVerse(bsbJohn, 8, 10, verse10.text).filter(part => part.red).map(part => part.text).join('')).toBe('Woman, where are your accusers? Has no one condemned you?”');
 
-    const verse25 = bsbJohn['8']['25'];
+    const verse25 = typedBsbJohnCorpus['8']['25'];
     const red25 = redLetterVerse(bsbJohn, 8, 25, verse25.text).filter(part => part.red).map(part => part.text).join('');
     expect(red25).toBe('Just what I have been telling you from the beginning,”');
     expect(redLetterVerse(bsbJohn, 8, 25, verse25.text).some(part => !part.red && part.text.includes('Jesus replied'))).toBe(true);
 
-    const verse29 = bsbJohn['8']['29'];
+    const verse29 = typedBsbJohnCorpus['8']['29'];
     const red29 = redLetterVerse(bsbJohn, 8, 29, verse29.text).filter(part => part.red).map(part => part.text).join('');
     expect(red29).toBe('He who sent Me is with Me. He has not left Me alone, because I always do what pleases Him.”');
     expect(red29).not.toContain('The Truth Will Set You Free');
 
-    const verse41 = bsbJohn['8']['41'];
+    const verse41 = typedBsbJohnCorpus['8']['41'];
     expect(redLetterVerse(bsbJohn, 8, 41, verse41.text).filter(part => part.red).map(part => part.text).join('')).toBe('You are doing the works of your father.”');
 
-    const verse47 = bsbJohn['8']['47'];
+    const verse47 = typedBsbJohnCorpus['8']['47'];
     const red47 = redLetterVerse(bsbJohn, 8, 47, verse47.text).filter(part => part.red).map(part => part.text).join('');
     expect(red47).toBe('Whoever belongs to God hears the words of God. The reason you do not hear is that you do not belong to God.”');
     expect(red47).not.toContain('Before Abraham Was Born');
@@ -1857,7 +1864,7 @@ describe('John 8 red-letter annotations across all five translations', () => {
     };
     for (const [verseKey, expected] of Object.entries(expectedSpeech)) {
       const verseNumber = Number(verseKey);
-      const verse = john['8'][verseKey as keyof typeof john['8']];
+      const verse = typedJohnCorpus['8'][verseKey as keyof typeof typedJohnCorpus['8']];
       const redText = redLetterVerse(john, 8, verseNumber, verse.text)
         .filter((part) => part.red)
         .map((part) => part.text)
@@ -1878,13 +1885,13 @@ describe('John 8 red-letter annotations across all five translations', () => {
   });
 
   it('keeps the other speakers black in BSB John 8:19 and Jesus declaration separated in 8:58', () => {
-    const verse19 = bsbJohn['8']['19'];
+    const verse19 = typedBsbJohnCorpus['8']['19'];
     const parts19 = redLetterVerse(bsbJohn, 8, 19, verse19.text);
     expect(parts19[0].red).toBe(false);
     expect(parts19.some((part) => part.text.includes('You do not know Me') && part.red)).toBe(true);
     expect(parts19.some((part) => part.text.includes('Where is Your Father?') && part.red)).toBe(false);
 
-    const verse58 = bsbJohn['8']['58'];
+    const verse58 = typedBsbJohnCorpus['8']['58'];
     const parts58 = redLetterVerse(bsbJohn, 8, 58, verse58.text);
     expect(parts58.some((part) => part.text.includes('Jesus declared') && part.red)).toBe(false);
     expect(parts58.some((part) => part.text.includes('before Abraham was born') && part.red)).toBe(true);
@@ -1967,14 +1974,14 @@ describe('John chapter 9 Jesus-speech spans across all five translations', () =>
   });
 
   it('keeps John 9 narration and other speakers outside Jesus’ red-letter spans', () => {
-    const bsb7 = redLetterVerse(bsbJohn, 9, 7, bsbJohn['9']['7'].text);
+    const bsb7 = redLetterVerse(bsbJohn, 9, 7, typedBsbJohnCorpus['9']['7'].text);
     expect(bsb7.some((part) => !part.red && part.text.includes('which means “Sent”'))).toBe(true);
     expect(bsb7.some((part) => !part.red && part.text.includes('So the man went'))).toBe(true);
 
-    const bsb37 = redLetterVerse(bsbJohn, 9, 37, bsbJohn['9']['37'].text);
+    const bsb37 = redLetterVerse(bsbJohn, 9, 37, typedBsbJohnCorpus['9']['37'].text);
     expect(bsb37.some((part) => !part.red && part.text.includes('Jesus answered'))).toBe(true);
 
-    const bsb41 = redLetterVerse(bsbJohn, 9, 41, bsbJohn['9']['41'].text);
+    const bsb41 = redLetterVerse(bsbJohn, 9, 41, typedBsbJohnCorpus['9']['41'].text);
     expect(bsb41.some((part) => !part.red && part.text.includes('Jesus replied'))).toBe(true);
 
     expect(redLetterVerse(webJohn, 9, 35, 'Changed wording')).toEqual([{ text: 'Changed wording', red: false }]);
@@ -2007,7 +2014,7 @@ describe('John chapter 10 red-letter annotations across all five translations', 
   });
 
   it('keeps BSB speaker attributions outside Jesus’ speech in John 10:25', () => {
-    const verse = bsbJohn['10']['25'];
+    const verse = typedBsbJohnCorpus['10']['25'];
     const parts = redLetterVerse(bsbJohn, 10, 25, verse.text);
     expect(parts.filter((part) => part.red).map((part) => part.text)).toEqual([
       '“I already told you,”',
@@ -2017,12 +2024,12 @@ describe('John chapter 10 red-letter annotations across all five translations', 
   });
 
   it('does not mark narration or other speakers red in John 10', () => {
-    expect(john['10']['6']).toBeUndefined();
-    expect(john['10']['19']).toBeUndefined();
-    expect(john['10']['24']).toBeUndefined();
-    expect(john['10']['31']).toBeUndefined();
-    expect(john['10']['33']).toBeUndefined();
-    expect(john['10']['39']).toBeUndefined();
+    expect(typedJohnCorpus['10']['6']).toBeUndefined();
+    expect(typedJohnCorpus['10']['19']).toBeUndefined();
+    expect(typedJohnCorpus['10']['24']).toBeUndefined();
+    expect(typedJohnCorpus['10']['31']).toBeUndefined();
+    expect(typedJohnCorpus['10']['33']).toBeUndefined();
+    expect(typedJohnCorpus['10']['39']).toBeUndefined();
     expect(redLetterVerse(webJohn, 10, 25, 'Changed wording')).toEqual([{ text: 'Changed wording', red: false }]);
   });
 });
@@ -2050,26 +2057,26 @@ describe('John chapter 11 red-letter annotations across all five translations', 
   });
 
   it('keeps the other speakers black in mixed-speaker BSB John 11 verses', () => {
-    const verse34 = bsbJohn['11']['34'];
+    const verse34 = typedBsbJohnCorpus['11']['34'];
     const parts34 = redLetterVerse(bsbJohn, 11, 34, verse34.text);
     expect(parts34.filter((part) => part.red).map((part) => part.text)).toEqual(['“Where have you put him?”']);
     expect(parts34.some((part) => !part.red && part.text.includes('Come and see, Lord'))).toBe(true);
 
-    const verse39 = bsbJohn['11']['39'];
+    const verse39 = typedBsbJohnCorpus['11']['39'];
     const parts39 = redLetterVerse(bsbJohn, 11, 39, verse39.text);
     expect(parts39.filter((part) => part.red).map((part) => part.text)).toEqual(['“Take away the stone,”']);
     expect(parts39.some((part) => !part.red && part.text.includes('Lord, by now he stinks'))).toBe(true);
 
-    const verse44 = bsbJohn['11']['44'];
+    const verse44 = typedBsbJohnCorpus['11']['44'];
     const parts44 = redLetterVerse(bsbJohn, 11, 44, verse44.text);
     expect(parts44.filter((part) => part.red).map((part) => part.text)).toEqual(['Unwrap him and let him go,”']);
     expect(parts44.some((part) => !part.red && part.text.includes('The Plot to Kill Jesus'))).toBe(true);
   });
 
   it('leaves Martha’s answer and narration outside the red-letter corpus', () => {
-    expect(john['11']['24']).toBeUndefined();
-    expect(john['11']['35']).toBeUndefined();
-    expect(john['11']['38']).toBeUndefined();
+    expect(typedJohnCorpus['11']['24']).toBeUndefined();
+    expect(typedJohnCorpus['11']['35']).toBeUndefined();
+    expect(typedJohnCorpus['11']['38']).toBeUndefined();
     expect(redLetterVerse(webJohn, 11, 40, 'Changed wording')).toEqual([{ text: 'Changed wording', red: false }]);
   });
 });
@@ -2097,7 +2104,7 @@ describe('John chapter 12 red-letter annotations across all five translations', 
   });
 
   it('keeps the BSB attribution and the heavenly voice outside Jesus’ speech', () => {
-    const verse7 = bsbJohn['12']['7'];
+    const verse7 = typedBsbJohnCorpus['12']['7'];
     const parts7 = redLetterVerse(bsbJohn, 12, 7, verse7.text);
     expect(parts7.filter((part) => part.red).map((part) => part.text)).toEqual([
       '“Leave her alone,”',
@@ -2105,25 +2112,25 @@ describe('John chapter 12 red-letter annotations across all five translations', 
     ]);
     expect(parts7.some((part) => !part.red && part.text.includes('Jesus replied'))).toBe(true);
 
-    const verse28 = bsbJohn['12']['28'];
+    const verse28 = typedBsbJohnCorpus['12']['28'];
     const parts28 = redLetterVerse(bsbJohn, 12, 28, verse28.text);
     expect(parts28.filter((part) => part.red).map((part) => part.text)).toEqual(['Father, glorify Your name!”']);
     expect(parts28.some((part) => !part.red && part.text.includes('Then a voice came from heaven'))).toBe(true);
   });
 
   it('excludes headings and narration after Jesus’ words', () => {
-    const verse8 = bsbJohn['12']['8'];
+    const verse8 = typedBsbJohnCorpus['12']['8'];
     const parts8 = redLetterVerse(bsbJohn, 12, 8, verse8.text);
     expect(parts8.some((part) => !part.red && part.text.includes('The Plot to Kill Lazarus'))).toBe(true);
 
-    const verse36 = webJohn['12']['36'];
+    const verse36 = typedWebJohnCorpus['12']['36'];
     const parts36 = redLetterVerse(webJohn, 12, 36, verse36.text);
     expect(parts36.some((part) => !part.red && part.text.includes('Jesus said these things'))).toBe(true);
 
-    expect(john['12']['29']).toBeUndefined();
-    expect(john['12']['33']).toBeUndefined();
-    expect(john['12']['34']).toBeUndefined();
-    expect(john['12']['37']).toBeUndefined();
+    expect(typedJohnCorpus['12']['29']).toBeUndefined();
+    expect(typedJohnCorpus['12']['33']).toBeUndefined();
+    expect(typedJohnCorpus['12']['34']).toBeUndefined();
+    expect(typedJohnCorpus['12']['37']).toBeUndefined();
   });
 });
 
@@ -2150,28 +2157,28 @@ describe('John chapter 13 red-letter annotations across all five translations', 
   });
 
   it('keeps Peter’s words and narrator text outside Jesus’ speech in BSB mixed verses', () => {
-    const verse8 = bsbJohn['13']['8'];
+    const verse8 = typedBsbJohnCorpus['13']['8'];
     const parts8 = redLetterVerse(bsbJohn, 13, 8, verse8.text);
     expect(parts8.filter((part) => part.red).map((part) => part.text)).toEqual([
       'Unless I wash you, you have no part with Me.”',
     ]);
     expect(parts8.some((part) => !part.red && part.text.includes('Peter told Him'))).toBe(true);
 
-    const verse26 = bsbJohn['13']['26'];
+    const verse26 = typedBsbJohnCorpus['13']['26'];
     const parts26 = redLetterVerse(bsbJohn, 13, 26, verse26.text);
     expect(parts26.filter((part) => part.red).map((part) => part.text)).toEqual([
       'It is the one to whom I give this morsel after I have dipped it.”',
     ]);
     expect(parts26.some((part) => !part.red && part.text.includes('Then He dipped the morsel'))).toBe(true);
 
-    const verse36 = bsbJohn['13']['36'];
+    const verse36 = typedBsbJohnCorpus['13']['36'];
     const parts36 = redLetterVerse(bsbJohn, 13, 36, verse36.text);
     expect(parts36.filter((part) => part.red).map((part) => part.text)).toEqual([
       'Where I am going, you cannot follow Me now, but you will follow later.”',
     ]);
     expect(parts36.some((part) => !part.red && part.text.includes('Lord, where are You going?'))).toBe(true);
 
-    const verse38 = bsbJohn['13']['38'];
+    const verse38 = typedBsbJohnCorpus['13']['38'];
     const parts38 = redLetterVerse(bsbJohn, 13, 38, verse38.text);
     expect(parts38.filter((part) => part.red).map((part) => part.text)).toEqual([
       '“Will you lay down your life for Me?”',
@@ -2180,13 +2187,13 @@ describe('John chapter 13 red-letter annotations across all five translations', 
   });
 
   it('excludes BSB section headings and verses spoken by Peter', () => {
-    const verse17 = redLetterVerse(bsbJohn, 13, 17, bsbJohn['13']['17'].text);
+    const verse17 = redLetterVerse(bsbJohn, 13, 17, typedBsbJohnCorpus['13']['17'].text);
     expect(verse17.some((part) => !part.red && part.text.includes('Jesus Predicts His Betrayal'))).toBe(true);
-    const verse35 = redLetterVerse(bsbJohn, 13, 35, bsbJohn['13']['35'].text);
+    const verse35 = redLetterVerse(bsbJohn, 13, 35, typedBsbJohnCorpus['13']['35'].text);
     expect(verse35.some((part) => !part.red && part.text.includes('Jesus Predicts Peter’s Denial'))).toBe(true);
-    expect(john['13']['6']).toBeUndefined();
-    expect(john['13']['9']).toBeUndefined();
-    expect(john['13']['37']).toBeUndefined();
+    expect(typedJohnCorpus['13']['6']).toBeUndefined();
+    expect(typedJohnCorpus['13']['9']).toBeUndefined();
+    expect(typedJohnCorpus['13']['37']).toBeUndefined();
   });
 });
 
@@ -2214,7 +2221,7 @@ describe('John chapter 14 red-letter annotations across all five translations', 
 
   it('excludes BSB section headings appended to verses 4, 14, and 26', () => {
     for (const verseNumber of [4, 14, 26]) {
-      const verse = bsbJohn['14'][String(verseNumber)];
+      const verse = typedBsbJohnCorpus['14'][String(verseNumber)];
       const parts = redLetterVerse(bsbJohn, 14, verseNumber, verse.text);
       expect(parts.some((part) => !part.red && /The Way, the Truth, and the Life|Jesus Promises the Holy Spirit|Peace I Leave with You/.test(part.text))).toBe(true);
     }
@@ -2222,7 +2229,7 @@ describe('John chapter 14 red-letter annotations across all five translations', 
 
   it('keeps the speaker introductions black in verses 6, 9, and 23', () => {
     for (const verseNumber of [6, 9, 23]) {
-      const verse = bsbJohn['14'][String(verseNumber)];
+      const verse = typedBsbJohnCorpus['14'][String(verseNumber)];
       const parts = redLetterVerse(bsbJohn, 14, verseNumber, verse.text);
       expect(parts.some((part) => !part.red && /Jesus (answered|replied)/.test(part.text))).toBe(true);
     }
@@ -2252,9 +2259,9 @@ describe('John chapter 15 red-letter annotations across all five translations', 
   });
 
   it('excludes BSB section headings appended after John 15:8 and 15:17', () => {
-    const verse8 = redLetterVerse(bsbJohn, 15, 8, bsbJohn['15']['8'].text);
+    const verse8 = redLetterVerse(bsbJohn, 15, 8, typedBsbJohnCorpus['15']['8'].text);
     expect(verse8.some((part) => !part.red && part.text.includes('No Greater Love'))).toBe(true);
-    const verse17 = redLetterVerse(bsbJohn, 15, 17, bsbJohn['15']['17'].text);
+    const verse17 = redLetterVerse(bsbJohn, 15, 17, typedBsbJohnCorpus['15']['17'].text);
     expect(verse17.some((part) => !part.red && part.text.includes('The Hatred of the World'))).toBe(true);
   });
 });
@@ -2283,11 +2290,11 @@ describe('John chapter 16 red-letter annotations across all five translations', 
 
   it('keeps BSB narration headings and the attribution in verse 31 black', () => {
     for (const [verseNumber, heading] of [[4, 'The Promise of the Holy Spirit'], [16, 'Grief Will Turn to Joy'], [22, 'Ask in My Name']] as const) {
-      const verse = bsbJohn['16'][String(verseNumber)];
+      const verse = typedBsbJohnCorpus['16'][String(verseNumber)];
       const parts = redLetterVerse(bsbJohn, 16, verseNumber, verse.text);
       expect(parts.some((part) => !part.red && part.text.includes(heading))).toBe(true);
     }
-    const verse31 = bsbJohn['16']['31'];
+    const verse31 = typedBsbJohnCorpus['16']['31'];
     const parts31 = redLetterVerse(bsbJohn, 16, 31, verse31.text);
     expect(parts31.filter((part) => part.red).map((part) => part.text)).toEqual(['“Do you finally believe?”']);
     expect(parts31.some((part) => !part.red && part.text.includes('Jesus replied'))).toBe(true);
@@ -2295,7 +2302,7 @@ describe('John chapter 16 red-letter annotations across all five translations', 
 
   it('does not mark the disciples’ dialogue as Jesus’ speech', () => {
     for (const verseNumber of [17, 18, 29, 30]) {
-      expect(john['16'][String(verseNumber)]).toBeUndefined();
+      expect(typedJohnCorpus['16'][String(verseNumber)]).toBeUndefined();
     }
   });
 });
@@ -2323,9 +2330,9 @@ describe('John chapter 17 red-letter annotations across all five translations', 
   });
 
   it('excludes the BSB section headings appended after John 17:5 and 17:19', () => {
-    const verse5 = redLetterVerse(bsbJohn, 17, 5, bsbJohn['17']['5'].text);
+    const verse5 = redLetterVerse(bsbJohn, 17, 5, typedBsbJohnCorpus['17']['5'].text);
     expect(verse5.some((part) => !part.red && part.text.includes('Prayer for the Disciples'))).toBe(true);
-    const verse19 = redLetterVerse(bsbJohn, 17, 19, bsbJohn['17']['19'].text);
+    const verse19 = redLetterVerse(bsbJohn, 17, 19, typedBsbJohnCorpus['17']['19'].text);
     expect(verse19.some((part) => !part.red && part.text.includes('Prayer for All Believers'))).toBe(true);
   });
 });
@@ -2360,26 +2367,26 @@ describe('John chapter 18 red-letter annotations across all five translations', 
       34: ['“ Are you saying this on your own,”', '“or did others tell you about Me?”'],
     };
     for (const [verseNumber, spokenSegments] of Object.entries(expected)) {
-      const verse = bsbJohn['18'][verseNumber];
+      const verse = typedBsbJohnCorpus['18'][verseNumber];
       const parts = redLetterVerse(bsbJohn, 18, Number(verseNumber), verse.text);
       expect(parts.filter((part) => part.red).map((part) => part.text)).toEqual(spokenSegments);
     }
 
-    const verse37 = bsbJohn['18']['37'];
+    const verse37 = typedBsbJohnCorpus['18']['37'];
     const parts37 = redLetterVerse(bsbJohn, 18, 37, verse37.text);
     expect(parts37.some((part) => !part.red && part.text.includes('Pilate said'))).toBe(true);
     expect(parts37.some((part) => !part.red && part.text.includes('Jesus answered'))).toBe(true);
   });
 
   it('marks Jesus’ quoted words in the narration but excludes the crowd and Pilate', () => {
-    const verse6 = redLetterVerse(bsbJohn, 18, 6, bsbJohn['18']['6'].text);
+    const verse6 = redLetterVerse(bsbJohn, 18, 6, typedBsbJohnCorpus['18']['6'].text);
     expect(verse6.filter((part) => part.red).map((part) => part.text)).toEqual(['“I am He,”']);
-    const verse9 = redLetterVerse(bsbJohn, 18, 9, bsbJohn['18']['9'].text);
+    const verse9 = redLetterVerse(bsbJohn, 18, 9, typedBsbJohnCorpus['18']['9'].text);
     expect(verse9.filter((part) => part.red).map((part) => part.text)).toEqual(['“I have not lost one of those You have given Me.”']);
-    expect(john['18']['10']).toBeUndefined();
-    expect(john['18']['22']).toBeUndefined();
-    expect(john['18']['33']).toBeUndefined();
-    expect(john['18']['35']).toBeUndefined();
+    expect(typedJohnCorpus['18']['10']).toBeUndefined();
+    expect(typedJohnCorpus['18']['22']).toBeUndefined();
+    expect(typedJohnCorpus['18']['33']).toBeUndefined();
+    expect(typedJohnCorpus['18']['35']).toBeUndefined();
   });
 });
 
@@ -2407,9 +2414,9 @@ describe('John chapter 19 red-letter annotations across all five translations', 
 
   it('keeps Pilate’s speech and the narration around Jesus’ final words black', () => {
     for (const verseNumber of [10, 14, 15, 35]) {
-      expect(john['19'][String(verseNumber)]).toBeUndefined();
+      expect(typedJohnCorpus['19'][String(verseNumber)]).toBeUndefined();
     }
-    const verse27 = bsbJohn['19']['27'];
+    const verse27 = typedBsbJohnCorpus['19']['27'];
     const parts27 = redLetterVerse(bsbJohn, 19, 27, verse27.text);
     expect(parts27.filter((part) => part.red).map((part) => part.text)).toEqual(['Here is your mother.”']);
     expect(parts27.some((part) => !part.red && part.text.includes('So from that hour'))).toBe(true);
@@ -2423,7 +2430,7 @@ describe('John chapter 19 red-letter annotations across all five translations', 
       30: '“It is finished.”',
     };
     for (const [verseNumber, spokenText] of Object.entries(expected)) {
-      const verse = bsbJohn['19'][verseNumber];
+      const verse = typedBsbJohnCorpus['19'][verseNumber];
       const parts = redLetterVerse(bsbJohn, 19, Number(verseNumber), verse.text);
       expect(parts.filter((part) => part.red).map((part) => part.text).join('')).toBe(spokenText);
     }
@@ -2453,28 +2460,28 @@ describe('John chapter 20 red-letter annotations across all five translations', 
   });
 
   it('splits BSB speech around attributions and excludes the section heading', () => {
-    const verse15 = redLetterVerse(bsbJohn, 20, 15, bsbJohn['20']['15'].text);
+    const verse15 = redLetterVerse(bsbJohn, 20, 15, typedBsbJohnCorpus['20']['15'].text);
     expect(verse15.filter((part) => part.red).map((part) => part.text)).toEqual([
       '“Woman, why are you weeping?”',
       '“Whom are you seeking?”',
     ]);
     expect(verse15.some((part) => !part.red && part.text.includes('Jesus asked'))).toBe(true);
 
-    const verse19 = redLetterVerse(bsbJohn, 20, 19, bsbJohn['20']['19'].text);
+    const verse19 = redLetterVerse(bsbJohn, 20, 19, typedBsbJohnCorpus['20']['19'].text);
     expect(verse19.filter((part) => part.red).map((part) => part.text)).toEqual(['“Peace be with you!”']);
     expect(verse19.some((part) => !part.red && part.text.includes('He said to them'))).toBe(true);
 
-    const verse23 = redLetterVerse(bsbJohn, 20, 23, bsbJohn['20']['23'].text);
+    const verse23 = redLetterVerse(bsbJohn, 20, 23, typedBsbJohnCorpus['20']['23'].text);
     expect(verse23.some((part) => !part.red && part.text.includes('Jesus Appears to Thomas'))).toBe(true);
-    const verse29 = redLetterVerse(bsbJohn, 20, 29, bsbJohn['20']['29'].text);
+    const verse29 = redLetterVerse(bsbJohn, 20, 29, typedBsbJohnCorpus['20']['29'].text);
     expect(verse29.some((part) => !part.red && part.text.includes('The Purpose of John’s Book'))).toBe(true);
   });
 
   it('does not mark Mary’s or Thomas’ replies as Jesus’ words', () => {
-    expect(john['20']['18']).toBeUndefined();
-    expect(john['20']['24']).toBeUndefined();
-    expect(john['20']['25']).toBeUndefined();
-    const verse17 = redLetterVerse(bsbJohn, 20, 17, bsbJohn['20']['17'].text);
+    expect(typedJohnCorpus['20']['18']).toBeUndefined();
+    expect(typedJohnCorpus['20']['24']).toBeUndefined();
+    expect(typedJohnCorpus['20']['25']).toBeUndefined();
+    const verse17 = redLetterVerse(bsbJohn, 20, 17, typedBsbJohnCorpus['20']['17'].text);
     expect(verse17.filter((part) => part.red).map((part) => part.text)).toEqual([
       '“ Do not cling to Me,”',
       '“for I have not yet ascended to the Father. But go and tell My brothers, ‘I am ascending to My Father and your Father, to My God and your God.’”',
@@ -2505,21 +2512,21 @@ describe('John chapter 21 red-letter annotations across all five translations', 
   });
 
   it('keeps Peter’s replies black and isolates Jesus’ three questions and commands', () => {
-    const verse15 = redLetterVerse(bsbJohn, 21, 15, bsbJohn['21']['15'].text);
+    const verse15 = redLetterVerse(bsbJohn, 21, 15, typedBsbJohnCorpus['21']['15'].text);
     expect(verse15.filter((part) => part.red).map((part) => part.text)).toEqual([
       '“Simon son of John, do you love Me more than these?”',
       '“Feed My lambs.”',
     ]);
     expect(verse15.some((part) => !part.red && part.text.includes('Yes, Lord'))).toBe(true);
 
-    const verse16 = redLetterVerse(bsbJohn, 21, 16, bsbJohn['21']['16'].text);
+    const verse16 = redLetterVerse(bsbJohn, 21, 16, typedBsbJohnCorpus['21']['16'].text);
     expect(verse16.filter((part) => part.red).map((part) => part.text)).toEqual([
       '“Simon son of John, do you love Me?”',
       '“Shepherd My sheep.”',
     ]);
     expect(verse16.some((part) => !part.red && part.text.includes('Yes, Lord'))).toBe(true);
 
-    const verse17 = redLetterVerse(bsbJohn, 21, 17, bsbJohn['21']['17'].text);
+    const verse17 = redLetterVerse(bsbJohn, 21, 17, typedBsbJohnCorpus['21']['17'].text);
     expect(verse17.filter((part) => part.red).map((part) => part.text)).toEqual([
       '“Simon son of John, do you love Me?”',
       '“Do you love Me?”',
@@ -2529,19 +2536,19 @@ describe('John chapter 21 red-letter annotations across all five translations', 
   });
 
   it('keeps the narrator’s explanation after Jesus’ “Follow Me” black', () => {
-    const verse19 = bsbJohn['21']['19'];
+    const verse19 = typedBsbJohnCorpus['21']['19'];
     const parts = redLetterVerse(bsbJohn, 21, 19, verse19.text);
     expect(parts.filter((part) => part.red).map((part) => part.text)).toEqual(['“Follow Me.”']);
     expect(parts.some((part) => !part.red && part.text.includes('Jesus and the Beloved Disciple'))).toBe(true);
-    expect(john['21']['20']).toBeUndefined();
-    expect(john['21']['21']).toBeUndefined();
+    expect(typedJohnCorpus['21']['20']).toBeUndefined();
+    expect(typedJohnCorpus['21']['21']).toBeUndefined();
   });
 });
 
 
 describe('ASV John 1:38 source-text integrity', () => {
   it('preserves the opening “And” while highlighting only Jesus’ question', () => {
-    const verse = asvJohn['1']['38'];
+    const verse = typedAsvJohnCorpus['1']['38'];
     expect(verse.text).toBe('And Jesus turned, and beheld them following, and saith unto them, What seek ye? And they said unto him, Rabbi (which is to say, being interpreted, Teacher), where abidest thou?');
     const parts = redLetterVerse(asvJohn, 1, 38, verse.text);
     expect(parts.map((part) => part.text).join('')).toBe(verse.text);
