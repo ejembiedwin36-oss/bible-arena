@@ -4,7 +4,7 @@ Bible Arena is a multilingual Bible reading, study, devotional, learning, audio,
 
 **Idoma is the first major local-language priority.** Written local-language Scripture and voice/audio are core product requirements rather than optional extras.
 
-> **Current status:** Bible Arena is under active development. English KJV and World English Bible (WEB) are the two active English Scripture editions currently loaded. The live read-only catalogue check on 2026-11-22 confirmed 31,102 KJV verses and 31,098 WEB verses across all 1,189 chapters. Several local languages are configured in the catalogue, but that does not mean their Bible texts have been imported. In particular, the complete licensed Idoma Bible text has not yet been imported. The Idoma speech-recognition integration is implemented through a secure server-side proxy and covered by automated tests, but paid GPU hosting has deliberately been postponed while a suitable hosting path is considered. The active application now connects Bible Reader, Verse Study, Topic Study, bookmarks, verse-linked personal notes, Daily Devotion, and the starter Bible Arena Challenge. The integrated `main` build has been successfully deployed through Vercel.
+> **Current status (2026-12-02):** Bible Arena is under active development. The live production catalogue contains five active, rights-verified English editions: KJV (31,102 verses), WEB (31,098), ASV (31,086), BSB (31,086), and YLT (31,102), for 154,474 verse rows in total. The active Reader supports version selection and translation-specific local corpora for the five editions. Red-letter annotation work currently covers 423 selected verses per edition in John (2,115 edition/verse entries); this is not yet a complete annotation of every spoken word of Jesus, and semantic review is still ongoing. Reader styling has a dedicated stylesheet import for the red-letter spans. The latest fully green GitHub verification recorded in the project log passed 471 tests, API type-check, full TypeScript checking, and production build on commit `419fe8d`; later red-letter corrections have not yet received a fresh full run. Vercel currently reports an account build-rate-limit failure, so deployment of the newest changes is not confirmed. Several local languages are configured in the catalogue, but catalogue entries do not prove that licensed Bible texts are available. The complete authorized Idoma Bible text has not been imported, and paid GPU hosting for Idoma ASR remains postponed. The active application includes Bible Reader, Verse Study, Topic Study, bookmarks, verse-linked personal notes, Daily Devotion, and the starter Bible Arena Challenge.
 
 ## Documentation
 
@@ -186,9 +186,13 @@ Automated checks protect basic challenge-data integrity, including ensuring that
 
 Bible Arena does not treat publicly viewable Bible text/audio as automatically reusable content. Translation/API access, redistribution rights, audio rights, and machine-learning training rights may differ.
 
-**Current Scripture content:** KJV and WEB are the two active English editions in the live catalogue. A read-only check on 2026-11-22 found 31,102 KJV verse rows and 31,098 WEB verse rows in `bible_verses`. Both cover all 1,189 chapters, although their chapter/verse key sets differ and still require source-level reconciliation. No other English edition has been imported and verified yet. Language catalogue entries are not proof that a corresponding translation has been imported.
+**Current production Scripture catalogue (read-only check, 2026-12-02):** five active, rights-verified English editions are present in `bible_versions` and `bible_verses`: KJV (31,102), WEB (31,098), ASV (31,086), BSB (31,086), and YLT (31,102), totalling 154,474 verse rows. Edition-specific verse counts differ; do not force all editions into an identical verse-key set. The five catalogue entries are marked active and rights-verified in the live database. That database flag is a project record and does not replace retaining source/licensing evidence.
 
 The Idoma Common Language Bible (`Ubáyíbu kú Idɔma / IFBCL`) has been identified as a target written resource, but the complete authorized text has not yet been loaded into Bible Arena. Do not add scraped copyrighted verses as placeholders.
+
+## Red-letter words of Jesus
+
+The active Reader has translation-specific red-letter corpora for KJV, WEB, ASV, BSB, and YLT. The current selected annotation set contains 423 verses per edition (2,115 edition/verse entries), focused on the Gospel of John. The spans are source-aligned against the corresponding production verse text and are designed to leave speaker attributions, narration, and other speakers' replies black. The stylesheet import needed to apply the red-letter styling in the active Reader was corrected on 2026-12-02. This is a substantial but incomplete annotation set: do not claim that every Jesus quotation in John or the whole Bible is finished. Continue semantic review and expand book by book, with exact-text and span-boundary regression tests.
 
 ## Testing and deployment
 
@@ -196,7 +200,7 @@ Run the web/API test suite with `npm test` and strict server-side API type-check
 
 The Idoma proxy tests cover request/configuration guards and mocked provider success/failure behavior. Passing mocked integration tests does **not** prove real Idoma transcription accuracy; genuine Idoma recordings are required for that measurement.
 
-The integrated application containing the active Daily Devotion and Bible Arena Challenge routes was promoted to `main` after its preview deployment succeeded. Vercel then reported the exact `main` integration build as successfully deployed.
+The Daily Devotion and starter Bible Arena Challenge routes are part of the active application. Historical deployment success does not establish that the newest red-letter changes are deployed. As of 2026-12-02, the latest Vercel status reports an account build-rate-limit failure; the newest deployment is therefore unconfirmed.
 
 ## Security rules
 
@@ -211,14 +215,15 @@ The integrated application containing the active Daily Devotion and Bible Arena 
 
 ## Current development priorities
 
-1. Verify the live Supabase Bible/devotion schema and resolve the remaining duplicate Bible data-model assumptions without breaking the working reader.
-2. Confirm the Daily Devotion tables/content path and test the feature against real verified devotion records.
-3. Continue the legitimate licensing/content-access path for written Idoma Scripture and audio.
-4. Add additional Bible translations only when their content and usage rights are properly established.
-5. Keep the Idoma voice/OmniASR integration ready while evaluating a suitable hosting path; do not activate paid GPU infrastructure without explicit approval.
-6. When voice hosting becomes available, test microphone → secure proxy → ASR → transcript with genuine Idoma speech and measure real transcription quality.
-7. Continue expanding Bible Arena learning/challenge content with verified Scripture references.
-8. Keep this README and the beginner project guide synchronized with completed milestones.
+1. Run fresh verification against the latest red-letter code/data corrections: `npm test`, `npm run typecheck:api`, `npx tsc --noEmit`, and `npm run build`. The latest fully green recorded run (471 tests) predates the latest corrections; do not report those checks as currently passing until rerun.
+2. Verify the red-letter rendering in the actual `/bible` Reader for all five editions, including light and dark themes.
+3. Continue semantic review and annotation expansion beyond the current 423 selected John verses per edition. Preserve exact translation wording and keep narration/other speakers black.
+4. Keep the five existing English editions working. Pursue written app-distribution permissions for Amplified, TPT, and Good News Translation; do not import their complete texts until rights are secured.
+5. Keep README, PRD, roadmap, project log, and beginner guide synchronized with verified implementation status.
+6. Continue the read-only Supabase schema/security review. Investigate advisories before proposing any production RLS, grants, function, index, or schema changes; obtain owner approval before making production changes.
+7. Continue legitimate licensing/content-access work for written Idoma Scripture and audio. The complete authorized Idoma Bible text is not yet loaded.
+8. Keep the Idoma voice/OmniASR integration ready while evaluating a suitable hosting path; do not activate paid GPU infrastructure without explicit approval. When hosting is approved, test with genuine Idoma speech and measure real accuracy.
+9. Expand Bible Arena challenge content, reading plans, book guides, AI assistance, and audio features without presenting planned work as complete.
 
 ## Contributing / development discipline
 
