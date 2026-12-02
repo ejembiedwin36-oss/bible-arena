@@ -698,3 +698,13 @@ The Reader now offers the red-letter control for KJV, WEB, ASV, BSB, and YLT. AS
 - Commits: KJV correction `8044d0e`; exact speech regression test `f8ed52d`; test typing refinement `0ee5b1d`. The earlier ASV John 1:38 source correction is `9c4accf`, with regression coverage `0f454c6`.
 - Automated Vitest, API typecheck, and production build have still not been executed. Vercel status checks are failing at the account build-rate limit; this is not a test result. Do not report these tests as passing.
 - Continue semantic review and expand coverage; the 421 verses per edition are the current annotated set, not every verse in John.
+
+## Additional John 4–7 and punctuation-boundary review — 2026-12-02
+
+- A second pass over every inter-span gap exposed five more KJV omissions in continuous Jesus speech: John 4:35 (“then”), 5:21 (“them;”), 6:63 (both occurrences of “they”), 7:17 (“whether”), and 7:33 (“then”). Merged the spans and added these five exact passages to the regression test.
+- A boundary review also found omitted words at the edges of KJV John 4:26 (“he”) and John 6:62 (“What”). Both are now included and covered by exact-speech assertions.
+- Reviewed remaining text between multiple red spans across the selected set. The remaining lexical gaps correspond to speaker attributions, narrator explanations, or another speaker's replies (not omitted Jesus words); these are intentionally left black.
+- Reviewed trailing punctuation in the selected annotations. Restored the final sentence punctuation/closing quotation marks in KJV, WEB, ASV, BSB, and YLT where the spoken phrase had been cut off. Added a regression test for those nine punctuation boundaries. The ASV square-bracket marker at John 8:11 and the YLT narration dash at John 6:5 remain outside the spoken span.
+- Rechecked all 421 annotated verses in each of the five editions against production Supabase text: 2,105 entries, with zero source mismatches, missing spans, invalid boundaries, or overlaps.
+- Commits: KJV extra span corrections `6c6194f`, KJV edge corrections `a19fad2`; regression tests `f711c7d` and `621f16b`; punctuation corrections KJV `6cce4e5`, WEB `2bd3248`, ASV `9bd4f5f`, BSB `ba569e8`, YLT `cb15015`; punctuation regression test `ef0d1ad`.
+- Automated Vitest, API typecheck, and production build remain unexecuted. The Vercel build-rate-limit status is a hosting limitation, not evidence of test success or failure.
