@@ -1288,3 +1288,8 @@ The YLT source-preparation workflow run `45942618006` completed successfully.
 - Re-ran the complete read-only Supabase source/structure audit across all five editions and every current annotation entry: 423 verses per edition, 2,115 entries total. No source-text mismatches, missing spans, invalid boundaries, or overlaps remain.
 - Correction commit: `9c4accf65c12f6370c4e8cafc2593042ccf4f52e`.
 - The ASV correction commit has no associated GitHub Actions workflow run. Vercel reports the known account build-rate-limit failure. The previous verified checkpoint `419fe8d` passed 471 tests, API type-check, and production build before this final text-data correction; the exact correction commit has not yet had those checks rerun.
+
+### Verification clarification
+
+- The latest full application verification before the ASV John 1:38 data-only correction was performed after the reader stylesheet fix on commit `bb3ef8494075f4afcd14d82d15fee9fcb39ea25b`: GitHub Actions run `46855193403` passed Python syntax validation, API type-check, all 471 tests, and production build; reader verification run `46855193349` passed 471 tests, API type-check, full TypeScript check, and production build.
+- The ASV John 1:38 correction commit `9c4accf65c12f6370c4e8cafc2593042ccf4f52e` was made afterward and has not yet received a fresh Actions run. Vercel's status remains the account build-rate-limit failure, not an application test result.
