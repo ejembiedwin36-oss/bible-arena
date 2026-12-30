@@ -1381,3 +1381,15 @@ The YLT source-preparation workflow run `45942618006` completed successfully.
 - Updated the roadmap to distinguish the preceding code-bearing preview from the latest docs-only preview and to record the current deployment URL accurately.
 - No production deployment, Supabase schema/data change, PR merge, or promotion was performed.
 - Next exact step: visually verify John 3:16 in the preview for KJV, WEB, ASV, BSB, and YLT in both light and dark themes. Keep PR #19 unmerged until visual acceptance and owner approval.
+
+
+## 2026-12-30 — Dependency audit detail and refreshed verification
+
+- Added a non-blocking `npm audit --json` reporting step to `.github/workflows/ci.yml`. It prints the audit metadata and package-level advisory paths in CI logs without changing dependencies or failing the build solely because advisories exist.
+- New CI run `52754550665` completed successfully. The audit report confirmed 12 affected package entries: 5 moderate, 5 high, and 2 critical.
+- Critical entries: direct dev dependency `vitest` and transitive `tinypool`. High entries: direct `@vercel/node`, plus `@fastify/busboy`, `path-to-regexp`, `tar`, and `undici`. Moderate entries: `@vercel/static-config`, `@vitest/mocker`, `ajv`, `glob`, and `minimatch`.
+- The audit's suggested direct-package remediation involves major-version changes; these require a separate compatibility review and regression branch. No upgrades, lockfile changes, or force fixes were applied.
+- Reader verification run `52754550634` also passed: tests, API type-check, full TypeScript check, and production build. The prior test evidence remains 29 test files and 477 tests.
+- Vercel preview for commit `09db4fce0c001e695514086f208eaef6e2e6b735` is READY at https://bible-arena-dfwzyflzq-edwin-ejembi.vercel.app. Production remains untouched.
+- Updated PR #19's description with the latest verification and audit breakdown. PR #19 remains open and unmerged.
+- Next exact step: handle dependency remediation separately, beginning with a compatibility assessment for `@vercel/node` and `vitest`; retain the Reader PR's focused scope. Browser acceptance for all five editions in both themes is still outstanding.
