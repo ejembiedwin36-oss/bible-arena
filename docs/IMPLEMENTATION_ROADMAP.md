@@ -83,12 +83,12 @@ Add stronger automated tests, monitoring, error handling, accessibility checks, 
 
 Potential future work includes offline experiences, community/sharing, multiplayer Bible Arena, richer audio, additional language technology, and sustainable product/business features compatible with content licences.
 
-## Current priority — 2026-12-02
+## Current priority — 2026-12-30
 
 The English-edition import milestone has advanced: KJV, WEB, ASV, BSB, and YLT are present in the live production catalogue, active, and marked rights-verified. The immediate owner-directed priority is now to stabilize and complete the red-letter Reader work before moving to unrelated feature expansion.
 
-1. **Fresh verification:** run `npm test`, `npm run typecheck:api`, `npx tsc --noEmit`, and `npm run build` against the latest code. The last fully green recorded checkpoint was 471 tests on commit `419fe8d`; later annotation corrections have not yet been fully reverified.
-2. **Reader visual verification:** confirm the red-letter styling is visible in the actual active Reader for KJV, WEB, ASV, BSB, and YLT in light and dark themes. The missing stylesheet import was corrected on 2026-12-02, but the latest visual result must be checked in the running application.
+1. **Active Reader gate repair:** the production `/bible` route uses `BibleReader` in `src/App.tsx`, not the separate `BibleReaderPanel`. The active component was still enabling red letters only for KJV and WEB. A focused branch now uses the shared corpus registry to enable KJV, WEB, ASV, BSB, and YLT, with regression tests for all five and unsupported editions. CI verification is pending.
+2. **Reader visual verification:** after an approved production release, confirm the red-letter styling is visible in the actual active Reader for KJV, WEB, ASV, BSB, and YLT in light and dark themes. The missing stylesheet import was corrected on 2026-12-02, but the latest visual result must be checked in the running application.
 3. **Red-letter semantic expansion:** continue reviewing Jesus' direct speech beyond the current 423 selected verses per edition in John. Work chapter/book by chapter/book, compare every annotation to its own edition's source text, and add exact regression tests. Do not describe the current set as a complete annotation of John or the whole Bible.
 4. **Documentation synchronization:** keep README, this roadmap, the PRD, project log, and beginner guide aligned with verified implementation and deployment evidence.
 5. **Additional English editions:** preserve the five existing editions. Obtain written app-distribution permissions for Amplified, TPT, and Good News before importing full text; source availability alone is not permission.
@@ -98,8 +98,8 @@ The English-edition import milestone has advanced: KJV, WEB, ASV, BSB, and YLT a
 
 ### Current release blockers
 
-- Fresh automated verification is required after the latest annotation corrections.
-- The Vercel account currently reports a build-rate-limit failure. A successful new deployment is not confirmed.
+- CI and fresh automated verification are required for the active Reader five-edition gate fix.
+- The new fix is on a review branch and has not been deployed. Production release requires owner approval.
 - Red-letter coverage remains a selected set, not a complete Bible-wide annotation.
 - Amplified, TPT, Good News, and Idoma text remain dependent on confirmed rights and source validation.
 
