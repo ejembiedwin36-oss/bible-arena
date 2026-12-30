@@ -1361,3 +1361,12 @@ The YLT source-preparation workflow run `45942618006` completed successfully.
 - `npm install` reported 12 dependency audit findings (5 moderate, 5 high, 2 critical) and a deprecated `glob` warning. No automatic dependency upgrade was applied because a safe fix requires inspecting the full audit paths and compatibility impact; `npm audit fix --force` was not run.
 - Vite also emitted a chunk-size warning for the main bundle (about 562 kB minified). The production build succeeded; bundle splitting is a separate optimization and was not mixed into this focused bug fix.
 - The PR is still awaiting owner review/approval. Do not merge or promote to production until the owner approves. Visual verification of all five editions and both themes remains the final acceptance check.
+
+
+## 2026-12-30 — Follow-up release-status and PRD synchronization
+
+- Rechecked PR #19 after the latest branch update: no submitted reviews or inline review threads are present.
+- Confirmed the latest branch commit's CI and Reader verification workflows both pass. The latest Vercel deployment for the docs-synchronized branch commit is READY as a preview deployment; production remains untouched.
+- Updated the implementation roadmap and PRD to replace stale “CI pending” and earlier verification statements with the current evidence: 29 test files, 477 tests, API type-check, full TypeScript check, and successful production build.
+- Kept the release gate explicit: browser acceptance in light and dark themes is still required, and PR #19 must not be merged or promoted to production without owner approval.
+- Reconfirmed that dependency installation reports 12 audit findings (5 moderate, 5 high, 2 critical). The detailed audit paths are not yet available in the CI summary, so no dependency upgrades were attempted.
