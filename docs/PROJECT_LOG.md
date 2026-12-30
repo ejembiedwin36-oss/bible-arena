@@ -1334,3 +1334,12 @@ The YLT source-preparation workflow run `45942618006` completed successfully.
 - No Supabase schema, Scripture data, RLS/security settings, environment variables, or production deployments were changed. The new branch has not been deployed.
 - Vercel's latest listed production deployment is READY at commit `41b95e5ad39c2ba7173b56bf0afe49ff2e1060aa`; this status does not verify the new branch fix.
 - **Verification pending:** the change has not yet received a fresh GitHub Actions run or browser verification. Next exact step: open a PR to trigger CI, inspect all checks, fix any failures, then request owner approval before production deployment and visually verify all five editions in light and dark themes.
+
+
+## 2026-12-30 — Pull request and automated verification started
+
+- Opened PR #19: https://github.com/ejembiedwin36-oss/bible-arena/pull/19 (`fix/active-reader-red-letter-five-editions` → `main`).
+- GitHub Actions started two checks on the PR head `3172ba3bf83fb5b301f813c71cb55f78b9eb5602`: CI run `52751747126` and Reader verification run `52751746925`.
+- At the latest status inspection, both jobs were still installing npm dependencies; test, type-check, and build steps had not started. No pass/fail conclusion is available yet.
+- Vercel created a preview deployment for the PR branch, deployment ID `dpl_Ei9GAUqDjmZhfShyUBcWpJKbEUX1`, and it was still BUILDING. This is a preview, not a production release.
+- Next exact step: inspect both GitHub Actions runs and the Vercel preview to completion. If any check fails, diagnose and fix it on the PR branch; do not merge or deploy to production without owner approval.
