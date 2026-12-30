@@ -87,7 +87,7 @@ Potential future work includes offline experiences, community/sharing, multiplay
 
 The English-edition import milestone has advanced: KJV, WEB, ASV, BSB, and YLT are present in the live production catalogue, active, and marked rights-verified. The immediate owner-directed priority is now to stabilize and complete the red-letter Reader work before moving to unrelated feature expansion.
 
-1. **Active Reader gate repair:** the production `/bible` route uses `BibleReader` in `src/App.tsx`, not the separate `BibleReaderPanel`. The active component was still enabling red letters only for KJV and WEB. A focused branch now uses the shared corpus registry to enable KJV, WEB, ASV, BSB, and YLT, with regression tests for all five and unsupported editions. CI verification is pending.
+1. **Active Reader gate repair — code and CI complete on PR #19:** the production `/bible` route uses `BibleReader` in `src/App.tsx`, not the separate `BibleReaderPanel`. The active component now uses the shared corpus registry to enable KJV, WEB, ASV, BSB, and YLT. The latest PR head passed both CI workflows: 29 test files, 477 tests, API type-check, full TypeScript check, and production build. PR #19 remains unmerged pending owner review and visual acceptance.
 2. **Reader visual verification:** after an approved production release, confirm the red-letter styling is visible in the actual active Reader for KJV, WEB, ASV, BSB, and YLT in light and dark themes. The missing stylesheet import was corrected on 2026-12-02, but the latest visual result must be checked in the running application.
 3. **Red-letter semantic expansion:** continue reviewing Jesus' direct speech beyond the current 423 selected verses per edition in John. Work chapter/book by chapter/book, compare every annotation to its own edition's source text, and add exact regression tests. Do not describe the current set as a complete annotation of John or the whole Bible.
 4. **Documentation synchronization:** keep README, this roadmap, the PRD, project log, and beginner guide aligned with verified implementation and deployment evidence.
@@ -98,10 +98,19 @@ The English-edition import milestone has advanced: KJV, WEB, ASV, BSB, and YLT a
 
 ### Current release blockers
 
-- CI and fresh automated verification are required for the active Reader five-edition gate fix.
-- The new fix is on a review branch and has not been deployed. Production release requires owner approval.
+- Visual acceptance is still required in the running preview for KJV, WEB, ASV, BSB, and YLT in both light and dark themes; automated tests cannot replace this browser check.
+- PR #19 has passing CI and a READY Vercel preview, but remains unmerged. Production release requires owner approval.
 - Red-letter coverage remains a selected set, not a complete Bible-wide annotation.
 - Amplified, TPT, Good News, and Idoma text remain dependent on confirmed rights and source validation.
+
+### Verified PR #19 status — 2026-12-30
+
+- PR #19 (`fix/active-reader-red-letter-five-editions` → `main`) remains open and has no submitted reviews or inline review threads at the latest check.
+- Latest branch commit: `7d5dee0c9784a0cfe34d94d519a0683416fbf2b2`.
+- CI and Reader verification both completed successfully; the latest Vercel preview for that commit is READY at `https://bible-arena-p1vl49khj-edwin-ejembi.vercel.app`.
+- This preview is not production. The production deployment and Supabase database have not been modified by this PR.
+- Dependency installation still reports 12 audit findings (5 moderate, 5 high, 2 critical); exact package paths must be inspected before remediation. No automatic or force upgrade has been run.
+- The Vite build still reports a main-chunk size warning of approximately 562 kB; performance optimization remains separate from this bug fix.
 
 ### Completion rule
 
