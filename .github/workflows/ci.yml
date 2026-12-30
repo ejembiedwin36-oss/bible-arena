@@ -34,6 +34,11 @@ jobs:
       - name: Install dependencies
         run: npm install
 
+      - name: Report dependency audit details (non-blocking)
+        run: |
+          npm audit --json > /tmp/npm-audit.json || true
+          node -e 'const audit = require("/tmp/npm-audit.json"); console.log(JSON.stringify({ metadata: audit.metadata?.vulnerabilities, vulnerabilities: audit.vulnerabilities }, null, 2))'
+
       - name: Type-check server-side API
         run: npm run typecheck:api
 
