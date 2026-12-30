@@ -109,7 +109,7 @@ The English-edition import milestone has advanced: KJV, WEB, ASV, BSB, and YLT a
 - Latest branch commit: `59ceb3c80bc37164f926ce6d75e1ddc0fa9f0eb7` (documentation-only follow-up).
 - CI and Reader verification passed on the preceding code-bearing commit; the latest docs-only commit has a successful Vercel preview at `https://bible-arena-gbbfamxil-edwin-ejembi.vercel.app`.
 - This preview is not production. The production deployment and Supabase database have not been modified by this PR.
-- Dependency installation still reports 12 audit findings (5 moderate, 5 high, 2 critical); exact package paths must be inspected before remediation. No automatic or force upgrade has been run.
+- The CI audit report identified 12 affected package entries (5 moderate, 5 high, 2 critical): critical `vitest`/`tinypool`; high `@vercel/node`, `@fastify/busboy`, `path-to-regexp`, `tar`, and `undici`; moderate `@vercel/static-config`, `@vitest/mocker`, `ajv`, `glob`, and `minimatch`. Direct-package remediation requires major-version compatibility work. No automatic or force upgrade has been run.
 - The Vite build still reports a main-chunk size warning of approximately 562 kB; performance optimization remains separate from this bug fix.
 
 ### Completion rule
