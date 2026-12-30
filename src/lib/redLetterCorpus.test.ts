@@ -1,11 +1,22 @@
 import { describe, expect, it } from 'vitest';
-import { alignRedLetters, redLetterVerse } from './redLetterCorpus';
+import { alignRedLetters, redLetterVerse, supportsRedLetterVersion } from './redLetterCorpus';
 import john from '../data/redLetters/John.json';
 import matthew from '../data/redLetters/Matthew.json';
 import asvMatthew from '../data/asvRedLetters/Matthew.json';
 import bsbMatthew from '../data/bsbRedLetters/Matthew.json';
 import yltMatthew from '../data/yltRedLetters/Matthew.json';
 
+
+describe('red-letter edition support', () => {
+  it.each(['KJV', 'WEB', 'ASV', 'BSB', 'YLT'])('supports %s in the active Reader', (version) => {
+    expect(supportsRedLetterVersion(version)).toBe(true);
+  });
+
+  it('does not enable unsupported editions', () => {
+    expect(supportsRedLetterVersion('UNKNOWN')).toBe(false);
+    expect(supportsRedLetterVersion('')).toBe(false);
+  });
+});
 
 describe('KJV red-letter marker alignment', () => {
   it('bundles the John 4:10 and 4:14 red-letter passages locally', () => {
