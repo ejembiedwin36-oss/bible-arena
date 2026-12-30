@@ -1343,3 +1343,11 @@ The YLT source-preparation workflow run `45942618006` completed successfully.
 - At the latest status inspection, both jobs were still installing npm dependencies; test, type-check, and build steps had not started. No pass/fail conclusion is available yet.
 - Vercel created a preview deployment for the PR branch, deployment ID `dpl_Ei9GAUqDjmZhfShyUBcWpJKbEUX1`, and it was still BUILDING. This is a preview, not a production release.
 - Next exact step: inspect both GitHub Actions runs and the Vercel preview to completion. If any check fails, diagnose and fix it on the PR branch; do not merge or deploy to production without owner approval.
+
+
+## 2026-12-30 — CI exposed and corrected a BSB test expectation
+
+- The first PR checks completed with a failure in the existing `src/lib/redLetterCorpus.test.ts`: 475 tests passed and two BSB John 18:37 assertions failed. API type-check passed; the build step was skipped because the test step failed.
+- Read the exact BSB John 18:37 annotation in `src/data/bsbRedLetters/John.json`. The second spoken sentence begins with an opening curly quotation mark, and the span correctly includes that mark. The two tests had omitted the opening quote from their expected strings.
+- Corrected only the two test expectations to include the opening quotation mark. The verified Scripture source text and annotation offsets were not changed.
+- Next exact step: inspect the fresh CI and Reader verification runs for commit `9da6681d0554920c0196f49db70c22c00aefe40b`. Fix any further failures before considering PR #19 ready.
