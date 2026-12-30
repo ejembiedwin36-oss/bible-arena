@@ -83,12 +83,12 @@ Add stronger automated tests, monitoring, error handling, accessibility checks, 
 
 Potential future work includes offline experiences, community/sharing, multiplayer Bible Arena, richer audio, additional language technology, and sustainable product/business features compatible with content licences.
 
-## Current priority — 2026-12-02
+## Current priority — 2026-12-30
 
 The English-edition import milestone has advanced: KJV, WEB, ASV, BSB, and YLT are present in the live production catalogue, active, and marked rights-verified. The immediate owner-directed priority is now to stabilize and complete the red-letter Reader work before moving to unrelated feature expansion.
 
-1. **Fresh verification:** run `npm test`, `npm run typecheck:api`, `npx tsc --noEmit`, and `npm run build` against the latest code. The last fully green recorded checkpoint was 471 tests on commit `419fe8d`; later annotation corrections have not yet been fully reverified.
-2. **Reader visual verification:** confirm the red-letter styling is visible in the actual active Reader for KJV, WEB, ASV, BSB, and YLT in light and dark themes. The missing stylesheet import was corrected on 2026-12-02, but the latest visual result must be checked in the running application.
+1. **Active Reader gate repair — code and CI complete on PR #19:** the production `/bible` route uses `BibleReader` in `src/App.tsx`, not the separate `BibleReaderPanel`. The active component now uses the shared corpus registry to enable KJV, WEB, ASV, BSB, and YLT. The latest PR head passed both CI workflows: 29 test files, 477 tests, API type-check, full TypeScript check, and production build. PR #19 remains unmerged pending owner review and visual acceptance.
+2. **Reader visual verification:** after an approved production release, confirm the red-letter styling is visible in the actual active Reader for KJV, WEB, ASV, BSB, and YLT in light and dark themes. The missing stylesheet import was corrected on 2026-12-02, but the latest visual result must be checked in the running application.
 3. **Red-letter semantic expansion:** continue reviewing Jesus' direct speech beyond the current 423 selected verses per edition in John. Work chapter/book by chapter/book, compare every annotation to its own edition's source text, and add exact regression tests. Do not describe the current set as a complete annotation of John or the whole Bible.
 4. **Documentation synchronization:** keep README, this roadmap, the PRD, project log, and beginner guide aligned with verified implementation and deployment evidence.
 5. **Additional English editions:** preserve the five existing editions. Obtain written app-distribution permissions for Amplified, TPT, and Good News before importing full text; source availability alone is not permission.
@@ -98,10 +98,19 @@ The English-edition import milestone has advanced: KJV, WEB, ASV, BSB, and YLT a
 
 ### Current release blockers
 
-- Fresh automated verification is required after the latest annotation corrections.
-- The Vercel account currently reports a build-rate-limit failure. A successful new deployment is not confirmed.
+- Visual acceptance is still required in the running preview for KJV, WEB, ASV, BSB, and YLT in both light and dark themes; automated tests cannot replace this browser check.
+- PR #19 has passing CI and a READY Vercel preview, but remains unmerged. Production release requires owner approval.
 - Red-letter coverage remains a selected set, not a complete Bible-wide annotation.
 - Amplified, TPT, Good News, and Idoma text remain dependent on confirmed rights and source validation.
+
+### Verified PR #19 status — 2026-12-30
+
+- PR #19 (`fix/active-reader-red-letter-five-editions` → `main`) remains open and has no submitted reviews or inline review threads at the latest check.
+- Latest branch commit: `59ceb3c80bc37164f926ce6d75e1ddc0fa9f0eb7` (documentation-only follow-up).
+- CI and Reader verification passed on the preceding code-bearing commit; the latest docs-only commit has a successful Vercel preview at `https://bible-arena-gbbfamxil-edwin-ejembi.vercel.app`.
+- This preview is not production. The production deployment and Supabase database have not been modified by this PR.
+- The CI audit report identified 12 affected package entries (5 moderate, 5 high, 2 critical): critical `vitest`/`tinypool`; high `@vercel/node`, `@fastify/busboy`, `path-to-regexp`, `tar`, and `undici`; moderate `@vercel/static-config`, `@vitest/mocker`, `ajv`, `glob`, and `minimatch`. Direct-package remediation requires major-version compatibility work. No automatic or force upgrade has been run.
+- The Vite build still reports a main-chunk size warning of approximately 562 kB; performance optimization remains separate from this bug fix.
 
 ### Completion rule
 

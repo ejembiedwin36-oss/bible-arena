@@ -1,11 +1,22 @@
 import { describe, expect, it } from 'vitest';
-import { alignRedLetters, redLetterVerse } from './redLetterCorpus';
+import { alignRedLetters, redLetterVerse, supportsRedLetterVersion } from './redLetterCorpus';
 import john from '../data/redLetters/John.json';
 import matthew from '../data/redLetters/Matthew.json';
 import asvMatthew from '../data/asvRedLetters/Matthew.json';
 import bsbMatthew from '../data/bsbRedLetters/Matthew.json';
 import yltMatthew from '../data/yltRedLetters/Matthew.json';
 
+
+describe('red-letter edition support', () => {
+  it.each(['KJV', 'WEB', 'ASV', 'BSB', 'YLT'])('supports %s in the active Reader', (version) => {
+    expect(supportsRedLetterVersion(version)).toBe(true);
+  });
+
+  it('does not enable unsupported editions', () => {
+    expect(supportsRedLetterVersion('UNKNOWN')).toBe(false);
+    expect(supportsRedLetterVersion('')).toBe(false);
+  });
+});
 
 describe('KJV red-letter marker alignment', () => {
   it('bundles the John 4:10 and 4:14 red-letter passages locally', () => {
@@ -1119,7 +1130,7 @@ describe('John chapter 18 translation-specific red-letter spans', () => {
       { verse: 11, spoken: '“Put your sword back in its sheath!”“Shall I not drink the cup the Father has given Me?”', attribution: 'Jesus said to Peter' },
       { verse: 20, spoken: '“I have spoken openly to the world,”“I always taught in the synagogues and at the temple, where all the Jews come together. I said nothing in secret.', attribution: 'Jesus answered' },
       { verse: 34, spoken: '“ Are you saying this on your own,”“or did others tell you about Me?”', attribution: 'Jesus asked' },
-      { verse: 37, spoken: '“You say that I am a king,”For this reason I was born and have come into the world, to testify to the truth. Everyone who belongs to the truth listens to My voice.”', attribution: 'Jesus answered' },
+      { verse: 37, spoken: '“You say that I am a king,”“For this reason I was born and have come into the world, to testify to the truth. Everyone who belongs to the truth listens to My voice.”', attribution: 'Jesus answered' },
     ];
     for (const item of cases) {
       const verse = typedBsbJohnCorpus['18'][String(item.verse) as '8' | '11' | '20' | '34' | '37'];
@@ -2365,7 +2376,7 @@ describe('John chapter 18 red-letter annotations across all five translations', 
       11: ['“Put your sword back in its sheath!”', '“Shall I not drink the cup the Father has given Me?”'],
       20: ['“I have spoken openly to the world,”', '“I always taught in the synagogues and at the temple, where all the Jews come together. I said nothing in secret.'],
       34: ['“ Are you saying this on your own,”', '“or did others tell you about Me?”'],
-      37: ['“You say that I am a king,”', 'For this reason I was born and have come into the world, to testify to the truth. Everyone who belongs to the truth listens to My voice.”'],
+      37: ['“You say that I am a king,”', '“For this reason I was born and have come into the world, to testify to the truth. Everyone who belongs to the truth listens to My voice.”'],
     };
     for (const [verseNumber, spokenSegments] of Object.entries(expected)) {
       const verse = typedBsbJohnCorpus['18'][verseNumber];

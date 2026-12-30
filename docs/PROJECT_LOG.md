@@ -1320,3 +1320,76 @@ The YLT source-preparation workflow run `45942618006` completed successfully.
 - Diagnosis: the source code and data for all five editions are present, while the deployed website still displays only the two earlier-supported editions. The evidence strongly suggests a stale deployment caused by the Vercel build-rate limit. The exact deployed bundle has not been independently inspected, so this remains the most likely diagnosis rather than a confirmed bundle-level finding.
 - No source code or production database was changed during this check; no annotation was fabricated or altered. A new Vercel deployment could not be initiated through the connected tools.
 - Next: restore/obtain Vercel deployment capacity, deploy the latest main branch, then visually verify John 3:16 for KJV, WEB, ASV, BSB, and YLT in light and dark themes. Only after that should this display issue be marked resolved. Update the PRD with this release requirement.
+
+
+## 2026-12-30 — Active Reader five-edition red-letter gate repair
+
+- Resumed the project through connected GitHub and Vercel inspection. The repository remains `ejembiedwin36-oss/bible-arena`, default branch `main`.
+- Inspected `AGENTS.md`, the README, PRD, roadmap, project log, active Reader route, red-letter corpus registry, stylesheet, and corpus tests before editing.
+- Confirmed that the actual `/bible/:bookKey/:chapterNumber` production route uses `BibleReader` in `src/App.tsx`. `src/components/BibleReaderPanel.tsx` is a separate component and is not the active route. Earlier inspection of that component alone did not establish what the production page was rendering.
+- Found the direct cause of the reported KJV/WEB-only behavior: `src/App.tsx` set `supportsRedLetters` to true only for `KJV` and `WEB`. The shared `src/lib/redLetterCorpus.ts` registry already contains separate loaders for KJV, WEB, ASV, BSB, and YLT.
+- Created branch `fix/active-reader-red-letter-five-editions` from `main`. Updated the active Reader to use a shared `supportsRedLetterVersion` helper backed by the corpus registry. Updated the on-screen translation/coverage note to describe the five active editions and partial reviewed coverage.
+- Added table-driven tests confirming that KJV, WEB, ASV, BSB, and YLT are supported and that unknown/empty abbreviations are not enabled.
+- Updated README, PRD, roadmap, and this beginner guide to record the active-route finding and avoid treating the unused `BibleReaderPanel` as the production Reader.
+- No Supabase schema, Scripture data, RLS/security settings, environment variables, or production deployments were changed. The new branch has not been deployed.
+- Vercel's latest listed production deployment is READY at commit `41b95e5ad39c2ba7173b56bf0afe49ff2e1060aa`; this status does not verify the new branch fix.
+- **Verification pending:** the change has not yet received a fresh GitHub Actions run or browser verification. Next exact step: open a PR to trigger CI, inspect all checks, fix any failures, then request owner approval before production deployment and visually verify all five editions in light and dark themes.
+
+
+## 2026-12-30 — Pull request and automated verification started
+
+- Opened PR #19: https://github.com/ejembiedwin36-oss/bible-arena/pull/19 (`fix/active-reader-red-letter-five-editions` → `main`).
+- GitHub Actions started two checks on the PR head `3172ba3bf83fb5b301f813c71cb55f78b9eb5602`: CI run `52751747126` and Reader verification run `52751746925`.
+- At the latest status inspection, both jobs were still installing npm dependencies; test, type-check, and build steps had not started. No pass/fail conclusion is available yet.
+- Vercel created a preview deployment for the PR branch, deployment ID `dpl_Ei9GAUqDjmZhfShyUBcWpJKbEUX1`, and it was still BUILDING. This is a preview, not a production release.
+- Next exact step: inspect both GitHub Actions runs and the Vercel preview to completion. If any check fails, diagnose and fix it on the PR branch; do not merge or deploy to production without owner approval.
+
+
+## 2026-12-30 — CI exposed and corrected a BSB test expectation
+
+- The first PR checks completed with a failure in the existing `src/lib/redLetterCorpus.test.ts`: 475 tests passed and two BSB John 18:37 assertions failed. API type-check passed; the build step was skipped because the test step failed.
+- Read the exact BSB John 18:37 annotation in `src/data/bsbRedLetters/John.json`. The second spoken sentence begins with an opening curly quotation mark, and the span correctly includes that mark. The two tests had omitted the opening quote from their expected strings.
+- Corrected only the two test expectations to include the opening quotation mark. The verified Scripture source text and annotation offsets were not changed.
+- Next exact step: inspect the fresh CI and Reader verification runs for commit `9da6681d0554920c0196f49db70c22c00aefe40b`. Fix any further failures before considering PR #19 ready.
+
+
+## 2026-12-30 — Red-letter PR verification passed
+
+- The corrected PR head `9da6681d0554920c0196f49db70c22c00aefe40b` passed both GitHub Actions workflows: CI run `52751898828` and Reader verification run `52751898827`.
+- Confirmed CI details from the completed job logs: 29 test files passed, 477 individual tests passed, `npm run typecheck:api` passed, `npx tsc --noEmit` passed, and `npm run build` completed successfully.
+- The Vercel preview for the code-fix commit is READY at https://bible-arena-dz7cczui4-edwin-ejembi.vercel.app. This is a preview deployment only; production has not been changed.
+- `npm install` reported 12 dependency audit findings (5 moderate, 5 high, 2 critical) and a deprecated `glob` warning. No automatic dependency upgrade was applied because a safe fix requires inspecting the full audit paths and compatibility impact; `npm audit fix --force` was not run.
+- Vite also emitted a chunk-size warning for the main bundle (about 562 kB minified). The production build succeeded; bundle splitting is a separate optimization and was not mixed into this focused bug fix.
+- The PR is still awaiting owner review/approval. Do not merge or promote to production until the owner approves. Visual verification of all five editions and both themes remains the final acceptance check.
+
+
+## 2026-12-30 — Follow-up release-status and PRD synchronization
+
+- Rechecked PR #19 after the latest branch update: no submitted reviews or inline review threads are present.
+- Confirmed the latest branch commit's CI and Reader verification workflows both pass. The latest Vercel deployment for the docs-synchronized branch commit is READY as a preview deployment; production remains untouched.
+- Updated the implementation roadmap and PRD to replace stale “CI pending” and earlier verification statements with the current evidence: 29 test files, 477 tests, API type-check, full TypeScript check, and successful production build.
+- Kept the release gate explicit: browser acceptance in light and dark themes is still required, and PR #19 must not be merged or promoted to production without owner approval.
+- Reconfirmed that dependency installation reports 12 audit findings (5 moderate, 5 high, 2 critical). The detailed audit paths are not yet available in the CI summary, so no dependency upgrades were attempted.
+
+
+## 2026-12-30 — Latest Reader preview completion
+
+- Rechecked Vercel deployment `dpl_DfbFReDUtbDGuZVXy1jRLF4ibpHT` for branch commit `59ceb3c80bc37164f926ce6d75e1ddc0fa9f0eb7`; its state is now **READY**.
+- Preview URL: https://bible-arena-gbbfamxil-edwin-ejembi.vercel.app. This is a branch preview, not production.
+- Rechecked PR #19: it remains open, unmerged, and mergeable. The branch tip is `59ceb3c80bc37164f926ce6d75e1ddc0fa9f0eb7`.
+- The docs-only tip has a successful Vercel status. GitHub Actions did not report workflow runs for this docs-only commit; the recorded 29-file/477-test CI and Reader verification pass applies to the preceding code-bearing PR commit, not this documentation-only SHA.
+- Updated the roadmap to distinguish the preceding code-bearing preview from the latest docs-only preview and to record the current deployment URL accurately.
+- No production deployment, Supabase schema/data change, PR merge, or promotion was performed.
+- Next exact step: visually verify John 3:16 in the preview for KJV, WEB, ASV, BSB, and YLT in both light and dark themes. Keep PR #19 unmerged until visual acceptance and owner approval.
+
+
+## 2026-12-30 — Dependency audit detail and refreshed verification
+
+- Added a non-blocking `npm audit --json` reporting step to `.github/workflows/ci.yml`. It prints the audit metadata and package-level advisory paths in CI logs without changing dependencies or failing the build solely because advisories exist.
+- New CI run `52754550665` completed successfully. The audit report confirmed 12 affected package entries: 5 moderate, 5 high, and 2 critical.
+- Critical entries: direct dev dependency `vitest` and transitive `tinypool`. High entries: direct `@vercel/node`, plus `@fastify/busboy`, `path-to-regexp`, `tar`, and `undici`. Moderate entries: `@vercel/static-config`, `@vitest/mocker`, `ajv`, `glob`, and `minimatch`.
+- The audit's suggested direct-package remediation involves major-version changes; these require a separate compatibility review and regression branch. No upgrades, lockfile changes, or force fixes were applied.
+- Reader verification run `52754550634` also passed: tests, API type-check, full TypeScript check, and production build. The prior test evidence remains 29 test files and 477 tests.
+- Vercel preview for commit `09db4fce0c001e695514086f208eaef6e2e6b735` is READY at https://bible-arena-dfwzyflzq-edwin-ejembi.vercel.app. Production remains untouched.
+- Updated PR #19's description with the latest verification and audit breakdown. PR #19 remains open and unmerged.
+- Next exact step: handle dependency remediation separately, beginning with a compatibility assessment for `@vercel/node` and `vitest`; retain the Reader PR's focused scope. Browser acceptance for all five editions in both themes is still outstanding.

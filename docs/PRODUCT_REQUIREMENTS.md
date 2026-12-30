@@ -187,7 +187,7 @@ The current 423-verse-per-edition set has passed a read-only source-text and spa
 
 ### Verification and deployment truth
 
-The latest fully green verification recorded in the project log passed 471 tests across 29 test files, API type-check, full TypeScript checking, and production build on commit `419fe8d`. Subsequent red-letter source/test corrections were made after that checkpoint and still require a fresh complete verification run. Vercel currently reports an account build-rate-limit failure; the newest changes must not be described as deployed until a successful deployment is confirmed.
+The active Reader five-edition fix on PR #19 has now passed fresh verification: 29 test files and 477 individual tests passed, along with API type-check, full TypeScript checking, and production build. The latest Vercel preview for the PR branch is READY. This is a preview deployment only; production remains unchanged and the PR has not been merged.
 
 ### Idoma status
 
@@ -214,3 +214,10 @@ The product owner's browser check reports that the currently published Reader di
 The current Vercel status check on the ASV/BSB red-letter code commit reports an account build-rate-limit failure, with the target directing the account owner to Vercel's build-rate-limit upgrade page. Therefore, the most likely explanation for the observed difference is that the published site is serving an older deployment that predates the ASV/BSB/YLT corpus support. This is a deployment diagnosis based on the source and status evidence; it is not yet proof of the exact deployed bundle contents.
 
 **Release requirement:** publish the latest main-branch build once the Vercel build-rate limit permits it, then visually verify John 3:16 for KJV, WEB, ASV, BSB, and YLT in the actual deployed Reader, in both light and dark themes. Do not mark the feature complete based only on source files or automated tests. No production database changes are required for this issue.
+
+
+### Active Reader five-edition gate — 2026-12-30
+
+A review of the production route identified that `/bible` is rendered by `BibleReader` in `src/App.tsx`. The separate `src/components/BibleReaderPanel.tsx` is not the active route used for this page. The active component was still gating red-letter rendering to KJV and WEB even though the shared corpus registry already contains translation-specific loaders for KJV, WEB, ASV, BSB, and YLT. This explains the observed mismatch between the corpus files and the live Reader controls.
+
+A focused review branch changes the active route to use the shared corpus registry and adds regression coverage for all five supported editions plus unsupported-edition behavior. PR #19 has passed both CI workflows, including 477 tests, API type-check, full TypeScript checking, and production build; its latest Vercel preview is READY. Actual browser checks in both light and dark themes remain outstanding. No Supabase schema or Scripture data changes were required. The PR remains unmerged, and production release still requires owner approval.

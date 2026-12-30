@@ -44,6 +44,10 @@ const loadersByVersion: Record<string, Record<string, () => Promise<{ default: C
   BSB: bsbLoaders,
   YLT: yltLoaders,
 };
+export function supportsRedLetterVersion(version: string): boolean {
+  return Object.prototype.hasOwnProperty.call(loadersByVersion, version.toUpperCase());
+}
+
 const cache = new Map<string, Promise<CorpusBook | null>>();
 async function loadBook(book: string, version: string): Promise<CorpusBook | null> {
   const key = book.toLowerCase();
