@@ -1320,3 +1320,17 @@ The YLT source-preparation workflow run `45942618006` completed successfully.
 - Diagnosis: the source code and data for all five editions are present, while the deployed website still displays only the two earlier-supported editions. The evidence strongly suggests a stale deployment caused by the Vercel build-rate limit. The exact deployed bundle has not been independently inspected, so this remains the most likely diagnosis rather than a confirmed bundle-level finding.
 - No source code or production database was changed during this check; no annotation was fabricated or altered. A new Vercel deployment could not be initiated through the connected tools.
 - Next: restore/obtain Vercel deployment capacity, deploy the latest main branch, then visually verify John 3:16 for KJV, WEB, ASV, BSB, and YLT in light and dark themes. Only after that should this display issue be marked resolved. Update the PRD with this release requirement.
+
+
+## 2026-12-30 — Active Reader five-edition red-letter gate repair
+
+- Resumed the project through connected GitHub and Vercel inspection. The repository remains `ejembiedwin36-oss/bible-arena`, default branch `main`.
+- Inspected `AGENTS.md`, the README, PRD, roadmap, project log, active Reader route, red-letter corpus registry, stylesheet, and corpus tests before editing.
+- Confirmed that the actual `/bible/:bookKey/:chapterNumber` production route uses `BibleReader` in `src/App.tsx`. `src/components/BibleReaderPanel.tsx` is a separate component and is not the active route. Earlier inspection of that component alone did not establish what the production page was rendering.
+- Found the direct cause of the reported KJV/WEB-only behavior: `src/App.tsx` set `supportsRedLetters` to true only for `KJV` and `WEB`. The shared `src/lib/redLetterCorpus.ts` registry already contains separate loaders for KJV, WEB, ASV, BSB, and YLT.
+- Created branch `fix/active-reader-red-letter-five-editions` from `main`. Updated the active Reader to use a shared `supportsRedLetterVersion` helper backed by the corpus registry. Updated the on-screen translation/coverage note to describe the five active editions and partial reviewed coverage.
+- Added table-driven tests confirming that KJV, WEB, ASV, BSB, and YLT are supported and that unknown/empty abbreviations are not enabled.
+- Updated README, PRD, roadmap, and this beginner guide to record the active-route finding and avoid treating the unused `BibleReaderPanel` as the production Reader.
+- No Supabase schema, Scripture data, RLS/security settings, environment variables, or production deployments were changed. The new branch has not been deployed.
+- Vercel's latest listed production deployment is READY at commit `41b95e5ad39c2ba7173b56bf0afe49ff2e1060aa`; this status does not verify the new branch fix.
+- **Verification pending:** the change has not yet received a fresh GitHub Actions run or browser verification. Next exact step: open a PR to trigger CI, inspect all checks, fix any failures, then request owner approval before production deployment and visually verify all five editions in light and dark themes.
