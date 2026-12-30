@@ -187,7 +187,7 @@ The current 423-verse-per-edition set has passed a read-only source-text and spa
 
 ### Verification and deployment truth
 
-The latest fully green verification recorded in the project log passed 471 tests across 29 test files, API type-check, full TypeScript checking, and production build on commit `419fe8d`. Subsequent red-letter source/test corrections were made after that checkpoint and still require a fresh complete verification run. Vercel currently reports an account build-rate-limit failure; the newest changes must not be described as deployed until a successful deployment is confirmed.
+The active Reader five-edition fix on PR #19 has now passed fresh verification: 29 test files and 477 individual tests passed, along with API type-check, full TypeScript checking, and production build. The latest Vercel preview for the PR branch is READY. This is a preview deployment only; production remains unchanged and the PR has not been merged.
 
 ### Idoma status
 
@@ -220,4 +220,4 @@ The current Vercel status check on the ASV/BSB red-letter code commit reports an
 
 A review of the production route identified that `/bible` is rendered by `BibleReader` in `src/App.tsx`. The separate `src/components/BibleReaderPanel.tsx` is not the active route used for this page. The active component was still gating red-letter rendering to KJV and WEB even though the shared corpus registry already contains translation-specific loaders for KJV, WEB, ASV, BSB, and YLT. This explains the observed mismatch between the corpus files and the live Reader controls.
 
-A focused review branch changes the active route to use the shared corpus registry and adds regression coverage for all five supported editions plus unsupported-edition behavior. Automated CI, full verification, and actual browser checks remain pending. No Supabase schema or Scripture data changes are required. The fix must not be marked complete or deployed until verification succeeds and the owner approves the production release.
+A focused review branch changes the active route to use the shared corpus registry and adds regression coverage for all five supported editions plus unsupported-edition behavior. PR #19 has passed both CI workflows, including 477 tests, API type-check, full TypeScript checking, and production build; its latest Vercel preview is READY. Actual browser checks in both light and dark themes remain outstanding. No Supabase schema or Scripture data changes were required. The PR remains unmerged, and production release still requires owner approval.
