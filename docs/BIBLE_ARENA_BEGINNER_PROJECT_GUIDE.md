@@ -652,3 +652,10 @@ Run the full test suite, API type-check, full TypeScript check, and production b
 ### Daily Devotion database clarification (read-only check, 2026-12-02)
 
 The live production database contains `devotions`, `devotion_scriptures`, and `devotion_completions`. It does not contain a table named `daily_devotions`. The Daily Devotion feature's exact query/provider mapping and the availability of published, verified records still need to be compared with these real table names. Do not create a new table or change production schema just to match an assumed name; inspect the feature's query and the live columns first.
+
+
+## 2026-12-30 — Finding the active Bible Reader
+
+The repository contains more than one component with a Bible Reader name. The live `/bible/:bookKey/:chapterNumber` route is rendered by the `BibleReader` function inside `src/App.tsx`. `src/components/BibleReaderPanel.tsx` is a separate component and should not be assumed to control the production route. When a UI change does not appear on the website, first trace the route in `App.tsx` to find the component that actually renders it.
+
+The active Reader already imports the translation-specific red-letter corpus helper from `src/lib/redLetterCorpus.ts`. A bug was found in `App.tsx`: its support check allowed only KJV and WEB, so ASV, BSB, and YLT never reached the renderer even though their corpus loaders existed. The repair centralizes this check in `supportsRedLetterVersion`, which reads the same registry used to load the corpora. Regression tests cover KJV, WEB, ASV, BSB, YLT, and an unsupported edition. The change is on a review branch; CI and production browser verification are still pending.
