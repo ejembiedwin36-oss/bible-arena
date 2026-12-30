@@ -1370,3 +1370,14 @@ The YLT source-preparation workflow run `45942618006` completed successfully.
 - Updated the implementation roadmap and PRD to replace stale “CI pending” and earlier verification statements with the current evidence: 29 test files, 477 tests, API type-check, full TypeScript check, and successful production build.
 - Kept the release gate explicit: browser acceptance in light and dark themes is still required, and PR #19 must not be merged or promoted to production without owner approval.
 - Reconfirmed that dependency installation reports 12 audit findings (5 moderate, 5 high, 2 critical). The detailed audit paths are not yet available in the CI summary, so no dependency upgrades were attempted.
+
+
+## 2026-12-30 — Latest Reader preview completion
+
+- Rechecked Vercel deployment `dpl_DfbFReDUtbDGuZVXy1jRLF4ibpHT` for branch commit `59ceb3c80bc37164f926ce6d75e1ddc0fa9f0eb7`; its state is now **READY**.
+- Preview URL: https://bible-arena-gbbfamxil-edwin-ejembi.vercel.app. This is a branch preview, not production.
+- Rechecked PR #19: it remains open, unmerged, and mergeable. The branch tip is `59ceb3c80bc37164f926ce6d75e1ddc0fa9f0eb7`.
+- The docs-only tip has a successful Vercel status. GitHub Actions did not report workflow runs for this docs-only commit; the recorded 29-file/477-test CI and Reader verification pass applies to the preceding code-bearing PR commit, not this documentation-only SHA.
+- Updated the roadmap to distinguish the preceding code-bearing preview from the latest docs-only preview and to record the current deployment URL accurately.
+- No production deployment, Supabase schema/data change, PR merge, or promotion was performed.
+- Next exact step: visually verify John 3:16 in the preview for KJV, WEB, ASV, BSB, and YLT in both light and dark themes. Keep PR #19 unmerged until visual acceptance and owner approval.
