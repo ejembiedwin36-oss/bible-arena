@@ -1351,3 +1351,13 @@ The YLT source-preparation workflow run `45942618006` completed successfully.
 - Read the exact BSB John 18:37 annotation in `src/data/bsbRedLetters/John.json`. The second spoken sentence begins with an opening curly quotation mark, and the span correctly includes that mark. The two tests had omitted the opening quote from their expected strings.
 - Corrected only the two test expectations to include the opening quotation mark. The verified Scripture source text and annotation offsets were not changed.
 - Next exact step: inspect the fresh CI and Reader verification runs for commit `9da6681d0554920c0196f49db70c22c00aefe40b`. Fix any further failures before considering PR #19 ready.
+
+
+## 2026-12-30 — Red-letter PR verification passed
+
+- The corrected PR head `9da6681d0554920c0196f49db70c22c00aefe40b` passed both GitHub Actions workflows: CI run `52751898828` and Reader verification run `52751898827`.
+- Confirmed CI details from the completed job logs: 29 test files passed, 477 individual tests passed, `npm run typecheck:api` passed, `npx tsc --noEmit` passed, and `npm run build` completed successfully.
+- The Vercel preview for the code-fix commit is READY at https://bible-arena-dz7cczui4-edwin-ejembi.vercel.app. This is a preview deployment only; production has not been changed.
+- `npm install` reported 12 dependency audit findings (5 moderate, 5 high, 2 critical) and a deprecated `glob` warning. No automatic dependency upgrade was applied because a safe fix requires inspecting the full audit paths and compatibility impact; `npm audit fix --force` was not run.
+- Vite also emitted a chunk-size warning for the main bundle (about 562 kB minified). The production build succeeded; bundle splitting is a separate optimization and was not mixed into this focused bug fix.
+- The PR is still awaiting owner review/approval. Do not merge or promote to production until the owner approves. Visual verification of all five editions and both themes remains the final acceptance check.
