@@ -106,8 +106,8 @@ The English-edition import milestone has advanced: KJV, WEB, ASV, BSB, and YLT a
 ### Verified PR #19 status — 2026-12-30
 
 - PR #19 (`fix/active-reader-red-letter-five-editions` → `main`) remains open and has no submitted reviews or inline review threads at the latest check.
-- Latest branch commit: `7d5dee0c9784a0cfe34d94d519a0683416fbf2b2`.
-- CI and Reader verification both completed successfully; the latest Vercel preview for that commit is READY at `https://bible-arena-p1vl49khj-edwin-ejembi.vercel.app`.
+- Latest branch commit: `59ceb3c80bc37164f926ce6d75e1ddc0fa9f0eb7` (documentation-only follow-up).
+- CI and Reader verification passed on the preceding code-bearing commit; the latest docs-only commit has a successful Vercel preview at `https://bible-arena-gbbfamxil-edwin-ejembi.vercel.app`.
 - This preview is not production. The production deployment and Supabase database have not been modified by this PR.
 - Dependency installation still reports 12 audit findings (5 moderate, 5 high, 2 critical); exact package paths must be inspected before remediation. No automatic or force upgrade has been run.
 - The Vite build still reports a main-chunk size warning of approximately 562 kB; performance optimization remains separate from this bug fix.
